@@ -4,6 +4,39 @@ const frontendUrl = new URL("../", document.currentScript.src);
 
 const footerUrl = new URL("components/footer.html", frontendUrl);
 
+// Initialize the shared cookie notification
+function initializeCookieBanner() {
+  const banner = document.getElementById("cookie-banner");
+  const dismissButton = document.getElementById("cookie-dismiss");
+  const privacyLink = document.getElementById("cookie-privacy-link");
+
+  if (!banner || !dismissButton) return;
+
+  if (privacyLink) {
+    privacyLink.href = new URL("pages/privacy.html", frontendUrl).href;
+  }
+
+  let acknowledged = false;
+
+  try {
+    acknowledged = localStorage.getItem("bboCookieNotice") === "true";
+  } catch (error) {
+    console.warn("Cookie acknowledgment storage unavailable.");
+  }
+
+  banner.hidden = acknowledged;
+
+  dismissButton.addEventListener("click", () => {
+    banner.hidden = true;
+
+    try {
+      localStorage.setItem("bboCookieNotice", "true");
+    } catch (error) {
+      console.warn("Unable to save cookie acknowledgment.");
+    }
+  });
+}
+
 async function loadFooter() {
   const container = document.getElementById("footer-container");
 
@@ -22,8 +55,8 @@ async function loadFooter() {
 
     if (logo) {
       logo.src = new URL(
-        "logos/better-bit-orlando-logo-trn-bg.png",
-        frontendUrl
+        "logos/better-bit-orlando-logo-horizontal.png",
+        frontendUrl,
       ).href;
     }
     // set the home link to the correct index.html path
@@ -48,6 +81,7 @@ async function loadFooter() {
         link.href = new URL(path, frontendUrl).href;
       }
     });
+    initializeCookieBanner();
   } catch (error) {
     console.error("Error loading footer:", error);
   }
