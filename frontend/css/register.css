@@ -63,7 +63,7 @@ body {
 }
 
 .register-consent a {
-  color: #f97316;
+  color: var(--bbo-orange-text);                             
   text-decoration: none;
 }
 

@@ -5,7 +5,7 @@
 
 :root {
   --login-green: #3d622c;
-  --login-orange: #ff8a30;
+  --login-orange: var(--bbo-orange-text);
 }
 
 /* General Page */

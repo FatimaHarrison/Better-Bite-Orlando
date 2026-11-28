@@ -22,17 +22,25 @@ Design rulebook!
   /* Boostrap Overrides */
   --bs-primary: var(--bbo-primary);
   --bs-body-font-family: var(--bbo-font);
+
+  /* Accessible text colors - WCAG AA */
+--bbo-text-muted: #555555;
+--bbo-orange-text: #A9470C;
+--bbo-primary-hover-accessible: #416B32;
 }
 
 /* Bootstrap Button Customization */
 
 .btn-primary {
+  --bs-btn-color:var(--bbo-white);
   --bs-btn-bg: var(--bbo-primary);
   --bs-btn-border-color: var(--bbo-primary);
 
-  --bs-btn-hover-bg: var(--bbo-primary-hover);
-  --bs-btn-hover-border-color: var(--bbo-primary-hover);
+  --bs-btn-hover-color: var(--bbo-white);
+  --bs-btn-hover-bg: var(--bbo-primary-hover-accessible);
+  --bs-btn-hover-border-color: var(--bbo-primary-hover-accessible);
 
+  --bs-btn-active-color: var(--bbo-white);
   --bs-btn-active-bg: var(--bbo-primary);
   --bs-btn-active-border-color: var(--bbo-primary);
 }

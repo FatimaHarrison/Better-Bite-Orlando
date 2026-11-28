@@ -177,9 +177,9 @@ body {
 
 .account-tab small {
   margin-top: 4px;
-  color: #505951;
-  font-size: 11px;
-  line-height: 1.4;
+  color: var(--bbo-text-muted);
+  font-size: 12px;
+  line-height: 1.5;
 }
 
 /* Selected tab border */
@@ -195,7 +195,7 @@ body {
 #tab-profile:focus-visible ~ .account-tab-list label[for="tab-profile"],
 #tab-preferences:focus-visible ~ .account-tab-list label[for="tab-preferences"],
 #tab-security:focus-visible ~ .account-tab-list label[for="tab-security"] {
-  outline: 3px solid #ff8a30;
+  outline: 3px solid var(--bbo-orange-text);
   outline-offset: 3px;
 }
 
@@ -257,8 +257,9 @@ body {
 
 .account-panel-heading p {
   margin: 0;
-  color: #607061;
-  font-size: 13px;
+  color: var(--bbo-text-muted);
+  font-size: 14px;
+  line-height: 1.5;
 }
 
 /* Heading icon */
@@ -330,12 +331,13 @@ body {
 
 .account-field input[readonly] {
   background-color: #eff1ef;
-  color: #647064;
+  color: var(--bbo-text-muted);
 }
 
 .account-field small {
-  font-size: 11px;
-  color: #6a786d;
+  font-size: 12px;
+  color: var(--bbo-text-muted);
+  line-height: 1.5;
 }
 
 /* ==================================
@@ -381,7 +383,7 @@ body {
   border-radius: 999px;
 
   color: var(--bbo-primary);
-  font-size: 12px;
+  font-size: 13px;
 }
 
 /* Selected preference */
@@ -393,7 +395,7 @@ body {
 }
 
 .account-chip input:focus-visible + span {
-  outline: 3px solid #ff8a30;
+  outline: 3px solid var(--bbo-orange-text);
   outline-offset: 2px;
 }
 
@@ -424,8 +426,9 @@ body {
 
 .account-demo-note {
   margin: 0;
-  color: #697668;
-  font-size: 12px;
+  color: var(--bbo-text-muted);
+  font-size: 13px;
+  line-height: 1.5;
 }
 
 /* ==================================
@@ -479,9 +482,9 @@ body {
 
 .account-notification-copy small {
   display: block;
-  color: #68736a;
-  font-size: 11px;
-  line-height: 1.45;
+  color: var(--bbo-text-muted);
+  font-size: 12px;
+  line-height: 1.5;
 }
 
 /* Switch appearance */
@@ -495,7 +498,7 @@ body {
   flex: 0 0 42px;
 
   border-radius: 999px;
-  background-color: #cbd4cc;
+  background-color: #788579;
 
   cursor: pointer;
   transition: background-color 0.15s ease;
@@ -525,7 +528,7 @@ body {
 }
 
 .account-notification input:focus-visible {
-  outline: 3px solid #ff8a30;
+  outline: 3px solid var(--bbo-orange-text);
   outline-offset: 3px;
 }
 
@@ -589,7 +592,7 @@ body {
 }
 
 .account-logout .account-button:hover {
-  background-color: var(--bbo-primary-hover);
+  background-color: var(--bbo-primary-hover-accessible);
 }
 
 .account-logout .account-button:disabled {
@@ -624,7 +627,7 @@ body {
   }
 
   .account-tab small {
-    font-size: 10px;
+    font-size: 12px;
   }
 }
 

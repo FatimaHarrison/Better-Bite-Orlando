@@ -284,8 +284,7 @@
 
 .map-placeholder p {
   font-size: 13px;
-
-  color: #777;
+  color: var(--bbo-text-muted);
 }
 
 /* ========================================
@@ -583,14 +582,10 @@
 
 .grocery-modal-badge {
   display: inline-block;
-
   padding: 7px 14px;
-
   background-color: #a6c8a7;
-  color: var(--bbo-primary);
-
+  color: var(--bbo-text-dark);
   border-radius: 8px;
-
   font-size: 12px;
   font-weight: 600;
 }
@@ -733,22 +728,6 @@
   font-weight: 800;
   color: var(--bbo-text-dark);
   margin: 0;
-}
-
-/* Category badge */
-
-.grocery-modal-badge {
-  display: inline-block;
-
-  padding: 7px 14px;
-
-  background-color: #a6c8a7;
-  color: var(--bbo-primary);
-
-  border-radius: 8px;
-
-  font-size: 12px;
-  font-weight: 600;
 }
 
 /* Address */
