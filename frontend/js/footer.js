@@ -22,7 +22,7 @@ async function loadFooter() {
 
     if (logo) {
       logo.src = new URL(
-        "logos/better-bit-orlando-logo-trn-bg.png",
+        "logos/better-bit-orlando-logo-horizontal.png",
         frontendUrl
       ).href;
     }
