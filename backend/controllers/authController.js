@@ -193,7 +193,7 @@ const mailer = nodemailer.createTransport({
 const sendWelcomeEmail = async (user) => {
 
   const signInUrl = new URL (
-    `${process.env.FRONTEND_URL.replace(/\/+$/, "")}/login.html`
+    `${process.env.FRONTEND_URL.replace(/\/+$/, "")}/pages/login.html`
   );
 
   await mailer.sendMail({
@@ -205,9 +205,9 @@ const sendWelcomeEmail = async (user) => {
     text: `
   Congratulations, ${user.firstName}!
   
-  Your Better Bite Orlando has been successfully created.
+  Your Better Bite Orlando account has been successfully created.
   
-  Your can now discover local grocery stores, healthy restaurants,
+  You can now discover local grocery stores, healthy restaurants,
   nutritious recipes, and community food resources.
   
   Sign in to your account:
