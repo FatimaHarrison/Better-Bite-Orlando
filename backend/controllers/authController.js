@@ -353,7 +353,7 @@ const forgotPassword = async (req, res) => {
 		});
 
 		// This frontend page submits the token and password to the API.
-		const resetUrl = new URL("/reset-password", process.env.FRONTEND_URL);
+		const resetUrl = new URL("/pages/reset-password.html", process.env.FRONTEND_URL);
 		resetUrl.searchParams.set("token", token);
 
 		try {
