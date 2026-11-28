@@ -34,14 +34,23 @@
     const n = Number(value);
     return Number.isFinite(n) ? n : null;
   };
-  const safeUrl = (value) => {
-    try {
-      const u = new URL(value, window.location.href);
-      return ["http:", "https:"].includes(u.protocol) ? u.href : "";
-    } catch {
-      return "";
-    }
-  };
+
+const safeUrl = (value) => {
+  if (typeof value !== "string") return "";
+
+  const link = value.trim();
+  if (!/^https?:\/\//i.test(link)) return "";
+
+  try {
+    const url = new URL(link);
+    return ["http:", "https:"].includes(url.protocol)
+      ? url.href
+      : "";
+  } catch {
+    return "";
+  }
+};
+
   const list = (value) => (Array.isArray(value) ? value : []);
   const recipeId = (r) => r.id ?? r.recipeId ?? r.spoonacularId;
   const minutes = (r) =>
@@ -167,15 +176,17 @@
       .slice(0, state.limit)
       .map(
         (r, index) => `
-      <article class="recipe-card">
+      <article class="recipe-card" data-recipe-index="${index}" tabindex="0" role="button" aria-label="View ${escapeHtml(title(r))} details">
         <img src="${escapeHtml(imageUrl(r))}" alt="${escapeHtml(title(r))}" loading="lazy" onerror="this.onerror=null;this.src='../images/recipes.png'">
         <div class="recipe-card-body"><h3>${escapeHtml(title(r))}</h3>
           <div class="recipe-card-meta">${minutes(r) !== null ? `<span><i class="bi bi-clock"></i>${minutes(r)} min</span>` : ""}${servings(r) !== null ? `<span><i class="bi bi-people-fill"></i>${servings(r)} servings</span>` : ""}${calories(r) !== null ? `<span><i class="bi bi-fire"></i>${Math.round(calories(r))} cal</span>` : ""}</div>
           <div class="recipe-card-bottom">${tags(r)
             .map((tag) => `<span class="recipe-tag">${escapeHtml(tag)}</span>`)
-            .join(
-              "",
-            )}<button class="recipe-view" data-recipe-index="${index}" type="button">View Details <i class="bi bi-arrow-right"></i></button></div>
+            .join("")}
+              <span class="recipe-view" aria-hidden="true">
+                View Details <i class="bi bi-arrow-right"></i>
+              </span>
+			</div>
         </div>
       </article>`,
       )
@@ -186,12 +197,32 @@
       ? ""
       : "No recipes match your filters. Try clearing one or more filters.";
     $("recipes-grid")
-      .querySelectorAll("[data-recipe-index]")
-      .forEach((btn) =>
-        btn.addEventListener("click", () =>
-          selectRecipe(filtered[Number(btn.dataset.recipeIndex)]),
-        ),
-      );
+      .querySelectorAll(".recipe-card")
+      .forEach((card) => {
+        const openDetails = () => {
+          const index = Number(card.dataset.recipeIndex);
+          const recipe = filtered[index];
+
+          if (recipe) selectRecipe(recipe);
+        };
+
+        card.addEventListener("click", (event) => {
+          if (event.target.closest("button, a, input, select, textarea")) {
+            return;
+          }
+
+          openDetails();
+        });
+
+        card.addEventListener("keydown", (event) => {
+          if (event.target !== card) return;
+
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            openDetails();
+          }
+        });
+      });
   }
   async function selectRecipe(recipe) {
     state.selected = recipe;
@@ -199,6 +230,15 @@
     $("recipe-details").hidden = false;
     document.querySelector(".recipes-workspace").classList.add("has-selection");
     renderDetail();
+    if (window.matchMedia("(max-width: 768px)").matches) {
+  requestAnimationFrame(() => {
+    const details = $("recipe-details");
+    details?.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+  });
+}
     const id = recipeId(recipe);
     if (id == null) return;
     try {

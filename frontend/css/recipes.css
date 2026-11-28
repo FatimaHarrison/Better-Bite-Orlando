@@ -146,6 +146,11 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
+  cursor: pointer;
+}
+.recipe-card:focus-visible {
+  outline: 3px solid var(--bbo-primary, #3d622c);
+  outline-offset: 3px;
 }
 .recipe-card img {
   display: block;
