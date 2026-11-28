@@ -254,7 +254,7 @@ if (selectedMarker && groceryMap) {
       : "Distance unavailable";
 
 
-      
+
   // category information
   const categories = {
     grocery: "Grocery Store",
@@ -315,7 +315,7 @@ heading.appendChild(badge);
   distanceText.className = "grocery-modal-distance";
   distanceText.textContent = `Distance: ${distance}`;
 
-  
+
 // Opening hours
 const hoursSection = document.createElement("div");
 hoursSection.className = "grocery-modal-hours";
@@ -578,7 +578,7 @@ function updateGroceryMap(locations) {
     location.name,
     location.address
     );
-    
+
 
     address.style.margin = "5px 0 0";
 

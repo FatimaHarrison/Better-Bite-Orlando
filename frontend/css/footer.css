@@ -3,11 +3,11 @@
 .footer-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem; }
 
 /* DEF-007: Brand logo difficult to read */
-.site-footer .site-logo { 
-    display: block; 
-    width: 165px; 
+.site-footer .site-logo {
+    display: block;
+    width: 165px;
     height: auto;
-    object-fit: contain;  
+    object-fit: contain;
   }
 
   .site-footer #footer-home-link {
