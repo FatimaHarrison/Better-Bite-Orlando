@@ -34,7 +34,7 @@
     const n = Number(value);
     return Number.isFinite(n) ? n : null;
   };
-  
+
 const safeUrl = (value) => {
   if (typeof value !== "string") return "";
 
