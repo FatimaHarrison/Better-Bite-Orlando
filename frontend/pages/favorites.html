@@ -1,553 +1,105 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <meta name="description"
-        content="View your saved healthy meals, restaurants, groceries, and recipes in Orlando.">
-
+    <meta name="description" content="View and manage your saved groceries, restaurants, and recipes.">
     <title>My Favorites | Better Bite Orlando</title>
 
-    <!-- Google Fonts -->
+    <!-- Shared fonts and theme -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-        rel="stylesheet">
-
-    <!-- Bootstrap Icons -->
-    <link rel="stylesheet"
-        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
-
-    <!-- Font Awesome -->
-    <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-
-    <!-- Bootstrap -->
-    <link rel="stylesheet"
-        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
-
-    <!-- Favorites CSS -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="../css/bootstrap-custom.min.css">
+    <link rel="stylesheet" href="../css/theme.css">
+    <link rel="stylesheet" href="../css/navbar.css">
+    <link rel="stylesheet" href="../css/footer.css">
     <link rel="stylesheet" href="../css/favorites.css">
-
+    <link rel="stylesheet" href="../css/favorite-button.css">
+    <link rel="stylesheet" href="../css/toast.css">
 </head>
-
 <body>
+    <div id="site-navbar"></div>
 
-    <!-- =========================
-         HEADER / NAVIGATION
-    ========================== -->
-
-    <header class="site-header">
-
-        <a href="index.html" class="logo-link">
-            <img
-                class="logo"
-                src="../logos/better-bit-orlando-logo-trn-bg.png"
-                alt="Better Bite Orlando">
-        </a>
-
-        <nav class="navbar" aria-label="Main navigation">
-
-            <a href="index.html">Home</a>
-
-            <a href="groceries.html">Groceries</a>
-
-            <a href="restaurants.html">Healthy Restaurant</a>
-
-            <a href="recipes.html">Recipes</a>
-
-            <a href="favorites.html" aria-current="page">Favorites</a>
-
-            <a href="resources.html">Resources</a>
-
-        </nav>
-
-        <div class="header-actions">
-
-            <a href="#search" class="search-icon" aria-label="Search">
-                <i class="bi bi-search"></i>
-            </a>
-
-            <a href="profile.html" class="profile-icon" aria-label="My profile">
-                <i class="bi bi-person-fill"></i>
-            </a>
-
-        </div>
-
-    </header>
-
-
-    <!-- =========================
-         MAIN CONTENT
-    ========================== -->
-
-    <main>
-
-        <!-- =========================
-             FAVORITES HERO
-        ========================== -->
-
-        <section class="favorites-hero">
-
-            <img
-                class="hero-background"
-                src="../images/homepage-img.jpg"
-                alt=""
-                aria-hidden="true">
-
-            <div class="hero-overlay"></div>
-
-            <div class="hero-content">
-
-                <h1>Your Favorites</h1>
-
-                <p>
-                    Your saved spots, groceries, and recipes in one place.
-                </p>
-
+    <main class="favorites-page">
+        <section class="favorites-hero" aria-labelledby="favorites-heading">
+            <div class="container-xl favorites-hero-layout">
+                <div>
+                    <h1 id="favorites-heading">My Favorites</h1>
+                    <p>Your saved groceries, restaurants, and recipes in one place.</p>
+                    <div class="favorites-hero-line" aria-hidden="true"></div>
+                </div>
+                <div class="favorites-hero-icon" aria-hidden="true">
+                    <i class="bi bi-heart-fill"></i>
+                </div>
             </div>
-
-
-            <!-- CATEGORY FILTER BAR -->
-
-            <div class="filter-bar" aria-label="Filter favorites">
-
-                <button
-                    class="filter-btn active"
-                    type="button"
-                    data-filter="all"
-                    aria-pressed="true">
-
-                    All
-
-                </button>
-
-                <button
-                    class="filter-btn"
-                    type="button"
-                    data-filter="restaurant"
-                    aria-pressed="false">
-
-                    Restaurants
-
-                </button>
-
-                <button
-                    class="filter-btn"
-                    type="button"
-                    data-filter="groceries"
-                    aria-pressed="false">
-
-                    Groceries
-
-                </button>
-
-                <button
-                    class="filter-btn"
-                    type="button"
-                    data-filter="recipe"
-                    aria-pressed="false">
-
-                    Recipes
-
-                </button>
-
-            </div>
-
         </section>
 
+        <section class="container-xl favorites-content" aria-label="Saved favorites">
+            <p id="favorites-status" class="favorites-status" role="status" aria-live="polite">Loading your favorites…</p>
+            <p id="favorites-error" class="favorites-error" role="alert" hidden></p>
+            <button id="favorites-retry" class="btn btn-outline-primary" type="button" hidden>Try again</button>
 
-        <!-- =========================
-             FAVORITES SECTION
-        ========================== -->
+            <!-- Keep account-specific content hidden until the API authorizes access. -->
+            <div id="favorites-account-content" hidden>
+                <div class="favorites-tabs" role="tablist" aria-label="Favorite categories">
+                    <button id="favorites-tab-grocery" class="favorites-tab" type="button" role="tab"
+                        aria-selected="true" aria-controls="favorites-panel-grocery" data-type="grocery">
+                        <i class="bi bi-cart" aria-hidden="true"></i> Groceries
+                        <span class="favorites-count" id="favorites-count-grocery">0</span>
+                    </button>
+                    <button id="favorites-tab-restaurant" class="favorites-tab" type="button" role="tab"
+                        aria-selected="false" aria-controls="favorites-panel-restaurant" tabindex="-1" data-type="restaurant">
+                        <i class="bi bi-fork-knife" aria-hidden="true"></i> Restaurants
+                        <span class="favorites-count" id="favorites-count-restaurant">0</span>
+                    </button>
+                    <button id="favorites-tab-recipe" class="favorites-tab" type="button" role="tab"
+                        aria-selected="false" aria-controls="favorites-panel-recipe" tabindex="-1" data-type="recipe">
+                        <i class="bi bi-journal-text" aria-hidden="true"></i> Recipes
+                        <span class="favorites-count" id="favorites-count-recipe">0</span>
+                    </button>
+                </div>
 
-        <section class="favorites-container" aria-label="Saved favorites">
-
-            <!-- FAVORITES GRID -->
-
-            <div class="favorites-grid">
-
-
-                <!-- CARD 1: AGAVE AZUL -->
-
-                <article class="favorite-card" data-category="restaurant">
-
-                    <div class="card-image">
-
-                        <img
-                            src="../images/agave-azul.jpg"
-                            alt="Agave Azul Mexican restaurant food">
-
-                        <button
-                            class="favorite-heart active"
-                            type="button"
-                            aria-label="Remove Agave Azul from favorites"
-                            aria-pressed="true">
-
-                            <i class="fa-solid fa-heart" aria-hidden="true"></i>
-
-                        </button>
-
+                <section id="favorites-panel-grocery" role="tabpanel" aria-labelledby="favorites-tab-grocery" tabindex="0">
+                    <div class="favorites-grid" id="favorites-grid-grocery"></div>
+                    <div class="favorites-empty" id="favorites-empty-grocery" hidden>
+                        <i class="bi bi-cart" aria-hidden="true"></i>
+                        <h2>No saved groceries yet</h2>
+                        <p>Save grocery stores, farmers markets, and food pantries to find them here.</p>
+                        <a class="btn btn-outline-primary" href="groceries.html">Explore Groceries</a>
                     </div>
-
-                    <div class="card-body">
-
-                        <div class="card-title-row">
-
-                            <h2>Agave Azul</h2>
-
-                            <span class="category-tag restaurant-tag">
-                                Restaurant
-                            </span>
-
-                        </div>
-
-                        <p class="card-description">
-                            A vibrant Mexican restaurant offering fresh flavors,
-                            from tacos to enchiladas, with a lively atmosphere.
-                        </p>
-
-                        <div class="card-footer">
-
-                            <a href="#" class="view-details">
-                                View Details →
-                            </a>
-
-                        </div>
-
+                </section>
+                <section id="favorites-panel-restaurant" role="tabpanel" aria-labelledby="favorites-tab-restaurant" tabindex="0" hidden>
+                    <div class="favorites-grid" id="favorites-grid-restaurant"></div>
+                    <div class="favorites-empty" id="favorites-empty-restaurant" hidden>
+                        <i class="bi bi-fork-knife" aria-hidden="true"></i>
+                        <h2>No saved restaurants yet</h2>
+                        <p>Save restaurants you would like to visit again.</p>
+                        <a class="btn btn-outline-primary" href="restaurants.html">Explore Restaurants</a>
                     </div>
-
-                </article>
-
-
-                <!-- CARD 2: CHICKPEA SALAD -->
-
-                <article class="favorite-card" data-category="recipe">
-
-                    <div class="card-image">
-
-                        <img
-                            src="../images/chickpea-salad.jpg"
-                            alt="Fresh chickpea salad">
-
-                        <button
-                            class="favorite-heart active"
-                            type="button"
-                            aria-label="Remove Chickpea Salad from favorites"
-                            aria-pressed="true">
-
-                            <i class="fa-solid fa-heart" aria-hidden="true"></i>
-
-                        </button>
-
+                </section>
+                <section id="favorites-panel-recipe" role="tabpanel" aria-labelledby="favorites-tab-recipe" tabindex="0" hidden>
+                    <div class="favorites-grid" id="favorites-grid-recipe"></div>
+                    <div class="favorites-empty" id="favorites-empty-recipe" hidden>
+                        <i class="bi bi-journal-text" aria-hidden="true"></i>
+                        <h2>No saved recipes yet</h2>
+                        <p>Save recipes you would like to cook at home.</p>
+                        <a class="btn btn-outline-primary" href="recipes.html">Explore Recipes</a>
                     </div>
-
-                    <div class="card-body">
-
-                        <div class="card-title-row">
-
-                            <h2>Chickpea Salad</h2>
-
-                            <span class="category-tag recipe-tag">
-                                Recipe
-                            </span>
-
-                        </div>
-
-                        <p class="card-description">
-                            A refreshing, plant-based salad made with chickpeas,
-                            crisp vegetables, and a light lemon dressing.
-                            Great for a quick lunch.
-                        </p>
-
-                        <div class="card-footer">
-
-                            <a href="#" class="view-details">
-                                View Details →
-                            </a>
-
-                        </div>
-
-                    </div>
-
-                </article>
-
-
-                <!-- CARD 3: PUBLIX SUPER MARKET -->
-
-                <article class="favorite-card" data-category="groceries">
-
-                    <div class="card-image">
-
-                        <img
-                            src="../images/publix.jpg"
-                            alt="Publix supermarket">
-
-                        <button
-                            class="favorite-heart active"
-                            type="button"
-                            aria-label="Remove Publix Super Market from favorites"
-                            aria-pressed="true">
-
-                            <i class="fa-solid fa-heart" aria-hidden="true"></i>
-
-                        </button>
-
-                    </div>
-
-                    <div class="card-body">
-
-                        <div class="card-title-row">
-
-                            <h2>Publix Super Market</h2>
-
-                            <span class="category-tag groceries-tag">
-                                Groceries
-                            </span>
-
-                        </div>
-
-                        <p class="card-description">
-                            2435 Westpointe Boulevard,<br>
-                            MetroWest, Orlando, FL 32835
-                        </p>
-
-                        <div class="card-footer">
-
-                            <a href="#" class="view-details">
-                                View Details →
-                            </a>
-
-                        </div>
-
-                    </div>
-
-                </article>
-
-
-                <!-- CARD 4: CARRABBA'S ITALIAN GRILL -->
-
-                <article class="favorite-card" data-category="restaurant">
-
-                    <div class="card-image">
-
-                        <img
-                            src="../images/carrabas.jpg"
-                            alt="Carrabba's Italian Grill food">
-
-                        <button
-                            class="favorite-heart active"
-                            type="button"
-                            aria-label="Remove Carrabba's Italian Grill from favorites"
-                            aria-pressed="true">
-
-                            <i class="fa-solid fa-heart" aria-hidden="true"></i>
-
-                        </button>
-
-                    </div>
-
-                    <div class="card-body">
-
-                        <div class="card-title-row">
-
-                            <h2>Carrabba's Italian Grill</h2>
-
-                            <span class="category-tag restaurant-tag">
-                                Restaurant
-                            </span>
-
-                        </div>
-
-                        <p class="card-description">
-                            Classic Italian dishes made with fresh ingredients,
-                            from homemade pastas to wood-grilled favorites.
-                        </p>
-
-                        <div class="card-footer">
-
-                            <a href="#" class="view-details">
-                                View Details →
-                            </a>
-
-                        </div>
-
-                    </div>
-
-                </article>
-
-
-                <!-- CARD 5: CREAMY TOMATO PASTA -->
-
-                <article class="favorite-card" data-category="recipe">
-
-                    <div class="card-image">
-
-                        <img
-                            src="../images/creamy-tomato-pasta.jpg"
-                            alt="Creamy tomato pasta">
-
-                        <button
-                            class="favorite-heart active"
-                            type="button"
-                            aria-label="Remove Creamy Tomato Pasta from favorites"
-                            aria-pressed="true">
-
-                            <i class="fa-solid fa-heart" aria-hidden="true"></i>
-
-                        </button>
-
-                    </div>
-
-                    <div class="card-body">
-
-                        <div class="card-title-row">
-
-                            <h2>Creamy Tomato Pasta</h2>
-
-                            <span class="category-tag recipe-tag">
-                                Recipe
-                            </span>
-
-                        </div>
-
-                        <p class="card-description">
-                            A comforting pasta dish tossed in a creamy tomato
-                            sauce with garlic and herbs. A simple, satisfying
-                            meal made with everyday ingredients.
-                        </p>
-
-                        <div class="card-footer">
-
-                            <a href="#" class="view-details">
-                                View Details →
-                            </a>
-
-                        </div>
-
-                    </div>
-
-                </article>
-
-
-                <!-- CARD 6: GRILLED CHICKEN BOWL -->
-
-                <article class="favorite-card" data-category="recipe">
-
-                    <div class="card-image">
-
-                        <img
-                            src="../images/grilled-chicken-bowl.jpg"
-                            alt="Grilled chicken bowl with rice and vegetables">
-
-                        <button
-                            class="favorite-heart active"
-                            type="button"
-                            aria-label="Remove Grilled Chicken Bowl from favorites"
-                            aria-pressed="true">
-
-                            <i class="fa-solid fa-heart" aria-hidden="true"></i>
-
-                        </button>
-
-                    </div>
-
-                    <div class="card-body">
-
-                        <div class="card-title-row">
-
-                            <h2>Grilled Chicken Bowl</h2>
-
-                            <span class="category-tag recipe-tag">
-                                Recipe
-                            </span>
-
-                        </div>
-
-                        <p class="card-description">
-                            A balanced bowl with grilled chicken, grains,
-                            and fresh vegetables. A filling option with
-                            protein and colorful ingredients.
-                        </p>
-
-                        <div class="card-footer">
-
-                            <a href="#" class="view-details">
-                                View Details →
-                            </a>
-
-                        </div>
-
-                    </div>
-
-                </article>
-
-
+                </section>
             </div>
-
-
-            <!-- EMPTY FAVORITES MESSAGE -->
-
-            <p class="empty-message" hidden>
-                You haven't saved any favorites in this category yet.
-            </p>
-
         </section>
-
     </main>
 
+    <div id="footer-container"></div>
 
-    <!-- =========================
-         FOOTER
-    ========================== -->
-
-    <footer class="site-footer">
-
-        <div class="footer-logo">
-
-            <a href="index.html">
-
-                <img
-                    src="../logos/better-bit-orlando-logo-trn-bg.png"
-                    alt="Better Bite Orlando">
-
-            </a>
-
-        </div>
-
-
-        <div class="footer-content">
-
-            <nav class="footer-links" aria-label="Footer navigation">
-
-                <a href="about.html">About Us</a>
-
-                <a href="contact.html">Help</a>
-
-                <a href="privacy.html">Privacy Policy</a>
-
-                <a href="terms.html">Term of Service</a>
-
-            </nav>
-
-
-            <div class="footer-message">
-
-                <span>
-                    Together for a healthier Orlando
-                </span>
-
-                <i class="bi bi-heart" aria-hidden="true"></i>
-
-            </div>
-
-        </div>
-
-    </footer>
-<script src="../js/favorites.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/config.js"></script>
+    <script src="../js/toast.js"></script>
+    <script src="../js/favorites-api.js"></script>
+    <script src="../js/navbar.js"></script>
+    <script src="../js/footer.js"></script>
+    <script src="../js/favorites.js"></script>
 </body>
-
 </html>

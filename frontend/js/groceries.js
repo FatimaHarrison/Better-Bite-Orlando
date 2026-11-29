@@ -891,6 +891,86 @@ async function loadUserZipCode() {
   }
 }
 
+// Open a saved grocery location from My Favorites
+async function loadGroceryFromFavorite() {
+
+    const params = new URLSearchParams(window.location.search);
+
+    const favoriteId = params.get("favoriteId");
+
+    if (!favoriteId) return;
+
+    try {
+
+        const favorite =
+            await BBOFavorites.getFavoriteById(favoriteId);
+
+        if (!favorite || favorite.itemType !== "grocery") {
+            throw new Error("Invalid grocery favorite.");
+        }
+
+        const categoryMap = {
+            "grocery-store": "grocery",
+            "farmers-market": "farmers-market",
+            "food-pantry": "food-pantry"
+        };
+
+        // Reconstruct the discovery location
+        const location = {
+            id: favorite.externalItemId,
+
+            name: favorite.itemName,
+
+            type: categoryMap[favorite.itemSubtype],
+
+            address: favorite.address,
+
+            latitude: favorite.latitude,
+
+            longitude: favorite.longitude,
+
+            distanceMiles: null,
+
+            openingHours: null,
+
+            website: null
+        };
+
+        // Load saved heart states
+        await groceryFavorites.load();
+
+        // Display the saved location
+        groceryLocations = [location];
+
+        groceryResultsCount.textContent = "1";
+
+        renderVisibleGroceryResults(true);
+
+        // Display the location on the map
+        updateGroceryMap(groceryLocations);
+
+        // Automatically open the details modal
+        showGroceryDetails(location);
+
+    } catch (error) {
+
+        if (error.status === 401) {
+
+            window.location.href = "login.html";
+            return;
+        }
+
+        console.error("Unable to open favorite:", error);
+
+        window.BBOToast?.error(
+            "Unable to open favorite",
+            error.message || "Please try again."
+        );
+    }
+}
+
+
+
 // Search for groceries using backend api
 async function searchGroceries(event) {
   event.preventDefault();
@@ -1012,6 +1092,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   //initialzie interactive map
   initializeGroceryMap();
+
+  loadGroceryFromFavorite();
 
   // retrieve user zip code if available
   loadUserZipCode();

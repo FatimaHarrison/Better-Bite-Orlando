@@ -66,7 +66,11 @@
 
             // profile icon navigation
             const profileLink = navbarContainer.querySelector(".account-link");
-	    const logoutBtn = navbarContainer.querySelector("#navbar-logout-btn");
+	          const logoutBtn = navbarContainer.querySelector("#navbar-logout-btn");
+
+            const favoritesNavItem = navbarContainer.querySelector(
+            "#navbar-favorites-item"
+        );
 
       if (profileLink) {
         // default destination for signed out users
@@ -92,6 +96,12 @@
             if (logoutBtn) {
               logoutBtn.hidden = false;
             }
+
+            // Display Favorites for authenticated users
+            if (favoritesNavItem) {
+                favoritesNavItem.hidden = false;
+            }
+
           } else {
               profileLink.setAttribute("aria-label", "Sign In");
           }
@@ -119,6 +129,12 @@
         }
 
         window.location.replace("login.html");
+
+        // Hide Favorites after logout
+        if (favoritesNavItem) {
+            favoritesNavItem.hidden = true;
+        }
+
       } catch (error) {
         console.error("Navbar logout failed:", error);
         alert("Unable to sign out. Please try again.");

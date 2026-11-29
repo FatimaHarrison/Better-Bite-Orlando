@@ -122,22 +122,44 @@ window.BBOFavoriteButtons = {
 
                         favorites.delete(key);
 
+                        window.BBOToast?.success(
+                            "Removed from Favorites",
+                            item.itemName
+                        )
                     } else {
 
                         const saved = await api.addFavorite(item);
                         
                         favorites.set(key, saved);
+
+                        window.BBOToast?.success(
+                            "Added to Favorites",
+                            item.itemName
+                        );
                     }
 
                 } catch (error) {
                     
                     if (error.status === 401) {
-                        window.location.href = "login.html";
-                    } else {
-                        alert(error.message || "Unable to update favorite.");
-                    }
 
-                } finally {
+                        window.location.href = "login.html";
+
+                } else {
+
+                    if (window.BBOToast) {
+
+                        window.BBOToast.error(
+                            "Unable to update Favorites",
+                            error.message || "Please try again."
+                        );
+
+                } else {
+
+                        alert(error.message || "Unable to update favorite.");
+                }
+            }
+
+            } finally {
 
                     pending.delete(key);
                     syncButton(key);
