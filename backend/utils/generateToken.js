@@ -1,5 +1,5 @@
-
 import jwt from "jsonwebtoken";
+import { getAuthCookieOptions } from "./authCookieOptions.js";
 
 export const generateToken = (userId, res) => {
   const secret = process.env.JWT_SECRET;
@@ -10,18 +10,11 @@ export const generateToken = (userId, res) => {
 
   const expiresIn = process.env.JWT_EXPIRES_IN || "7d";
 
-  const token = jwt.sign(
-    { id: userId },
-    secret,
-    { expiresIn }
-  );
+  const token = jwt.sign({ id: userId }, secret, { expiresIn });
 
   res.cookie("bbo_auth", token, {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "strict",
-    path: "/",
-    maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
+    ...getAuthCookieOptions(),
+    maxAge: 7 * 24 * 60 * 60 * 1000,
   });
 
   return token;

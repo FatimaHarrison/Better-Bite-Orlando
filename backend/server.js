@@ -18,20 +18,42 @@ app.set("trust proxy", "loopback");
 
 // Frontend development origins
 const allowedOrigins = [
-	"https://dev.betterbiteorlando.com",
-	"https://test.betterbiteorlando.com",
-	"http://localhost:3000",
-	"http://localhost:5173",
-	"http://127.0.0.1:5173",
+  "https://dev.betterbiteorlando.com",
+  "https://test.betterbiteorlando.com",
+  "http://localhost:3000",
+  "http://localhost:5173",
+  "http://127.0.0.1:5173",
 ];
 
 app.use(
-	cors({
-		origin: allowedOrigins,
-		credentials: true,
-		methods: ["GET", "HEAD", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-	}),
+  cors({
+    origin: allowedOrigins,
+    credentials: true,
+    methods: ["GET", "HEAD", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+  }),
 );
+
+// Protect state-changing requests from unauthorized origins
+app.use((req, res, next) => {
+  if (["GET", "HEAD", "OPTIONS"].includes(req.method)) {
+    return next();
+  }
+
+  const origin = req.get("Origin");
+
+  if (
+    process.env.COOKIE_SAME_SITE === "none" &&
+    !allowedOrigins.includes(origin)
+  ) {
+    return res.status(403).json({
+      status: "error",
+      error: "Request origin is not allowed",
+    });
+  }
+
+  next();
+});
+
 // Rate Limiting Middleware
 app.use(apiLimiter);
 
@@ -50,5 +72,5 @@ app.use("/contact", contactRoutes);
 app.use("/favorites", favoriteRoutes);
 
 app.listen(port, host, () => {
-	console.log(`API listening at http://${host}:${port}`);
+  console.log(`API listening at http://${host}:${port}`);
 });
