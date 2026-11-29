@@ -97,25 +97,28 @@ DROP TABLE IF EXISTS `user_preferences`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `user_preferences` (
-  `preference_id` int NOT NULL AUTO_INCREMENT,
-  `user_id` int NOT NULL,
-  `is_vegetarian` tinyint(1) DEFAULT '0',
-  `is_vegan` tinyint(1) DEFAULT '0',
-  `is_gluten_free` tinyint(1) DEFAULT '0',
-  `is_dairy_free` tinyint(1) DEFAULT '0',
-  `is_low_sodium` tinyint(1) DEFAULT '0',
-  `is_high_protein` tinyint(1) DEFAULT '0',
-  `email_notifications` tinyint(1) DEFAULT '1',
-  `recipe_recommendations` tinyint(1) DEFAULT '1',
-  `new_resources` tinyint(1) DEFAULT '1',
-  `marketing_promotions` tinyint(1) DEFAULT '0',
-  `push_notifications` tinyint(1) DEFAULT '0',
-  PRIMARY KEY (`preference_id`),
-  KEY `user_id` (`user_id`),
-  CONSTRAINT `user_preferences_ibfk_1`
-    FOREIGN KEY (`user_id`)
-    REFERENCES `users` (`user_id`)
-    ON DELETE CASCADE
+    `preference_id` INT NOT NULL AUTO_INCREMENT,
+    `user_id` INT NOT NULL,
+    `is_vegetarian` TINYINT(1) DEFAULT 0,
+    `is_vegan` TINYINT(1) DEFAULT 0,
+    `is_gluten_free` TINYINT(1) DEFAULT 0,
+    `is_organic` TINYINT(1) DEFAULT 0,
+    `is_dairy_free` TINYINT(1) DEFAULT 0,
+    `is_low_sodium` TINYINT(1) DEFAULT 0,
+    `is_high_protein` TINYINT(1) DEFAULT 0,
+    `is_low_carb` TINYINT(1) DEFAULT 0,
+    `email_notifications` TINYINT(1) DEFAULT 1,
+    `recipe_recommendations` TINYINT(1) DEFAULT 1,
+    `local_food_events` TINYINT(1) DEFAULT 0,
+    `new_resources` TINYINT(1) DEFAULT 1,
+    `marketing_promotions` TINYINT(1) DEFAULT 0,
+    `push_notifications` TINYINT(1) DEFAULT 0,
+    PRIMARY KEY (`preference_id`),
+    UNIQUE KEY `user_preferences_unique_user` (`user_id`),
+    CONSTRAINT `user_preferences_ibfk_1`
+        FOREIGN KEY (`user_id`)
+        REFERENCES `users` (`user_id`)
+        ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 

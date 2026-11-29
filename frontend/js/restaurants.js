@@ -390,9 +390,9 @@ function formatRestaurantTime(time) {
   const [hour, minute] = time.split(":").map(Number);
 
   // Handle midnight at the end of the day
-if (hour === 24 && minute === 0) {
-  return "12 AM";
-}
+  if (hour === 24 && minute === 0) {
+    return "12 AM";
+  }
 
   if (
     !Number.isInteger(hour) ||
@@ -529,44 +529,33 @@ function showRestaurantDetails(restaurant) {
   details.className = "restaurant-details-info";
 
   // Restaurant category artwork
-const image = document.createElement("div");
-image.className = "restaurant-modal-image";
+  const image = document.createElement("div");
+  image.className = "restaurant-modal-image";
 
-const imageIcon = document.createElement("i");
-imageIcon.className = "bi bi-fork-knife";
-imageIcon.setAttribute("aria-hidden", "true");
+  const imageIcon = document.createElement("i");
+  imageIcon.className = "bi bi-fork-knife";
+  imageIcon.setAttribute("aria-hidden", "true");
 
-image.appendChild(imageIcon);
+  image.appendChild(imageIcon);
 
-const categoryBadge = document.createElement("span");
-categoryBadge.className = "restaurant-modal-badge";
-categoryBadge.textContent = "Restaurant";
+  const categoryBadge = document.createElement("span");
+  categoryBadge.className = "restaurant-modal-badge";
+  categoryBadge.textContent = "Restaurant";
 
-details.append(image, categoryBadge);
+  details.append(image, categoryBadge);
 
+  const addressText = document.createElement("p");
+  addressText.className = "restaurant-modal-address";
 
+  const addressIcon = document.createElement("i");
+  addressIcon.className = "bi bi-geo-alt";
+  addressIcon.setAttribute("aria-hidden", "true");
 
+  addressText.append(addressIcon, document.createTextNode(address));
 
-const addressText = document.createElement("p");
-addressText.className = "restaurant-modal-address";
-
-const addressIcon = document.createElement("i");
-addressIcon.className = "bi bi-geo-alt";
-addressIcon.setAttribute("aria-hidden", "true");
-
-addressText.append(
-  addressIcon,
-  document.createTextNode(address)
-);
-
-
-
-const distanceText = document.createElement("p");
-distanceText.className = "restaurant-modal-distance";
-distanceText.textContent = `Distance: ${distance}`;
-
-
-
+  const distanceText = document.createElement("p");
+  distanceText.className = "restaurant-modal-distance";
+  distanceText.textContent = `Distance: ${distance}`;
 
   // Create full opening hours section
   const hoursSection = document.createElement("section");
@@ -641,71 +630,67 @@ distanceText.textContent = `Distance: ${distance}`;
     });
 
     const directionsTitle = document.createElement("h4");
-directionsTitle.className = "restaurant-directions-title";
-directionsTitle.textContent = "Get Directions";
+    directionsTitle.className = "restaurant-directions-title";
+    directionsTitle.textContent = "Get Directions";
 
-actions.append(directionsTitle, directionsContainer);
-
-
-
+    actions.append(directionsTitle, directionsContainer);
   }
 
-// Website link when available
-let hasValidWebsite = false;
+  // Website link when available
+  let hasValidWebsite = false;
 
-if (restaurant.website) {
-  try {
-    const rawWebsite = String(restaurant.website).trim();
+  if (restaurant.website) {
+    try {
+      const rawWebsite = String(restaurant.website).trim();
 
-    // Add HTTPS if the website has no protocol
-    const websiteUrl = /^https?:\/\//i.test(rawWebsite)
-      ? rawWebsite
-      : `https://${rawWebsite}`;
+      // Add HTTPS if the website has no protocol
+      const websiteUrl = /^https?:\/\//i.test(rawWebsite)
+        ? rawWebsite
+        : `https://${rawWebsite}`;
 
-    const url = new URL(websiteUrl);
+      const url = new URL(websiteUrl);
 
-    // Only allow valid HTTP and HTTPS websites
-    if (
-      ["https:", "http:"].includes(url.protocol) &&
-      url.hostname.includes(".")
-    ) {
-      const website = document.createElement("a");
+      // Only allow valid HTTP and HTTPS websites
+      if (
+        ["https:", "http:"].includes(url.protocol) &&
+        url.hostname.includes(".")
+      ) {
+        const website = document.createElement("a");
 
-      website.href = url.href;
-      website.target = "_blank";
-      website.rel = "noopener noreferrer";
+        website.href = url.href;
+        website.target = "_blank";
+        website.rel = "noopener noreferrer";
 
-      website.className = "btn btn-outline-primary restaurant-website-btn";
-      website.textContent = "Visit Website";
+        website.className = "btn btn-outline-primary restaurant-website-btn";
+        website.textContent = "Visit Website";
 
-      actions.appendChild(website);
-      hasValidWebsite = true;
+        actions.appendChild(website);
+        hasValidWebsite = true;
+      }
+    } catch (error) {
+      console.warn("Invalid restaurant website URL:", error);
     }
-  } catch (error) {
-    console.warn("Invalid restaurant website URL:", error);
   }
-}
 
-// Show message when website information is unavailable
-if (!hasValidWebsite) {
-  const message = document.createElement("p");
+  // Show message when website information is unavailable
+  if (!hasValidWebsite) {
+    const message = document.createElement("p");
 
-  message.className = "restaurant-website-unavailable";
+    message.className = "restaurant-website-unavailable";
 
-  const icon = document.createElement("i");
-  icon.className = "bi bi-info-circle";
-  icon.setAttribute("aria-hidden", "true");
+    const icon = document.createElement("i");
+    icon.className = "bi bi-info-circle";
+    icon.setAttribute("aria-hidden", "true");
 
-  message.append(
-    icon,
-    document.createTextNode(
-      "Website information is not available for this location."
-    )
-  );
+    message.append(
+      icon,
+      document.createTextNode(
+        "Website information is not available for this location.",
+      ),
+    );
 
-  actions.appendChild(message);
-}
-
+    actions.appendChild(message);
+  }
 
   // Add dietary tags when available
   const detailDietaryTags = createRestaurantDietaryTags(restaurant);
@@ -939,7 +924,7 @@ async function searchRestaurants() {
   }
 }
 
-// Retrieve the signed-in user's saved ZIP code
+// Retrieve the signed-in user's saved ZIP code and dietary preferences
 async function loadUserZipCode() {
   try {
     const response = await fetch(
@@ -968,8 +953,30 @@ async function loadUserZipCode() {
         locationInput.value = zipcode;
       }
     }
+
+    // Load saved dietary preferences
+    const preferences = user?.dietaryPreferences;
+
+    if (!preferences) {
+      return;
+    }
+
+    const restaurantPreferenceMap = {
+      vegetarian: "vegetarian",
+      vegan: "vegan",
+      gluten_free: "glutenFree",
+      organic: "organic",
+    };
+
+    dietaryCheckboxes.forEach((checkbox) => {
+      const preferenceKey = restaurantPreferenceMap[checkbox.value];
+
+      checkbox.checked = preferences[preferenceKey] === true;
+    });
+
+    syncDietarySelection();
   } catch (error) {
-    console.warn("Unable to retrieve user ZIP code:", error);
+    console.warn("Unable to retrieve user preferences:", error);
   }
 }
 
