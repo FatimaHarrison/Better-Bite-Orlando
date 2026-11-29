@@ -329,18 +329,7 @@
   align-items: center;
   gap: 14px;
 }
-.save-recipe {
-  border: 0;
-  background: var(--recipe-sage);
-  color: #234c25;
-  padding: 10px 17px;
-  border-radius: 25px;
-  font-weight: 600;
-}
-.save-recipe i {
-  color: #e44c4c;
-  margin-right: 5px;
-}
+
 #recipe-source {
   color: var(--recipe-green);
   font-size: 0.85rem;
@@ -377,6 +366,49 @@
     padding-left: 0;
   }
 }
+
+/* ==================================
+   Recipe Favorites Integration
+================================== */
+
+.recipe-result-row {
+    position: relative;
+    min-width: 0;
+}
+
+.recipe-result-row .recipe-card {
+    height: 100%;
+}
+
+/* Favorite button on recipe image */
+
+.recipe-result-row > .favorite-button {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 1;
+}
+
+/* Favorite button inside recipe details */
+
+#recipe-detail-favorite .favorite-button {
+    width: auto;
+    min-height: 40px;
+    height: auto;
+
+    gap: 8px;
+    padding: 10px 17px;
+
+    border-radius: 25px;
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+#recipe-detail-favorite .favorite-button i {
+    font-size: 18px;
+}
+
 @media (max-width: 560px) {
   .recipes-hero {
     padding: 35px 12px 95px;

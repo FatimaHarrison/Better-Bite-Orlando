@@ -3,6 +3,10 @@
   "use strict";
   const base = (window.BBO_CONFIG?.API_BASE_URL || "").replace(/\/$/, "");
   const $ = (id) => document.getElementById(id);
+
+  // shared fav controller
+  const recipeFavorites =
+    window.BBOFavoriteButtons.createController("recipe");
   const state = {
     recipes: [],
     time: null,
@@ -163,6 +167,34 @@ const safeUrl = (value) => {
       .toLowerCase();
     return haystack.includes(state.query);
   }
+
+// Convert recipe API results into favorite records
+function getRecipeFavoriteItem(recipe) {
+
+    const id = recipeId(recipe);
+
+    if (id == null || String(id).trim() === "") {
+        return null;
+    }
+
+    return {
+        itemType: "recipe",
+
+        sourceProvider: "spoonacular",
+
+        externalItemId: String(id).trim(),
+
+        itemName: title(recipe) || "Untitled Recipe",
+
+        imageUrl: safeUrl(
+            recipe.image ??
+            recipe.imageUrl ??
+            recipe.thumbnail
+        ) || null
+    };
+}
+
+
   function displayRecipes() {
     const filtered = state.recipes.filter(matches);
     if (state.sort === "time")
@@ -199,6 +231,31 @@ const safeUrl = (value) => {
     $("recipes-grid")
       .querySelectorAll(".recipe-card")
       .forEach((card) => {
+
+        // Create a wrapper for the recipe card and heart button
+const index = Number(card.dataset.recipeIndex);
+
+const recipe = filtered[index];
+
+const row = document.createElement("div");
+
+row.className = "recipe-result-row";
+
+// Move the existing card into its wrapper
+card.before(row);
+row.appendChild(card);
+
+// Create the favorite button
+const favoriteItem = getRecipeFavoriteItem(recipe);
+
+if (favoriteItem) {
+
+    const favoriteButton =
+        recipeFavorites.createButton(favoriteItem);
+
+    row.appendChild(favoriteButton);
+}
+
         const openDetails = () => {
           const index = Number(card.dataset.recipeIndex);
           const recipe = filtered[index];
@@ -248,6 +305,7 @@ const safeUrl = (value) => {
         detail &&
         typeof detail === "object" &&
         !Array.isArray(detail) &&
+        state.selected && 
         recipeId(state.selected) === id
       ) {
         state.selected = { ...recipe, ...detail };
@@ -394,50 +452,42 @@ const safeUrl = (value) => {
     const url = safeUrl(r.sourceUrl ?? r.spoonacularSourceUrl ?? r.url);
     $("recipe-source").hidden = !url;
     if (url) $("recipe-source").href = url;
-    const saved = isSaved(r);
-    $("save-recipe").innerHTML =
-      `<i class="bi bi-heart${saved ? "-fill" : ""}" aria-hidden="true"></i> ${saved ? "Saved Recipe" : "Save Recipe"}`;
-    $("save-recipe").setAttribute("aria-pressed", String(saved));
-    $("save-status").textContent = "";
+    
+// Display shared favorite control in recipe details
+const favoriteContainer = $("recipe-detail-favorite");
+
+favoriteContainer.replaceChildren();
+
+$("save-status").textContent = "";
+
+const favoriteItem = getRecipeFavoriteItem(r);
+
+if (favoriteItem) {
+
+    const favoriteButton =
+        recipeFavorites.createButton(favoriteItem);
+
+    const label = document.createElement("span");
+
+    label.textContent = "Favorite Recipe";
+    favoriteButton.setAttribute(
+      "aria-label",
+      `Favorite Recipe: ${favoriteItem.itemName}`
+    );
+
+    favoriteButton.appendChild(label);
+
+    favoriteContainer.appendChild(favoriteButton);
+
+} else {
+
+    $("save-status").textContent =
+        "Favorites are unavailable for this recipe.";
+}
   }
-  // Local-only favorites until a documented authenticated recipe-favorites API is available.
-  const favoritesKey = "bbo-saved-recipes";
-  function readFavorites() {
-    try {
-      const a = JSON.parse(localStorage.getItem(favoritesKey) || "[]");
-      return Array.isArray(a) ? a : [];
-    } catch {
-      return [];
-    }
-  }
-  const savedKey = (r) => String(recipeId(r) ?? title(r));
-  const isSaved = (r) => readFavorites().some((x) => x.key === savedKey(r));
-  function toggleSaved() {
-    const r = state.selected;
-    if (!r) return;
-    const items = readFavorites(),
-      key = savedKey(r);
-    const existing = items.findIndex((x) => x.key === key);
-    if (existing >= 0) items.splice(existing, 1);
-    else
-      items.push({
-        key,
-        id: recipeId(r) ?? null,
-        title: title(r),
-        image: imageUrl(r),
-      });
-    try {
-      localStorage.setItem(favoritesKey, JSON.stringify(items));
-      renderDetail();
-      $("save-status").textContent =
-        existing >= 0
-          ? "Removed from this browser’s saved recipes."
-          : "Saved in this browser only (not synced to your account).";
-    } catch {
-      $("save-status").textContent =
-        "Unable to save this recipe in this browser.";
-    }
-  }
+
+
+
   function bind() {
     document.querySelectorAll("[data-time]").forEach((btn) =>
       btn.addEventListener("click", () => {
@@ -501,12 +551,18 @@ const safeUrl = (value) => {
         renderDetail();
       }),
     );
-    $("save-recipe").addEventListener("click", toggleSaved);
   }
   async function init() {
     bind();
     try {
-      state.recipes = await fetchRecipes();
+
+          const recipes = await fetchRecipes();
+
+          // Retrieve the authenticated user's saved recipes
+          await recipeFavorites.load();
+
+          // Store results after loading favorite states
+          state.recipes = recipes;
       $("recipes-status").textContent = state.recipes.length
         ? ""
         : "No recipes were returned by the API.";
