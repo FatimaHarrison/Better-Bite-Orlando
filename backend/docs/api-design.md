@@ -22,11 +22,11 @@ External API responses are normalized into consistent objects before being retur
 
 ## API Base URLs
 
-| Environment | Base URL |
-|---|---|
+| Environment | Base URL                                |
+| ----------- | --------------------------------------- |
 | Development | `https://api-dev.betterbiteorlando.com` |
-| Testing | Separately configured test API |
-| Production | Production API deployment pending |
+| Testing     | Separately configured test API          |
+| Production  | Production API deployment pending       |
 
 All endpoint paths below are relative to the API base URL.
 
@@ -36,14 +36,14 @@ All endpoint paths below are relative to the API base URL.
 
 The authentication endpoints are mounted under `/auth`.
 
-| Method | Endpoint | Description |
-|---|---|---|
-| POST | `/auth/register` | Register a new user |
-| POST | `/auth/login` | Authenticate a user |
-| POST | `/auth/logout` | Clear the authentication cookie |
-| POST | `/auth/forgot-password` | Request a password reset email |
-| POST | `/auth/password-reset` | Submit a password reset |
-| GET | `/auth/profile` | Retrieve the authenticated user's profile |
+| Method | Endpoint                | Description                               |
+| ------ | ----------------------- | ----------------------------------------- |
+| POST   | `/auth/register`        | Register a new user                       |
+| POST   | `/auth/login`           | Authenticate a user                       |
+| POST   | `/auth/logout`          | Clear the authentication cookie           |
+| POST   | `/auth/forgot-password` | Request a password reset email            |
+| POST   | `/auth/password-reset`  | Submit a password reset                   |
+| GET    | `/auth/profile`         | Retrieve the authenticated user's profile |
 
 Authentication uses an HTTP-only cookie named `bbo_auth`.
 
@@ -52,10 +52,9 @@ Frontend requests requiring authenticated sessions must include credentials.
 Example:
 
 ```javascript
-const response = await fetch(
-  `${API_BASE_URL}/auth/profile`,
-  { credentials: "include" }
-);
+const response = await fetch(`${API_BASE_URL}/auth/profile`, {
+  credentials: "include",
+});
 ```
 
 Authentication request bodies and validation requirements are defined by the corresponding controller implementations.
@@ -156,17 +155,17 @@ Multiple resource categories can be requested in a single call.
 
 ### Query Parameters
 
-| Parameter | Description |
-|---|---|
-| `types` | Comma-separated resource categories |
-| `location` | ZIP code or address |
-| `zip` | Alternative ZIP-code input |
-| `lat` | Search origin latitude |
-| `lon` | Search origin longitude |
-| `maxDistance` | Maximum distance in miles |
-| `limit` | Geoapify result limit |
-| `category` | Optional grocery Geoapify category |
-| `conditions` | Optional Geoapify conditions parameter |
+| Parameter     | Description                            |
+| ------------- | -------------------------------------- |
+| `types`       | Comma-separated resource categories    |
+| `location`    | ZIP code or address                    |
+| `zip`         | Alternative ZIP-code input             |
+| `lat`         | Search origin latitude                 |
+| `lon`         | Search origin longitude                |
+| `maxDistance` | Maximum distance in miles              |
+| `limit`       | Geoapify result limit                  |
+| `category`    | Optional grocery Geoapify category     |
+| `conditions`  | Optional Geoapify conditions parameter |
 
 Supported resource categories:
 
@@ -307,15 +306,15 @@ Users can only retrieve and delete their own favorites.
 
 ### Endpoints
 
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | `/favorites` | Retrieve all favorites |
-| GET | `/favorites?type=grocery` | Retrieve grocery favorites |
-| GET | `/favorites?type=restaurant` | Retrieve restaurant favorites |
-| GET | `/favorites?type=recipe` | Retrieve recipe favorites |
-| GET | `/favorites/:id` | Retrieve an individual favorite |
-| POST | `/favorites` | Save a favorite |
-| DELETE | `/favorites/:id` | Remove a favorite |
+| Method | Endpoint                     | Description                     |
+| ------ | ---------------------------- | ------------------------------- |
+| GET    | `/favorites`                 | Retrieve all favorites          |
+| GET    | `/favorites?type=grocery`    | Retrieve grocery favorites      |
+| GET    | `/favorites?type=restaurant` | Retrieve restaurant favorites   |
+| GET    | `/favorites?type=recipe`     | Retrieve recipe favorites       |
+| GET    | `/favorites/:id`             | Retrieve an individual favorite |
+| POST   | `/favorites`                 | Save a favorite                 |
+| DELETE | `/favorites/:id`             | Remove a favorite               |
 
 Favorites are returned in descending creation-date order.
 
@@ -328,17 +327,17 @@ Save an item to the authenticated user's favorites.
 
 #### Request Fields
 
-| Field | Type | Required | Description |
-|---|---|---|---|
-| itemType | String | Yes | grocery, restaurant, or recipe |
-| itemSubtype | String | No | Grocery resource subtype |
-| sourceProvider | String | Yes | External data provider |
-| externalItemId | String or integer | Yes | External provider's item ID |
-| itemName | String | Yes | Display name or recipe title |
-| address | String | No | Location address |
-| latitude | Number | No | Location latitude |
-| longitude | Number | No | Location longitude |
-| imageUrl | String | No | HTTP or HTTPS image URL |
+| Field          | Type              | Required | Description                    |
+| -------------- | ----------------- | -------- | ------------------------------ |
+| itemType       | String            | Yes      | grocery, restaurant, or recipe |
+| itemSubtype    | String            | No       | Grocery resource subtype       |
+| sourceProvider | String            | Yes      | External data provider         |
+| externalItemId | String or integer | Yes      | External provider's item ID    |
+| itemName       | String            | Yes      | Display name or recipe title   |
+| address        | String            | No       | Location address               |
+| latitude       | Number            | No       | Location latitude              |
+| longitude      | Number            | No       | Location longitude             |
+| imageUrl       | String            | No       | HTTP or HTTPS image URL        |
 
 Supported grocery subtypes:
 
@@ -447,13 +446,13 @@ HTTP 200 OK
 The following provider values are the standard conventions
 for frontend Favorites integration.
 
-| Search Result | itemType | itemSubtype | sourceProvider |
-|---|---|---|---|
-| Grocery store | grocery | grocery-store | geoapify |
-| Farmers' market | grocery | farmers-market | geoapify |
-| Food pantry | grocery | food-pantry | feeding-america |
-| Restaurant | restaurant | null | geoapify |
-| Recipe | recipe | null | spoonacular |
+| Search Result   | itemType   | itemSubtype    | sourceProvider  |
+| --------------- | ---------- | -------------- | --------------- |
+| Grocery store   | grocery    | grocery-store  | geoapify        |
+| Farmers' market | grocery    | farmers-market | geoapify        |
+| Food pantry     | grocery    | food-pantry    | feeding-america |
+| Restaurant      | restaurant | null           | geoapify        |
+| Recipe          | recipe     | null           | spoonacular     |
 
 The grocery search response uses `grocery` as its resource
 type. Map this value to `grocery-store` when saving a favorite.
@@ -464,13 +463,13 @@ not the Favorites source provider.
 ### Search Result Field Mapping
 
 | Favorites Field | Location Search Result | Recipe Search Result |
-|---|---|---|
-| externalItemId | String(item.id) | String(item.id) |
-| itemName | item.name | item.title |
-| address | item.address | null |
-| latitude | item.latitude | null |
-| longitude | item.longitude | null |
-| imageUrl | null | item.image |
+| --------------- | ---------------------- | -------------------- |
+| externalItemId  | String(item.id)        | String(item.id)      |
+| itemName        | item.name              | item.title           |
+| address         | item.address           | null                 |
+| latitude        | item.latitude          | null                 |
+| longitude       | item.longitude         | null                 |
+| imageUrl        | null                   | item.image           |
 
 External identifiers are stored and returned as strings,
 including numeric Spoonacular and Feeding America IDs.
@@ -494,7 +493,7 @@ const favorite = favorites.find(
   (saved) =>
     saved.itemType === itemType &&
     saved.sourceProvider === sourceProvider &&
-    saved.externalItemId === String(item.id)
+    saved.externalItemId === String(item.id),
 );
 
 const isFavorite = Boolean(favorite);
@@ -509,10 +508,9 @@ Do not use the external provider ID in the DELETE endpoint.
 #### Retrieve Favorites
 
 ```javascript
-const response = await fetch(
-  `${API_BASE_URL}/favorites`,
-  { credentials: "include" }
-);
+const response = await fetch(`${API_BASE_URL}/favorites`, {
+  credentials: "include",
+});
 
 if (!response.ok) {
   throw new Error("Unable to retrieve favorites");
@@ -525,17 +523,14 @@ const favorites = result.data;
 #### Save a Favorite
 
 ```javascript
-const response = await fetch(
-  `${API_BASE_URL}/favorites`,
-  {
-    method: "POST",
-    credentials: "include",
-    headers: {
-      "Content-Type": "application/json"
-    },
-    body: JSON.stringify(favoritePayload)
-  }
-);
+const response = await fetch(`${API_BASE_URL}/favorites`, {
+  method: "POST",
+  credentials: "include",
+  headers: {
+    "Content-Type": "application/json",
+  },
+  body: JSON.stringify(favoritePayload),
+});
 
 const result = await response.json();
 
@@ -549,13 +544,10 @@ const savedFavorite = result.data;
 #### Remove a Favorite
 
 ```javascript
-const response = await fetch(
-  `${API_BASE_URL}/favorites/${favorite.id}`,
-  {
-    method: "DELETE",
-    credentials: "include"
-  }
-);
+const response = await fetch(`${API_BASE_URL}/favorites/${favorite.id}`, {
+  method: "DELETE",
+  credentials: "include",
+});
 
 if (!response.ok) {
   throw new Error("Unable to remove favorite");
@@ -564,16 +556,16 @@ if (!response.ok) {
 
 ### HTTP Status Codes
 
-| Status | Description |
-|---|---|
-| 200 | Successful retrieval or deletion |
-| 201 | Favorite successfully created |
-| 400 | Invalid request data, filter, or favorite ID |
-| 401 | Missing or invalid authentication |
-| 404 | Favorite not found or not owned by the user |
-| 409 | Favorite already exists |
-| 429 | API rate limit exceeded |
-| 500 | Internal server or database error |
+| Status | Description                                  |
+| ------ | -------------------------------------------- |
+| 200    | Successful retrieval or deletion             |
+| 201    | Favorite successfully created                |
+| 400    | Invalid request data, filter, or favorite ID |
+| 401    | Missing or invalid authentication            |
+| 404    | Favorite not found or not owned by the user  |
+| 409    | Favorite already exists                      |
+| 429    | API rate limit exceeded                      |
+| 500    | Internal server or database error            |
 
 ### Input Validation
 
@@ -621,3 +613,183 @@ migration instead.
 
 Do not execute the complete development SQL schema against
 an existing populated database.
+
+---
+
+## 9. User Profile and Account Management
+
+The account management API allows authenticated users to retrieve and update their personal information, dietary preferences, notification preferences, and account password.
+
+### Authentication
+
+All account management endpoints require a valid `bbo_auth` HTTP-only authentication cookie.
+
+Frontend requests must include `credentials: "include"`.
+
+The PATCH endpoints use the shared `requireAuth` middleware to verify authentication and identify the current user.
+
+### Endpoints
+
+| Method | Endpoint              | Description                                         |
+| ------ | --------------------- | --------------------------------------------------- |
+| GET    | `/auth/profile`       | Retrieve account information and preferences        |
+| PATCH  | `/auth/profile`       | Update personal information and dietary preferences |
+| PATCH  | `/auth/notifications` | Update notification preferences                     |
+| PATCH  | `/auth/password`      | Change the account password                         |
+
+### GET /auth/profile
+
+Returns the authenticated user's profile, dietary preferences, and notification preferences. Default preference values are returned when no preference record exists.
+
+#### Example Successful Response
+
+```json
+{
+  "status": "success",
+  "data": {
+    "user": {
+      "id": 1,
+      "firstName": "Test",
+      "lastName": "User",
+      "email": "test@example.com",
+      "zipcode": "32801",
+      "dietaryPreferences": {
+        "vegetarian": false,
+        "vegan": false,
+        "glutenFree": false,
+        "organic": false,
+        "lowCarb": false,
+        "highProtein": false
+      },
+      "notificationPreferences": {
+        "emailNotifications": true,
+        "recipeRecommendations": true,
+        "localFoodEvents": false,
+        "newResources": true
+      }
+    }
+  }
+}
+```
+
+### PATCH /auth/profile
+
+Updates the authenticated user's first name, last name, ZIP code, and optional dietary preferences.
+
+#### Example Request
+
+```json
+{
+  "firstName": "Test",
+  "lastName": "User",
+  "zipcode": "32801",
+  "dietaryPreferences": {
+    "vegetarian": true,
+    "vegan": false,
+    "glutenFree": true,
+    "organic": false,
+    "lowCarb": false,
+    "highProtein": true
+  }
+}
+```
+
+#### Input Validation
+
+- First and last names are required and limited to 50 characters each.
+- ZIP code must contain exactly five digits.
+- Dietary preferences are optional.
+- When provided, all six dietary preference values must be Boolean.
+- The account email address is not editable through this endpoint.
+
+Profile and dietary preference updates are performed within a database transaction.
+
+Saved dietary preferences are used to initialize supported filters on the Recipes and Restaurants pages. Users may adjust these filters during individual searches.
+
+### PATCH /auth/notifications
+
+Saves the authenticated user's notification preferences.
+
+#### Example Request
+
+```json
+{
+  "notificationPreferences": {
+    "emailNotifications": true,
+    "recipeRecommendations": true,
+    "localFoodEvents": false,
+    "newResources": true
+  }
+}
+```
+
+All four notification settings are required and must be Boolean values.
+
+Notification preferences are stored for future notification functionality. Saving these settings does not initiate automated notification delivery.
+
+### PATCH /auth/password
+
+Changes the authenticated user's password after validating the current password.
+
+#### Example Request
+
+```json
+{
+  "currentPassword": "ExampleOldPassword123",
+  "newPassword": "ExampleNewPassword456",
+  "confirmPassword": "ExampleNewPassword456"
+}
+```
+
+#### Password Validation and Security
+
+- All three password fields are required.
+- The current password must match the stored password hash.
+- The new password must contain at least 12 characters.
+- The new password must not exceed 72 UTF-8 bytes.
+- The new password and confirmation must match.
+- The current password cannot be reused.
+- Passwords are hashed using bcrypt.
+- Existing password reset tokens are cleared after a successful change.
+- Password change requests are limited to five attempts per authenticated user within 15 minutes.
+- Existing authentication tokens are not automatically revoked by a password change.
+
+### HTTP Status Codes
+
+| Status | Description                                 |
+| ------ | ------------------------------------------- |
+| 200    | Request completed successfully              |
+| 400    | Invalid input or incorrect current password |
+| 401    | Missing or invalid authentication           |
+| 409    | Concurrent password modification            |
+| 429    | Rate limit exceeded                         |
+| 500    | Internal server error                       |
+
+### Database and Preference Persistence
+
+Account preferences are stored in the `user_preferences` table.
+
+A unique constraint on `user_id` enforces a maximum of one preference record per user.
+
+Preference records are created or updated using Prisma upsert operations. Dietary and notification preferences can be updated independently without overwriting unrelated settings.
+
+Temporary database conflicts are retried up to three total attempts.
+
+The existing foreign key relationship ensures preference records are deleted when the associated user is deleted.
+
+### Database Deployment
+
+The following migration is required before deploying the updated account management API:
+
+`backend/database/migrations/002_update_user_preferences.sql`
+
+The migration adds:
+
+- `is_organic`
+- `is_low_carb`
+- `local_food_events`
+- Unique constraint `user_preferences_unique_user`
+
+The Prisma schema and database reference schema must remain synchronized with the migration.
+
+Back up the target database and verify that no duplicate preference records exist before applying the migration. Regenerate Prisma Client before restarting the API service.
