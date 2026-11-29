@@ -3,6 +3,10 @@
 // API
 const RESTAURANT_API_URL = `${window.BBO_CONFIG.API_BASE_URL}/places/restaurants`;
 
+const restaurantFavorites = 
+  window.BBOFavoriteButtons.createController("restaurant");
+
+
 // Restaurant details panel
 const detailsContent = document.getElementById("detailsContent");
 
@@ -725,6 +729,40 @@ if (!hasValidWebsite) {
 
   restaurantModal.show();
 }
+
+// fav records
+
+// favorite records 
+function getRestaurantFavoriteItem(restaurant) {
+
+  if (
+      restaurant.id == null ||
+      String(restaurant.id).trim() === ""
+  ) {
+    return null;
+  }
+
+  return {
+    itemType: "restaurant",
+
+    sourceProvider: "geoapify",
+
+    externalItemId: String(restaurant.id).trim(),
+
+    itemName: restaurant.name || "Unnamed Location",
+
+    address: typeof location.address === "string"
+      ? location.address
+      : null,
+
+    latitude: location.latitude ?? null,
+
+    longitude: location.longitude ?? null,
+  };
+}
+
+
+
 // Display restaurant cards from API results
 function renderRestaurants(restaurants, searchContext) {
   restaurantGrid.replaceChildren();
@@ -843,7 +881,25 @@ function renderRestaurants(restaurants, searchContext) {
       card.classList.add("selected");
     });
 
-    restaurantGrid.appendChild(card);
+    // container for restaurant card and fav button
+    const row = document.createElement("div");
+
+    row.className = "restaurant-result-row";
+
+    row.appendChild(card);
+
+    // fav button
+    const favoriteItem = getRestaurantFavoriteItem(restaurant);
+
+    if (favoriteItem) {
+
+      const favoriteButton = 
+        restaurantFavorites.createButton(favoriteItem);
+
+        row.appendChild(favoriteButton);
+    }
+
+    restaurantGrid.appendChild(row);
   });
 }
 
@@ -918,11 +974,16 @@ async function searchRestaurants() {
       selectedCuisine,
     };
 
+    if (latestRestaurantResults.length > 0 ) {
+      await restaurantFavorites.load();
+    }
+
     const sortedRestaurants = sortRestaurantResults(latestRestaurantResults);
 
     renderRestaurants(sortedRestaurants, latestRestaurantSearchContext);
 
     updateRestaurantMap(sortedRestaurants);
+    
   } catch (error) {
     console.error("Restaurant search failed:", error);
 

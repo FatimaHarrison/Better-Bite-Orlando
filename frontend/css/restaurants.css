@@ -1387,6 +1387,33 @@ body > #footer-container {
 
 .restaurant-detail-directions .restaurant-direction-link i {
     font-size: 14px;
+  }
+
+  /* Restaurant card and favorite button layout */
+
+.restaurant-result-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    min-width: 0;
+}
+
+.restaurant-result-row .restaurant-card {
+    grid-area: 1 / 1;
+    width: 100%;
+    min-width: 0;
+}
+
+.restaurant-result-row:has(> .favorite-button) .restaurant-card {
+    padding-right: 65px;
+}
+
+.restaurant-result-row > .favorite-button {
+    grid-area: 1 / 1;
+    
+    justify-self: end;
+    align-self: center;
+    margin-right: 15px;
+    z-index: 1;
 }
 
 /* ==========================================

@@ -3,6 +3,9 @@
 // API
 const GROCERY_API_URL = `${window.BBO_CONFIG.API_BASE_URL}/places/groceries`;
 
+const groceryFavorites =
+  window.BBOFavoriteButtons.createController("grocery");
+
 // DOM Elements
 const groceryForm = document.getElementById("grocery-search-form");
 const groceryZip = document.getElementById("grocery-zip");
@@ -663,6 +666,51 @@ viewDetailsButton.addEventListener("click", () => {
   groceryMap.invalidateSize();
 }
 
+
+// favorite records 
+function getGroceryFavoriteItem(location) {
+
+  const subtypes = {
+    grocery: "grocery-store",
+    "farmers-market": "farmers-market", 
+    "food-pantry": "food-pantry"
+  };
+
+  if (
+      location.id == null ||
+      String(location.id).trim() === "" ||
+      !subtypes[location.type]
+
+  ) {
+    return null;
+  }
+
+  return {
+    itemType: "grocery",
+
+    itemSubtype: subtypes[location.type],
+
+    sourceProvider: location.type === "food-pantry"
+      ? "feeding-america"
+      : "geoapify",
+
+    externalItemId: String(location.id).trim(),
+
+    itemName: location.name || "Unnamed Location",
+
+    address: typeof location.address === "string"
+      ? location.address
+      : null,
+
+    latitude: location.latitude ?? null,
+
+    longitude: location.longitude ?? null,
+  };
+}
+
+
+
+
 // Generate grocery Cards from API results
 function renderGroceryResults(locations) {
   groceryResults.replaceChildren();
@@ -750,8 +798,25 @@ function renderGroceryResults(locations) {
       showGroceryDetails(location);
     });
 
+
+    const row = document.createElement("div");
+
+    row.className = "grocery-result-row";
+
+    row.appendChild(card);
+
+    const favoriteItem = getGroceryFavoriteItem(location);
+
+    if (favoriteItem) {
+
+      const favoriteButton =
+        groceryFavorites.createButton(favoriteItem);
+
+      row.appendChild(favoriteButton);
+    }
+
     // card to the results
-    groceryResults.appendChild(card);
+    groceryResults.appendChild(row);
   });
 }
 
@@ -912,8 +977,13 @@ async function searchGroceries(event) {
     // Save and display the latest results
     groceryLocations = data;
 
+    await groceryFavorites.load();
+
     renderVisibleGroceryResults(true);
     updateGroceryMap(groceryLocations);
+
+
+
   } catch (error) {
     console.error("Grocery search failed:", error);
 
