@@ -1,0 +1,148 @@
+/* ==========================================
+   BETTER BITE ORLANDO
+   SHARED FAVORITE BUTTONS
+========================================== */
+
+/* Default favorite button */
+.favorite-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+
+    background-color: var(--bbo-white, #ffffff);
+    color: var(--bbo-primary, #416b32);
+
+    border: 1px solid #d3ded3;
+    border-radius: 50%;
+
+    font-size: 20px;
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s ease;
+}
+
+/* Hover effect */
+.favorite-button:hover {
+    background-color: #fff1f1;
+    color: #b42318;
+    transform: scale(1.08);
+}
+
+/* Saved favorite */
+.favorite-button[aria-pressed="true"] {
+    background-color: #fff1f1;
+    color: #b42318;
+    border-color: #b42318;
+}
+
+/* Keyboard accessibility */
+.favorite-button:focus-visible {
+    outline: 3px solid var(--bbo-primary, #416b32);
+    outline-offset: 3px;
+}
+
+/* API request in progress */
+.favorite-button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+    transform: none;
+}
+
+/* ==========================================
+   GROCERY AND RESTAURANT FAVORITES
+========================================== */
+
+.grocery-result-row,
+.restaurant-result-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+}
+
+.grocery-result-row > .favorite-button,
+.restaurant-result-row > .favorite-button {
+    margin: 0;
+}
+
+/* Allow the result card to use available space */
+.grocery-result-row > .grocery-result-card,
+.restaurant-result-row > .restaurant-card {
+    flex: 1;
+    min-width: 0;
+}
+
+/* ==========================================
+   RECIPE FAVORITES
+========================================== */
+
+.recipe-result-row {
+    position: relative;
+    width: 100%;
+}
+
+.recipe-result-row > .recipe-card {
+    width: 100%;
+}
+
+.recipe-result-row > .favorite-button {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 2;
+    background-color: #ffffff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* ==========================================
+   RECIPE DETAILS FAVORITE BUTTON
+========================================== */
+
+#recipe-detail-favorite {
+    margin-top: 15px;
+}
+
+#recipe-detail-favorite .favorite-button {
+    width: auto;
+    min-width: 150px;
+    height: 42px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 0 18px;
+
+    border-radius: 25px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 576px) {
+    .grocery-result-row,
+    .restaurant-result-row {
+        gap: 8px;
+    }
+
+    .favorite-button {
+        width: 36px;
+        height: 36px;
+        font-size: 18px;
+    }
+
+    #recipe-detail-favorite .favorite-button {
+        min-width: 135px;
+    }
+}

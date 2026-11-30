@@ -4,6 +4,32 @@
 const RESTAURANT_API_URL =
     `${window.BBO_CONFIG.API_BASE_URL}/places/restaurants`;
 
+// Shared restaurant favorites controller
+const restaurantFavorites =
+    window.BBOFavoriteButtons.createController("restaurant");
+
+// Load saved favorites
+const restaurantFavoritesReady = restaurantFavorites.load();
+
+// Build a restaurant favorite item using the shared API format
+function getRestaurantFavoriteItem(restaurant) {
+    if (restaurant.id == null || String(restaurant.id).trim() === "") {
+        return null;
+    }
+
+    return {
+        itemType: "restaurant",
+        sourceProvider: "geoapify",
+        externalItemId: String(restaurant.id).trim(),
+        itemName: restaurant.name || "Unnamed Location",
+        address: typeof restaurant.address === "string"
+            ? restaurant.address
+            : null,
+        latitude: restaurant.latitude ?? null,
+        longitude: restaurant.longitude ?? null
+    };
+}
+
 // Restaurant details panel
 const detailsContent = document.getElementById("detailsContent");
 
@@ -70,9 +96,9 @@ function initializeRestaurantMap() {
     // Refresh map dimensions after browser layout
     requestAnimationFrame(() => {
 
-    restaurantMap.invalidateSize();
+        restaurantMap.invalidateSize();
 
-});
+    });
 }
 
 // Display restaurant locations on map
@@ -113,74 +139,74 @@ function updateRestaurantMap(restaurants) {
         address.textContent =
             restaurant.address || "Address unavailable";
 
-  // Transportation directions inside map popup
-const directionsContainer = document.createElement("div");
-directionsContainer.className = "restaurant-map-directions";
+        // Transportation directions inside map popup
+        const directionsContainer = document.createElement("div");
+        directionsContainer.className = "restaurant-map-directions";
 
-const transportationModes = [
-    { label: "Drive", mode: "driving", icon: "bi-car-front" },
-    { label: "Bus", mode: "transit", icon: "bi-bus-front" },
-    { label: "Walk", mode: "walking", icon: "bi-person-walking" }
-];
+        const transportationModes = [
+            { label: "Drive", mode: "driving", icon: "bi-car-front" },
+            { label: "Bus", mode: "transit", icon: "bi-bus-front" },
+            { label: "Walk", mode: "walking", icon: "bi-person-walking" }
+        ];
 
-transportationModes.forEach((transport) => {
+        transportationModes.forEach((transport) => {
 
-    const link = document.createElement("a");
+            const link = document.createElement("a");
 
-    link.href = getRestaurantDirectionsUrl(
-        restaurant,
-        transport.mode
-    );
+            link.href = getRestaurantDirectionsUrl(
+                restaurant,
+                transport.mode
+            );
 
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
 
-    link.className = "restaurant-direction-link";
+            link.className = "restaurant-direction-link";
 
-    const icon = document.createElement("i");
-    icon.className = `bi ${transport.icon}`;
+            const icon = document.createElement("i");
+            icon.className = `bi ${transport.icon}`;
 
-    link.append(
-        icon,
-        document.createTextNode(transport.label)
-    );
+            link.append(
+                icon,
+                document.createTextNode(transport.label)
+            );
 
-    directionsContainer.appendChild(link);
-});
-
-popup.append(
-    name,
-    address,
-    directionsContainer
-);
-
-marker.bindPopup(popup);
-
-// Select restaurant when marker is clicked
-marker.on("click", () => {
-
-    selectedRestaurant = restaurant;
-
-    // Update restaurant details
-    showRestaurantDetails(restaurant);
-
-    // Highlight corresponding restaurant card
-    restaurantGrid
-        .querySelectorAll(".restaurant-card")
-        .forEach((card) => {
-            card.classList.remove("selected");
+            directionsContainer.appendChild(link);
         });
 
-    const restaurantIndex = restaurants.indexOf(restaurant);
+        popup.append(
+            name,
+            address,
+            directionsContainer
+        );
 
-    const cards = restaurantGrid.querySelectorAll(".restaurant-card");
+        marker.bindPopup(popup);
 
-    if (cards[restaurantIndex]) {
-        cards[restaurantIndex].classList.add("selected");
-    }
-});
+        // Select restaurant when marker is clicked
+        marker.on("click", () => {
 
-marker.addTo(restaurantMarkers);
+            selectedRestaurant = restaurant;
+
+            // Update restaurant details
+            showRestaurantDetails(restaurant);
+
+            // Highlight corresponding restaurant card
+            restaurantGrid
+                .querySelectorAll(".restaurant-card")
+                .forEach((card) => {
+                    card.classList.remove("selected");
+                });
+
+            const restaurantIndex = restaurants.indexOf(restaurant);
+
+            const cards = restaurantGrid.querySelectorAll(".restaurant-card");
+
+            if (cards[restaurantIndex]) {
+                cards[restaurantIndex].classList.add("selected");
+            }
+        });
+
+        marker.addTo(restaurantMarkers);
 
         restaurantLocationMarkers.set(restaurant, marker);
     });
@@ -196,17 +222,16 @@ marker.addTo(restaurantMarkers);
         );
     }
 
-// Allow the browser to finish laying out the map
-requestAnimationFrame(() => {
+    // Allow the browser to finish laying out the map
+    requestAnimationFrame(() => {
 
-    restaurantMap.invalidateSize();
+        restaurantMap.invalidateSize();
 
-});}
-
-
+    });
+}
 
 // Retrieve healthy restaurant search results
-async function fetchRestaurants(zip, maxDistance = 10, conditions = [], cuisine = "" ) {
+async function fetchRestaurants(zip, maxDistance = 10, conditions = [], cuisine = "") {
 
     const params = new URLSearchParams({
         location: zip,
@@ -214,7 +239,7 @@ async function fetchRestaurants(zip, maxDistance = 10, conditions = [], cuisine 
     });
 
     // add dietary preferences to the API request
-    if (conditions.length > 0 ) {
+    if (conditions.length > 0) {
         params.set("conditions", conditions.join(","));
     }
 
@@ -230,7 +255,6 @@ async function fetchRestaurants(zip, maxDistance = 10, conditions = [], cuisine 
     if (cuisineCategories[cuisine]) {
         params.set("category", cuisineCategories[cuisine]);
     }
-
 
     const response = await fetch(
         `${RESTAURANT_API_URL}?${params}`
@@ -253,7 +277,6 @@ async function fetchRestaurants(zip, maxDistance = 10, conditions = [], cuisine 
     return data;
 }
 
-
 // Restaurant page elements
 const restaurantGrid = document.getElementById("restaurantGrid");
 const resultCount = document.getElementById("resultCount");
@@ -271,18 +294,17 @@ function showRestaurantDetails(restaurant) {
     selectedRestaurant = restaurant;
 
     // Focus selected restaurant on map
-const selectedMarker = restaurantLocationMarkers.get(restaurant);
+    const selectedMarker = restaurantLocationMarkers.get(restaurant);
 
-if (selectedMarker && restaurantMap) {
+    if (selectedMarker && restaurantMap) {
 
-    restaurantMap.setView(
-        selectedMarker.getLatLng(),
-        15
-    );
+        restaurantMap.setView(
+            selectedMarker.getLatLng(),
+            15
+        );
 
-    selectedMarker.openPopup();
-}
-
+        selectedMarker.openPopup();
+    }
 
     const name = restaurant.name || "Unnamed Restaurant";
     const address = restaurant.address || "Address unavailable";
@@ -314,54 +336,54 @@ if (selectedMarker && restaurantMap) {
     const actions = document.createElement("div");
     actions.className = "restaurant-detail-actions";
 
-// Transportation options
-const transportationModes = [
-    { label: "Drive", mode: "driving", icon: "bi-car-front" },
-    { label: "Bus", mode: "transit", icon: "bi-bus-front" },
-    { label: "Walk", mode: "walking", icon: "bi-person-walking" }
-];
+    // Transportation options
+    const transportationModes = [
+        { label: "Drive", mode: "driving", icon: "bi-car-front" },
+        { label: "Bus", mode: "transit", icon: "bi-bus-front" },
+        { label: "Walk", mode: "walking", icon: "bi-person-walking" }
+    ];
 
-const hasDestination =
-    address !== "Address unavailable" ||
-    (
-        restaurant.latitude != null &&
-        restaurant.longitude != null &&
-        Number.isFinite(Number(restaurant.latitude)) &&
-        Number.isFinite(Number(restaurant.longitude))
-    );
-
-if (hasDestination) {
-
-    const directionsContainer = document.createElement("div");
-    directionsContainer.className = "restaurant-detail-directions";
-
-    transportationModes.forEach((transport) => {
-
-        const link = document.createElement("a");
-
-        link.href = getRestaurantDirectionsUrl(
-            restaurant,
-            transport.mode
+    const hasDestination =
+        address !== "Address unavailable" ||
+        (
+            restaurant.latitude != null &&
+            restaurant.longitude != null &&
+            Number.isFinite(Number(restaurant.latitude)) &&
+            Number.isFinite(Number(restaurant.longitude))
         );
 
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
+    if (hasDestination) {
 
-        link.className = "restaurant-direction-link";
+        const directionsContainer = document.createElement("div");
+        directionsContainer.className = "restaurant-detail-directions";
 
-        const icon = document.createElement("i");
-        icon.className = `bi ${transport.icon}`;
+        transportationModes.forEach((transport) => {
 
-        link.append(
-            icon,
-            document.createTextNode(transport.label)
-        );
+            const link = document.createElement("a");
 
-        directionsContainer.appendChild(link);
-    });
+            link.href = getRestaurantDirectionsUrl(
+                restaurant,
+                transport.mode
+            );
 
-    actions.appendChild(directionsContainer);
-}
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+
+            link.className = "restaurant-direction-link";
+
+            const icon = document.createElement("i");
+            icon.className = `bi ${transport.icon}`;
+
+            link.append(
+                icon,
+                document.createTextNode(transport.label)
+            );
+
+            directionsContainer.appendChild(link);
+        });
+
+        actions.appendChild(directionsContainer);
+    }
 
     details.append(
         heading,
@@ -373,6 +395,7 @@ if (hasDestination) {
 
     detailsContent.appendChild(details);
 }
+
 // Display restaurant cards from API results
 function renderRestaurants(restaurants) {
 
@@ -475,10 +498,22 @@ function renderRestaurants(restaurants) {
             card.classList.add("selected");
         });
 
-        restaurantGrid.appendChild(card);
+        // Shared Favorites integration
+        const row = document.createElement("div");
+        row.className = "restaurant-result-row";
+        row.appendChild(card);
+
+        const favoriteItem = getRestaurantFavoriteItem(restaurant);
+
+        if (favoriteItem) {
+            const favoriteButton =
+                restaurantFavorites.createButton(favoriteItem);
+
+            row.appendChild(favoriteButton);
+        }
+
+        restaurantGrid.appendChild(row);
     });
-
-
 }
 
 // Search restaurants using the deployed backend
@@ -500,7 +535,7 @@ async function searchRestaurants() {
     );
 
     if (unsupportedDiets.length > 0) {
-        alert("One or more selected dietary preferences are not supported.")
+        alert("One or more selected dietary preferences are not supported.");
         return;
     }
 
@@ -513,12 +548,15 @@ async function searchRestaurants() {
     resultCount.textContent = "";
 
     try {
+        // Wait for saved favorites to load before rendering buttons
+        await restaurantFavoritesReady;
+
         const restaurants = await fetchRestaurants(
-        zip,
-        maxDistance,
-        selectedDiets,
-        selectedCuisine
-    );
+            zip,
+            maxDistance,
+            selectedDiets,
+            selectedCuisine
+        );
 
         // Reset previous restaurant selection
         selectedRestaurant = null;
@@ -589,7 +627,6 @@ locationInput.addEventListener("keydown", (event) => {
         event.preventDefault();
         searchRestaurants();
     }
-
 });
 
 // Initialize restaurant map
@@ -602,7 +639,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // display instruction before searching restaurants
     restaurantGrid.textContent =
-    "Select your preferences and click Search to explore nearby restaurants.";
+        "Select your preferences and click Search to explore nearby restaurants.";
 
     // Recalculate Leaflet dimensions after layout
     requestAnimationFrame(() => {

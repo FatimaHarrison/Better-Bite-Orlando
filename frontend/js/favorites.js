@@ -5,21 +5,18 @@
 ========================================== */
 
 (() => {
+
     "use strict";
 
-    // ==========================================
+    // =====================================
     // API CONFIGURATION
-    // ==========================================
+    // =====================================
 
-    const API_BASE_URL =
-        (window.BBO_CONFIG?.API_BASE_URL || "").replace(/\/$/, "");
+    const favoritesAPI = window.BBOFavorites;
 
-    const FAVORITES_URL = `${API_BASE_URL}/favorites`;
-    const PROFILE_URL = `${API_BASE_URL}/auth/profile`;
-
-    // ==========================================
-    // DOM ELEMENTS
-    // ==========================================
+    // =====================================
+    // PAGE ELEMENTS
+    // =====================================
 
     const loadingMessage = document.getElementById("favorites-loading");
     const errorMessage = document.getElementById("favorites-error");
@@ -28,420 +25,451 @@
 
     const tabs = document.querySelectorAll(".favorites-tab");
 
-    const categories = ["grocery", "restaurant", "recipe"];
+    const categories = {
+        grocery: {
+            grid: document.getElementById("grocery-grid"),
+            empty: document.getElementById("grocery-empty"),
+            panel: document.getElementById("grocery-panel"),
+            page: "groceries.html"
+        },
+
+        restaurant: {
+            grid: document.getElementById("restaurant-grid"),
+            empty: document.getElementById("restaurant-empty"),
+            panel: document.getElementById("restaurant-panel"),
+            page: "restaurants.html"
+        },
+
+        recipe: {
+            grid: document.getElementById("recipe-grid"),
+            empty: document.getElementById("recipe-empty"),
+            panel: document.getElementById("recipe-panel"),
+            page: "recipes.html"
+        }
+    };
+
+    // =====================================
+    // VARIABLES
+    // =====================================
 
     let favorites = [];
     let activeCategory = "grocery";
 
     const fallbackImage = "../images/homepage-img.jpg";
 
-
-    /* ==========================================
-       HELPER FUNCTIONS
-    ========================================== */
-
-    function getElement(id) {
-        return document.getElementById(id);
-    }
-
-    function getSafeImageUrl(url) {
-        if (!url) {
-            return fallbackImage;
-        }
-
-        try {
-            const imageUrl = new URL(url, window.location.href);
-
-            if (
-                imageUrl.protocol === "http:" ||
-                imageUrl.protocol === "https:"
-            ) {
-                return imageUrl.href;
-            }
-        } catch (error) {
-            console.warn("Invalid favorite image URL:", error);
-        }
-
-        return fallbackImage;
-    }
-
-    function getCategoryLabel(favorite) {
-        if (favorite.itemType === "grocery") {
-            const subtypes = {
-                "grocery-store": "Grocery Store",
-                "farmers-market": "Farmers Market",
-                "food-pantry": "Food Pantry"
-            };
-
-            return subtypes[favorite.itemSubtype] || "Groceries";
-        }
-
-        if (favorite.itemType === "restaurant") {
-            return "Restaurant";
-        }
-
-        return "Recipe";
-    }
+    // =====================================
+    // LOADING AND ERROR MESSAGES
+    // =====================================
 
     function showLoading() {
+
         loadingMessage.hidden = false;
         errorMessage.hidden = true;
 
-        categories.forEach(category => {
-            getElement(`${category}-panel`).hidden = true;
+        Object.values(categories).forEach(category => {
+            category.panel.hidden = true;
         });
+
     }
 
     function hideLoading() {
+
         loadingMessage.hidden = true;
+
     }
 
     function showError(message) {
+
         hideLoading();
+
         errorMessage.hidden = false;
 
-        const errorText = errorMessage.querySelector("p");
+        errorMessage.querySelector("p").textContent = message;
 
-        if (errorText && message) {
-            errorText.textContent = message;
-        }
-
-        categories.forEach(category => {
-            getElement(`${category}-panel`).hidden = true;
+        Object.values(categories).forEach(category => {
+            category.panel.hidden = true;
         });
+
     }
 
-
-    /* ==========================================
-       AUTHENTICATION CHECK
-    ========================================== */
-
-    async function checkAuthentication() {
-        if (!API_BASE_URL) {
-            console.error("API_BASE_URL is missing from config.js.");
-            showError("Unable to connect to the server.");
-            return false;
-        }
-
-        try {
-            const response = await fetch(PROFILE_URL, {
-                method: "GET",
-                credentials: "include",
-                cache: "no-store"
-            });
-
-            if (response.status === 401 || response.status === 403) {
-                window.location.replace("login.html");
-                return false;
-            }
-
-            if (!response.ok) {
-                throw new Error("Unable to verify your login session.");
-            }
-
-            return true;
-
-        } catch (error) {
-            console.error("Authentication check failed:", error);
-
-            showError(
-                "Unable to verify your login session. Please try again."
-            );
-
-            return false;
-        }
-    }
-
-
-    /* ==========================================
-       LOAD FAVORITES FROM API
-    ========================================== */
+    // =====================================
+    // LOAD FAVORITES FROM API
+    // =====================================
 
     async function loadFavorites() {
+
         showLoading();
 
         try {
-            const response = await fetch(FAVORITES_URL, {
-                method: "GET",
-                credentials: "include",
-                cache: "no-store"
-            });
 
-            if (response.status === 401 || response.status === 403) {
-                window.location.replace("login.html");
-                return;
+            if (!favoritesAPI) {
+                throw new Error("Favorites API could not be loaded.");
             }
 
-            const result = await response.json();
+            favorites = await favoritesAPI.getFavorites();
 
-            if (!response.ok) {
-                throw new Error(
-                    result.error || "Unable to retrieve favorites."
-                );
+            if (!Array.isArray(favorites)) {
+                throw new Error("The Favorites API returned an invalid response.");
             }
 
-            if (
-                result.status !== "success" ||
-                !Array.isArray(result.data)
-            ) {
-                throw new Error("Unexpected favorites response.");
-            }
-
-            favorites = result.data;
+            updateFavoritesCount();
 
             hideLoading();
-            errorMessage.hidden = true;
 
             renderFavorites();
 
         } catch (error) {
-            console.error("Favorites loading failed:", error);
-            showError(error.message);
-        }
-    }
 
+            console.error("Unable to load favorites:", error);
 
-    /* ==========================================
-       RENDER FAVORITES
-    ========================================== */
+            if (error.status === 401 || error.status === 403) {
 
-    function renderFavorites() {
-        // Update total favorites count
-        favoritesCount.textContent =
-            `${favorites.length} ${favorites.length === 1 ? "Favorite" : "Favorites"}`;
+                window.location.href = "login.html";
+                return;
 
-        // Display favorites for each category
-        categories.forEach(category => {
-            const grid = getElement(`${category}-grid`);
-            const emptyMessage = getElement(`${category}-empty`);
+            }
 
-            const categoryFavorites = favorites.filter(
-                favorite => favorite.itemType === category
+            showError(
+                "We couldn't load your favorites. Please try again."
             );
 
-            grid.replaceChildren();
+        }
 
-            if (categoryFavorites.length === 0) {
-                emptyMessage.hidden = false;
-            } else {
-                emptyMessage.hidden = true;
-
-                categoryFavorites.forEach(favorite => {
-                    grid.appendChild(createFavoriteCard(favorite));
-                });
-            }
-        });
-
-        showCategory(activeCategory);
     }
 
+    // =====================================
+    // UPDATE FAVORITES COUNT
+    // =====================================
 
-    /* ==========================================
-       CREATE FAVORITE CARD
-    ========================================== */
+    function updateFavoritesCount() {
 
-    function createFavoriteCard(favorite) {
+        const count = favorites.length;
+
+        favoritesCount.textContent =
+            `${count} ${count === 1 ? "Saved Item" : "Saved Items"}`;
+
+    }
+
+    // =====================================
+    // RENDER FAVORITES
+    // =====================================
+
+    function renderFavorites() {
+
+        // Clear existing cards
+
+        Object.values(categories).forEach(category => {
+
+            category.grid.innerHTML = "";
+
+            category.empty.hidden = true;
+
+        });
+
+        // Organize favorites by category
+
+        favorites.forEach(item => {
+
+            const category = categories[item.itemType];
+
+            if (!category) {
+                console.warn("Unknown favorite category:", item.itemType);
+                return;
+            }
+
+            const card = createFavoriteCard(item);
+
+            category.grid.appendChild(card);
+
+        });
+
+        // Show the active category
+
+        showCategory(activeCategory);
+
+    }
+
+    // =====================================
+    // CREATE FAVORITE CARD
+    // =====================================
+
+    function createFavoriteCard(item) {
+
         const card = document.createElement("article");
-        card.className = "favorite-card";
-        card.dataset.favoriteId = favorite.id;
 
-        // Image
+        card.className = "favorite-card";
+
+        // Image container
+
         const imageContainer = document.createElement("div");
+
         imageContainer.className = "favorite-card-image";
 
         const image = document.createElement("img");
-        image.src = getSafeImageUrl(favorite.imageUrl);
-        image.alt = favorite.itemName || "Saved favorite";
+
+        image.src = item.imageUrl || fallbackImage;
+        image.alt = item.itemName || "Saved favorite";
         image.loading = "lazy";
 
         image.addEventListener("error", () => {
             image.src = fallbackImage;
-        }, { once: true });
+            image.onerror = null;
+        });
 
         imageContainer.appendChild(image);
 
         // Card body
+
         const body = document.createElement("div");
+
         body.className = "favorite-card-body";
 
         // Title and category
+
         const titleRow = document.createElement("div");
+
         titleRow.className = "favorite-card-title-row";
 
         const title = document.createElement("h3");
-        title.textContent = favorite.itemName || "Unnamed Favorite";
+
+        title.textContent = item.itemName || "Untitled Favorite";
 
         const categoryTag = document.createElement("span");
+
         categoryTag.className = "favorite-category";
-        categoryTag.textContent = getCategoryLabel(favorite);
+
+        categoryTag.textContent =
+            item.itemType.charAt(0).toUpperCase() +
+            item.itemType.slice(1);
 
         titleRow.append(title, categoryTag);
 
-        // Address
-        const address = document.createElement("p");
-        address.className = "favorite-card-address";
-        address.textContent =
-            favorite.address || "Additional information unavailable.";
+        // Address or description
 
-        // Remove button
+        const description = document.createElement("p");
+
+        description.className = "favorite-card-address";
+
+        description.textContent =
+            item.address || "Saved to your favorites.";
+
+        // Card actions
+
+        const actions = document.createElement("div");
+
+        actions.className = "favorite-card-actions";
+
+        // View details link
+
+        const detailsLink = document.createElement("a");
+
+        detailsLink.className = "view-favorite-details";
+
+        detailsLink.textContent = "View Details";
+
+        const category = categories[item.itemType];
+
+        detailsLink.href =
+            `${category.page}?favoriteId=${encodeURIComponent(item.id)}`;
+
+        // Remove favorite button
+
         const removeButton = document.createElement("button");
-        removeButton.className = "remove-favorite-btn";
-        removeButton.type = "button";
-        removeButton.dataset.favoriteId = favorite.id;
 
-        const heartIcon = document.createElement("i");
-        heartIcon.className = "bi bi-heart-fill";
-        heartIcon.setAttribute("aria-hidden", "true");
+        removeButton.type = "button";
+
+        removeButton.className = "remove-favorite-btn";
+
+        removeButton.innerHTML =
+            '<i class="bi bi-heartbreak" aria-hidden="true"></i> Remove Favorite';
 
         removeButton.setAttribute(
             "aria-label",
-            `Remove ${favorite.itemName} from favorites`
+            `Remove ${item.itemName} from favorites`
         );
 
-        removeButton.append(
-            heartIcon,
-            document.createTextNode(" Remove Favorite")
-        );
+        removeButton.addEventListener("click", () => {
+            removeFavorite(item.id, removeButton);
+        });
 
-        body.append(titleRow, address, removeButton);
+        actions.append(detailsLink, removeButton);
+
+        // Assemble card
+
+        body.append(titleRow, description, actions);
+
         card.append(imageContainer, body);
 
         return card;
+
     }
 
+    // =====================================
+    // REMOVE FAVORITE
+    // =====================================
 
-    /* ==========================================
-       CATEGORY TABS
-    ========================================== */
+    async function removeFavorite(id, button) {
 
-    function showCategory(category) {
-        activeCategory = category;
+        if (!id || button.disabled) {
+            return;
+        }
+
+        const originalText = button.innerHTML;
+
+        button.disabled = true;
+
+        button.innerHTML =
+            '<i class="bi bi-arrow-repeat" aria-hidden="true"></i> Removing...';
+
+        try {
+
+            await favoritesAPI.removeFavorite(id);
+
+            // Remove from local favorites array
+
+            favorites = favorites.filter(item =>
+                String(item.id) !== String(id)
+            );
+
+            // Update page
+
+            updateFavoritesCount();
+
+            renderFavorites();
+
+        } catch (error) {
+
+            console.error("Unable to remove favorite:", error);
+
+            if (error.status === 401 || error.status === 403) {
+
+                window.location.href = "login.html";
+                return;
+
+            }
+
+            button.disabled = false;
+
+            button.innerHTML = originalText;
+
+            alert("Unable to remove this favorite. Please try again.");
+
+        }
+
+    }
+
+    // =====================================
+    // SWITCH CATEGORY TABS
+    // =====================================
+
+    function showCategory(categoryName) {
+
+        if (!categories[categoryName]) {
+            return;
+        }
+
+        activeCategory = categoryName;
+
+        // Update tabs
 
         tabs.forEach(tab => {
-            const selected = tab.dataset.type === category;
 
-            tab.classList.toggle("active", selected);
-            tab.setAttribute("aria-selected", String(selected));
-            tab.tabIndex = selected ? 0 : -1;
+            const isActive = tab.dataset.type === categoryName;
 
-            const panel = getElement(`${tab.dataset.type}-panel`);
-            panel.hidden = !selected;
+            tab.classList.toggle("active", isActive);
+
+            tab.setAttribute("aria-selected", String(isActive));
+
+            tab.tabIndex = isActive ? 0 : -1;
+
         });
+
+        // Show selected panel
+
+        Object.entries(categories).forEach(([name, category]) => {
+
+            const isActive = name === categoryName;
+
+            category.panel.hidden = !isActive;
+
+            if (isActive) {
+
+                const hasFavorites = favorites.some(item =>
+                    item.itemType === name
+                );
+
+                category.empty.hidden = hasFavorites;
+
+            }
+
+        });
+
     }
 
-    tabs.forEach((tab, index) => {
+    // =====================================
+    // TAB CLICK EVENTS
+    // =====================================
+
+    tabs.forEach(tab => {
+
         tab.addEventListener("click", () => {
+
             showCategory(tab.dataset.type);
+
         });
 
-        // Keyboard navigation
+    });
+
+    // =====================================
+    // KEYBOARD TAB NAVIGATION
+    // =====================================
+
+    tabs.forEach((tab, index) => {
+
         tab.addEventListener("keydown", event => {
+
             let nextIndex = index;
 
             if (event.key === "ArrowRight") {
                 nextIndex = (index + 1) % tabs.length;
-            } else if (event.key === "ArrowLeft") {
+            }
+
+            else if (event.key === "ArrowLeft") {
                 nextIndex = (index - 1 + tabs.length) % tabs.length;
-            } else if (event.key === "Home") {
+            }
+
+            else if (event.key === "Home") {
                 nextIndex = 0;
-            } else if (event.key === "End") {
+            }
+
+            else if (event.key === "End") {
                 nextIndex = tabs.length - 1;
-            } else {
+            }
+
+            else {
                 return;
             }
 
             event.preventDefault();
 
             tabs[nextIndex].focus();
+
             showCategory(tabs[nextIndex].dataset.type);
+
         });
+
     });
 
-
-    /* ==========================================
-       REMOVE FAVORITE THROUGH API
-    ========================================== */
-
-    async function removeFavorite(favoriteId, button) {
-        if (!favoriteId) {
-            return;
-        }
-
-        const originalText = button.textContent;
-
-        button.disabled = true;
-        button.textContent = "Removing...";
-
-        try {
-            const response = await fetch(
-                `${FAVORITES_URL}/${encodeURIComponent(favoriteId)}`,
-                {
-                    method: "DELETE",
-                    credentials: "include"
-                }
-            );
-
-            if (response.status === 401 || response.status === 403) {
-                window.location.replace("login.html");
-                return;
-            }
-
-            const result = await response.json();
-
-            if (!response.ok) {
-                throw new Error(
-                    result.error || "Unable to remove favorite."
-                );
-            }
-
-            // Update local favorites after successful deletion
-            favorites = favorites.filter(
-                favorite => String(favorite.id) !== String(favoriteId)
-            );
-
-            renderFavorites();
-
-        } catch (error) {
-            console.error("Unable to remove favorite:", error);
-
-            alert(error.message || "Unable to remove this favorite.");
-
-            button.disabled = false;
-            button.textContent = originalText;
-        }
-    }
-
-    // Event delegation for remove buttons
-    document.addEventListener("click", event => {
-        const button = event.target.closest(".remove-favorite-btn");
-
-        if (!button) {
-            return;
-        }
-
-        removeFavorite(button.dataset.favoriteId, button);
-    });
-
-
-    /* ==========================================
-       RETRY BUTTON
-    ========================================== */
+    // =====================================
+    // RETRY BUTTON
+    // =====================================
 
     retryButton.addEventListener("click", loadFavorites);
 
+    // =====================================
+    // INITIALIZE PAGE
+    // =====================================
 
-    /* ==========================================
-       INITIALIZE PAGE
-    ========================================== */
-
-    async function initializeFavoritesPage() {
-        const isAuthenticated = await checkAuthentication();
-
-        if (isAuthenticated) {
-            await loadFavorites();
-        }
-    }
-
-    initializeFavoritesPage();
+    loadFavorites();
 
 })();

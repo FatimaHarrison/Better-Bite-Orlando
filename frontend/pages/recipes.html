@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
   <head>
@@ -8,25 +9,43 @@
       content="Find healthy recipes, ingredients and nutrition information with Better Bite Orlando."
     />
     <title>Healthy Recipes | Better Bite Orlando</title>
+
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+
+    <!-- Bootstrap Icons -->
     <link
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
     />
+
+    <!-- Bootstrap and Global Styles -->
     <link rel="stylesheet" href="../css/bootstrap-custom.min.css" />
     <link rel="stylesheet" href="../css/theme.css" />
+
+    <!-- Shared Components -->
     <link rel="stylesheet" href="../css/navbar.css" />
     <link rel="stylesheet" href="../css/footer.css" />
+
+    <!-- Recipe Page -->
     <link rel="stylesheet" href="../css/recipes.css" />
+
+    <!-- Shared Favorites Styles -->
+    <link rel="stylesheet" href="../css/favorite-button.css" />
+    <link rel="stylesheet" href="../css/toast.css" />
   </head>
+
   <body>
+    <!-- Shared Navigation -->
     <div id="site-navbar"></div>
+
     <main class="recipes-page">
+      <!-- HERO SECTION -->
       <section class="recipes-hero" aria-labelledby="recipes-heading">
         <div class="container-xl">
           <h1 id="recipes-heading">Healthy Recipes</h1>
@@ -36,33 +55,45 @@
           </p>
         </div>
       </section>
+
+      <!-- RECIPE FILTERS -->
       <section class="recipes-filters container-xl" aria-label="Recipe filters">
         <fieldset>
           <legend>How much time do you have?</legend>
+
           <div class="recipe-filter-options" id="time-filters">
             <button type="button" data-time="15" aria-pressed="false">
-              15 min</button
-            ><button type="button" data-time="30" aria-pressed="false">
-              30 min</button
-            ><button type="button" data-time="45" aria-pressed="false">
-              45 min</button
-            ><button type="button" data-time="60" aria-pressed="false">
+              15 min
+            </button>
+            <button type="button" data-time="30" aria-pressed="false">
+              30 min
+            </button>
+            <button type="button" data-time="45" aria-pressed="false">
+              45 min
+            </button>
+            <button type="button" data-time="60" aria-pressed="false">
               1+ hour
             </button>
           </div>
         </fieldset>
+
         <fieldset>
           <legend>What are your Dietary Preferences?</legend>
+
           <div class="recipe-filter-options" id="diet-filters">
             <button type="button" data-diet="vegetarian" aria-pressed="false">
-              Vegetarian</button
-            ><button type="button" data-diet="vegan" aria-pressed="false">
-              Vegan</button
-            ><button type="button" data-diet="gluten free" aria-pressed="false">
-              Gluten-Free</button
-            ><button type="button" data-diet="low carb" aria-pressed="false">
-              Low Carb</button
-            ><button
+              Vegetarian
+            </button>
+            <button type="button" data-diet="vegan" aria-pressed="false">
+              Vegan
+            </button>
+            <button type="button" data-diet="gluten free" aria-pressed="false">
+              Gluten-Free
+            </button>
+            <button type="button" data-diet="low carb" aria-pressed="false">
+              Low Carb
+            </button>
+            <button
               type="button"
               data-diet="high protein"
               aria-pressed="false"
@@ -71,43 +102,58 @@
             </button>
           </div>
         </fieldset>
+
         <button type="button" class="clear-filters" id="clear-filters">
           Clear filters
         </button>
       </section>
+
+      <!-- RECIPE WORKSPACE -->
       <div class="container-xl recipes-workspace">
         <section class="recipes-results" aria-labelledby="results-heading">
           <div class="recipes-toolbar">
             <h2 id="results-heading">
               Results (<span id="result-count">0</span>)
             </h2>
+
             <div class="recipes-search">
-              <label for="recipe-search" class="visually-hidden"
-                >Search recipes</label
-              ><input
+              <label for="recipe-search" class="visually-hidden">
+                Search recipes
+              </label>
+
+              <input
                 id="recipe-search"
                 type="search"
                 placeholder="Search recipes"
                 autocomplete="off"
-              /><i class="bi bi-search" aria-hidden="true"></i>
+              />
+
+              <i class="bi bi-search" aria-hidden="true"></i>
             </div>
-            <label class="recipes-sort" for="recipe-sort"
-              >Sort by
+
+            <label class="recipes-sort" for="recipe-sort">
+              Sort by
+
               <select id="recipe-sort">
                 <option value="relevance">Most Relevant</option>
                 <option value="time">Cooking Time</option>
                 <option value="title">Name A–Z</option>
-              </select></label
-            >
+              </select>
+            </label>
           </div>
+
           <p id="recipes-status" role="status" aria-live="polite">
             Loading recipes…
           </p>
+
           <div class="recipes-grid" id="recipes-grid"></div>
+
           <button type="button" id="load-more" class="load-more" hidden>
             Load more recipes
           </button>
         </section>
+
+        <!-- RECIPE DETAILS -->
         <aside
           class="recipe-details"
           id="recipe-details"
@@ -122,11 +168,17 @@
           >
             <i class="bi bi-x-lg"></i>
           </button>
+
           <img id="detail-image" alt="" src="" loading="lazy" />
+
           <div class="detail-content">
             <h2 id="detail-title"></h2>
+
             <div class="detail-meta" id="detail-meta"></div>
+
             <div class="detail-tags" id="detail-tags"></div>
+
+            <!-- RECIPE DETAIL TABS -->
             <div class="detail-tabs" role="tablist" aria-label="Recipe details">
               <button
                 type="button"
@@ -136,8 +188,10 @@
                 aria-selected="true"
                 data-tab="overview"
               >
-                Overview</button
-              ><button
+                Overview
+              </button>
+
+              <button
                 type="button"
                 role="tab"
                 id="tab-ingredients"
@@ -145,8 +199,10 @@
                 aria-selected="false"
                 data-tab="ingredients"
               >
-                Ingredients</button
-              ><button
+                Ingredients
+              </button>
+
+              <button
                 type="button"
                 role="tab"
                 id="tab-nutrition"
@@ -157,24 +213,29 @@
                 Nutrition
               </button>
             </div>
+
             <div
               id="detail-panel"
               role="tabpanel"
               aria-labelledby="tab-overview"
             ></div>
+
+            <!-- SHARED FAVORITES CONTROL -->
             <div class="detail-actions">
-              <button type="button" id="save-recipe" class="save-recipe">
-                <i class="bi bi-heart" aria-hidden="true"></i> Save Recipe</button
-              ><a
+              <div id="recipe-detail-favorite"></div>
+
+              <a
                 id="recipe-source"
                 href="#"
                 target="_blank"
                 rel="noopener noreferrer"
                 hidden
-                >Full instructions
-                <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i
-              ></a>
+              >
+                Full instructions
+                <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+              </a>
             </div>
+
             <p id="save-status" role="status" aria-live="polite"></p>
           </div>
         </aside>
@@ -184,15 +245,22 @@
     <!-- Shared Footer -->
     <div id="footer-container"></div>
 
-    <!-- Bootstrap JS -->
+    <!-- Bootstrap JavaScript -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 
-    <!-- Shared Components JS -->
+    <!-- Shared Configuration -->
     <script src="../js/config.js"></script>
+
+    <!-- Shared Favorites Dependencies -->
+    <script src="../js/toast.js"></script>
+    <script src="../js/favorites-api.js"></script>
+    <script src="../js/favorite-button.js"></script>
+
+    <!-- Shared Components -->
     <script src="../js/navbar.js"></script>
     <script src="../js/footer.js"></script>
 
-    <!-- Page JS -->
+    <!-- Recipe Functionality -->
     <script src="../js/recipes.js"></script>
   </body>
 </html>
