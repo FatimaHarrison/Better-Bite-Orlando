@@ -7,25 +7,34 @@
 (() => {
     "use strict";
 
-    // API configuration
+    // ==========================================
+    // API CONFIGURATION
+    // ==========================================
+
     const API_BASE_URL =
         (window.BBO_CONFIG?.API_BASE_URL || "").replace(/\/$/, "");
 
     const FAVORITES_URL = `${API_BASE_URL}/favorites`;
+    const PROFILE_URL = `${API_BASE_URL}/auth/profile`;
 
-    // DOM elements
+    // ==========================================
+    // DOM ELEMENTS
+    // ==========================================
+
     const loadingMessage = document.getElementById("favorites-loading");
     const errorMessage = document.getElementById("favorites-error");
     const retryButton = document.getElementById("favorites-retry");
     const favoritesCount = document.getElementById("favorites-count");
 
     const tabs = document.querySelectorAll(".favorites-tab");
+
     const categories = ["grocery", "restaurant", "recipe"];
 
     let favorites = [];
     let activeCategory = "grocery";
 
     const fallbackImage = "../images/homepage-img.jpg";
+
 
     /* ==========================================
        HELPER FUNCTIONS
@@ -36,7 +45,9 @@
     }
 
     function getSafeImageUrl(url) {
-        if (!url) return fallbackImage;
+        if (!url) {
+            return fallbackImage;
+        }
 
         try {
             const imageUrl = new URL(url, window.location.href);
@@ -89,7 +100,6 @@
         hideLoading();
         errorMessage.hidden = false;
 
-        // Display the actual error if the HTML has an error text element
         const errorText = errorMessage.querySelector("p");
 
         if (errorText && message) {
@@ -101,17 +111,53 @@
         });
     }
 
+
+    /* ==========================================
+       AUTHENTICATION CHECK
+    ========================================== */
+
+    async function checkAuthentication() {
+        if (!API_BASE_URL) {
+            console.error("API_BASE_URL is missing from config.js.");
+            showError("Unable to connect to the server.");
+            return false;
+        }
+
+        try {
+            const response = await fetch(PROFILE_URL, {
+                method: "GET",
+                credentials: "include",
+                cache: "no-store"
+            });
+
+            if (response.status === 401 || response.status === 403) {
+                window.location.replace("login.html");
+                return false;
+            }
+
+            if (!response.ok) {
+                throw new Error("Unable to verify your login session.");
+            }
+
+            return true;
+
+        } catch (error) {
+            console.error("Authentication check failed:", error);
+
+            showError(
+                "Unable to verify your login session. Please try again."
+            );
+
+            return false;
+        }
+    }
+
+
     /* ==========================================
        LOAD FAVORITES FROM API
     ========================================== */
 
     async function loadFavorites() {
-        if (!API_BASE_URL) {
-            console.error("API_BASE_URL is missing from config.js.");
-            showError("The API configuration is missing.");
-            return;
-        }
-
         showLoading();
 
         try {
@@ -122,9 +168,8 @@
             });
 
             if (response.status === 401 || response.status === 403) {
-                throw new Error(
-                    `Authentication failed (${response.status}). Please check your login session.`
-                );
+                window.location.replace("login.html");
+                return;
             }
 
             const result = await response.json();
@@ -155,14 +200,17 @@
         }
     }
 
+
     /* ==========================================
        RENDER FAVORITES
     ========================================== */
 
     function renderFavorites() {
+        // Update total favorites count
         favoritesCount.textContent =
             `${favorites.length} ${favorites.length === 1 ? "Favorite" : "Favorites"}`;
 
+        // Display favorites for each category
         categories.forEach(category => {
             const grid = getElement(`${category}-grid`);
             const emptyMessage = getElement(`${category}-empty`);
@@ -187,6 +235,7 @@
         showCategory(activeCategory);
     }
 
+
     /* ==========================================
        CREATE FAVORITE CARD
     ========================================== */
@@ -196,6 +245,7 @@
         card.className = "favorite-card";
         card.dataset.favoriteId = favorite.id;
 
+        // Image
         const imageContainer = document.createElement("div");
         imageContainer.className = "favorite-card-image";
 
@@ -210,9 +260,11 @@
 
         imageContainer.appendChild(image);
 
+        // Card body
         const body = document.createElement("div");
         body.className = "favorite-card-body";
 
+        // Title and category
         const titleRow = document.createElement("div");
         titleRow.className = "favorite-card-title-row";
 
@@ -225,11 +277,13 @@
 
         titleRow.append(title, categoryTag);
 
+        // Address
         const address = document.createElement("p");
         address.className = "favorite-card-address";
         address.textContent =
             favorite.address || "Additional information unavailable.";
 
+        // Remove button
         const removeButton = document.createElement("button");
         removeButton.className = "remove-favorite-btn";
         removeButton.type = "button";
@@ -255,6 +309,7 @@
         return card;
     }
 
+
     /* ==========================================
        CATEGORY TABS
     ========================================== */
@@ -279,6 +334,7 @@
             showCategory(tab.dataset.type);
         });
 
+        // Keyboard navigation
         tab.addEventListener("keydown", event => {
             let nextIndex = index;
 
@@ -301,12 +357,15 @@
         });
     });
 
+
     /* ==========================================
        REMOVE FAVORITE THROUGH API
     ========================================== */
 
     async function removeFavorite(favoriteId, button) {
-        if (!favoriteId) return;
+        if (!favoriteId) {
+            return;
+        }
 
         const originalText = button.textContent;
 
@@ -323,7 +382,8 @@
             );
 
             if (response.status === 401 || response.status === 403) {
-                throw new Error("Authentication is required to remove favorites.");
+                window.location.replace("login.html");
+                return;
             }
 
             const result = await response.json();
@@ -334,6 +394,7 @@
                 );
             }
 
+            // Update local favorites after successful deletion
             favorites = favorites.filter(
                 favorite => String(favorite.id) !== String(favoriteId)
             );
@@ -350,13 +411,17 @@
         }
     }
 
+    // Event delegation for remove buttons
     document.addEventListener("click", event => {
         const button = event.target.closest(".remove-favorite-btn");
 
-        if (!button) return;
+        if (!button) {
+            return;
+        }
 
         removeFavorite(button.dataset.favoriteId, button);
     });
+
 
     /* ==========================================
        RETRY BUTTON
@@ -364,10 +429,19 @@
 
     retryButton.addEventListener("click", loadFavorites);
 
+
     /* ==========================================
        INITIALIZE PAGE
     ========================================== */
 
-    loadFavorites();
+    async function initializeFavoritesPage() {
+        const isAuthenticated = await checkAuthentication();
+
+        if (isAuthenticated) {
+            await loadFavorites();
+        }
+    }
+
+    initializeFavoritesPage();
 
 })();
