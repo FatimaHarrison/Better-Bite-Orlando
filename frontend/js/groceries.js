@@ -3,6 +3,9 @@
 // API
 const GROCERY_API_URL = `${window.BBO_CONFIG.API_BASE_URL}/places/groceries`;
 
+const groceryFavorites =
+  window.BBOFavoriteButtons.createController("grocery");
+
 // DOM Elements
 const groceryForm = document.getElementById("grocery-search-form");
 const groceryZip = document.getElementById("grocery-zip");
@@ -663,6 +666,51 @@ viewDetailsButton.addEventListener("click", () => {
   groceryMap.invalidateSize();
 }
 
+
+// favorite records 
+function getGroceryFavoriteItem(location) {
+
+  const subtypes = {
+    grocery: "grocery-store",
+    "farmers-market": "farmers-market", 
+    "food-pantry": "food-pantry"
+  };
+
+  if (
+      location.id == null ||
+      String(location.id).trim() === "" ||
+      !subtypes[location.type]
+
+  ) {
+    return null;
+  }
+
+  return {
+    itemType: "grocery",
+
+    itemSubtype: subtypes[location.type],
+
+    sourceProvider: location.type === "food-pantry"
+      ? "feeding-america"
+      : "geoapify",
+
+    externalItemId: String(location.id).trim(),
+
+    itemName: location.name || "Unnamed Location",
+
+    address: typeof location.address === "string"
+      ? location.address
+      : null,
+
+    latitude: location.latitude ?? null,
+
+    longitude: location.longitude ?? null,
+  };
+}
+
+
+
+
 // Generate grocery Cards from API results
 function renderGroceryResults(locations) {
   groceryResults.replaceChildren();
@@ -750,8 +798,25 @@ function renderGroceryResults(locations) {
       showGroceryDetails(location);
     });
 
+
+    const row = document.createElement("div");
+
+    row.className = "grocery-result-row";
+
+    row.appendChild(card);
+
+    const favoriteItem = getGroceryFavoriteItem(location);
+
+    if (favoriteItem) {
+
+      const favoriteButton =
+        groceryFavorites.createButton(favoriteItem);
+
+      row.appendChild(favoriteButton);
+    }
+
     // card to the results
-    groceryResults.appendChild(card);
+    groceryResults.appendChild(row);
   });
 }
 
@@ -825,6 +890,86 @@ async function loadUserZipCode() {
     console.warn("Unable to retrieve user ZIP code:", error);
   }
 }
+
+// Open a saved grocery location from My Favorites
+async function loadGroceryFromFavorite() {
+
+    const params = new URLSearchParams(window.location.search);
+
+    const favoriteId = params.get("favoriteId");
+
+    if (!favoriteId) return;
+
+    try {
+
+        const favorite =
+            await BBOFavorites.getFavoriteById(favoriteId);
+
+        if (!favorite || favorite.itemType !== "grocery") {
+            throw new Error("Invalid grocery favorite.");
+        }
+
+        const categoryMap = {
+            "grocery-store": "grocery",
+            "farmers-market": "farmers-market",
+            "food-pantry": "food-pantry"
+        };
+
+        // Reconstruct the discovery location
+        const location = {
+            id: favorite.externalItemId,
+
+            name: favorite.itemName,
+
+            type: categoryMap[favorite.itemSubtype],
+
+            address: favorite.address,
+
+            latitude: favorite.latitude,
+
+            longitude: favorite.longitude,
+
+            distanceMiles: null,
+
+            openingHours: null,
+
+            website: null
+        };
+
+        // Load saved heart states
+        await groceryFavorites.load();
+
+        // Display the saved location
+        groceryLocations = [location];
+
+        groceryResultsCount.textContent = "1";
+
+        renderVisibleGroceryResults(true);
+
+        // Display the location on the map
+        updateGroceryMap(groceryLocations);
+
+        // Automatically open the details modal
+        showGroceryDetails(location);
+
+    } catch (error) {
+
+        if (error.status === 401) {
+
+            window.location.href = "login.html";
+            return;
+        }
+
+        console.error("Unable to open favorite:", error);
+
+        window.BBOToast?.error(
+            "Unable to open favorite",
+            error.message || "Please try again."
+        );
+    }
+}
+
+
 
 // Search for groceries using backend api
 async function searchGroceries(event) {
@@ -912,8 +1057,13 @@ async function searchGroceries(event) {
     // Save and display the latest results
     groceryLocations = data;
 
+    await groceryFavorites.load();
+
     renderVisibleGroceryResults(true);
     updateGroceryMap(groceryLocations);
+
+
+
   } catch (error) {
     console.error("Grocery search failed:", error);
 
@@ -942,6 +1092,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   //initialzie interactive map
   initializeGroceryMap();
+
+  loadGroceryFromFavorite();
 
   // retrieve user zip code if available
   loadUserZipCode();

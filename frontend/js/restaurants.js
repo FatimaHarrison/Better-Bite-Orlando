@@ -3,6 +3,10 @@
 // API
 const RESTAURANT_API_URL = `${window.BBO_CONFIG.API_BASE_URL}/places/restaurants`;
 
+const restaurantFavorites = 
+  window.BBOFavoriteButtons.createController("restaurant");
+
+
 // Restaurant details panel
 const detailsContent = document.getElementById("detailsContent");
 
@@ -710,6 +714,40 @@ function showRestaurantDetails(restaurant) {
 
   restaurantModal.show();
 }
+
+// fav records
+
+// favorite records 
+function getRestaurantFavoriteItem(restaurant) {
+
+  if (
+      restaurant.id == null ||
+      String(restaurant.id).trim() === ""
+  ) {
+    return null;
+  }
+
+  return {
+    itemType: "restaurant",
+
+    sourceProvider: "geoapify",
+
+    externalItemId: String(restaurant.id).trim(),
+
+    itemName: restaurant.name || "Unnamed Location",
+
+    address: typeof restaurant.address === "string"
+      ? restaurant.address
+      : null,
+
+    latitude: restaurant.latitude ?? null,
+
+    longitude: restaurant.longitude ?? null,
+  };
+}
+
+
+
 // Display restaurant cards from API results
 function renderRestaurants(restaurants, searchContext) {
   restaurantGrid.replaceChildren();
@@ -828,8 +866,118 @@ function renderRestaurants(restaurants, searchContext) {
       card.classList.add("selected");
     });
 
-    restaurantGrid.appendChild(card);
+    // container for restaurant card and fav button
+    const row = document.createElement("div");
+
+    row.className = "restaurant-result-row";
+
+    row.appendChild(card);
+
+    // fav button
+    const favoriteItem = getRestaurantFavoriteItem(restaurant);
+
+    if (favoriteItem) {
+
+      const favoriteButton = 
+        restaurantFavorites.createButton(favoriteItem);
+
+        row.appendChild(favoriteButton);
+    }
+
+    restaurantGrid.appendChild(row);
   });
+}
+
+
+// Open a saved restaurant from My Favorites
+async function loadRestaurantFromFavorite() {
+
+    const params = new URLSearchParams(window.location.search);
+
+    const favoriteId = params.get("favoriteId");
+
+    if (!favoriteId) return;
+
+    searchBtn.disabled = true;
+    restaurantSort.disabled = true;
+
+    restaurantGrid.textContent = "Loading saved restaurant...";
+    emptyMessage.hidden = true;
+
+    try {
+
+        const favorite =
+            await BBOFavorites.getFavoriteById(favoriteId);
+
+        if (!favorite || favorite.itemType !== "restaurant") {
+            throw new Error("Invalid restaurant favorite.");
+        }
+
+        // Reconstruct the restaurant from saved database information
+        const restaurant = {
+            id: favorite.externalItemId,
+
+            name: favorite.itemName,
+
+            address: favorite.address,
+
+            latitude: favorite.latitude,
+
+            longitude: favorite.longitude,
+
+            distanceMiles: null,
+
+            openingHours: null,
+
+            website: null,
+
+            dietaryOptions: []
+        };
+
+        // Load saved favorite states
+        await restaurantFavorites.load();
+
+        // Store the selected restaurant
+        latestRestaurantResults = [restaurant];
+
+        selectedRestaurant = restaurant;
+
+        latestRestaurantSearchContext = null;
+
+        // Render the saved restaurant
+        renderRestaurants(latestRestaurantResults, null);
+
+        // Display the restaurant on the map
+        updateRestaurantMap(latestRestaurantResults);
+
+        // Automatically open restaurant details
+        showRestaurantDetails(restaurant);
+
+    } catch (error) {
+
+        if (error.status === 401) {
+
+            window.location.href = "login.html";
+            return;
+        }
+
+        console.error("Unable to open favorite:", error);
+
+        restaurantGrid.textContent =
+            "Unable to open the saved restaurant.";
+
+        resultCount.textContent = "0";
+
+        window.BBOToast?.error(
+            "Unable to open favorite",
+            error.message || "Please try again."
+        );
+
+    } finally {
+
+        searchBtn.disabled = false;
+        restaurantSort.disabled = false;
+    }
 }
 
 // Search restaurants using the deployed backend
@@ -903,11 +1051,16 @@ async function searchRestaurants() {
       selectedCuisine,
     };
 
+    if (latestRestaurantResults.length > 0 ) {
+      await restaurantFavorites.load();
+    }
+
     const sortedRestaurants = sortRestaurantResults(latestRestaurantResults);
 
     renderRestaurants(sortedRestaurants, latestRestaurantSearchContext);
 
     updateRestaurantMap(sortedRestaurants);
+    
   } catch (error) {
     console.error("Restaurant search failed:", error);
 
@@ -1018,6 +1171,9 @@ document.addEventListener("DOMContentLoaded", () => {
   restaurantPlaceholder.textContent = "Restaurant location will appear here.";
 
   restaurantGrid.replaceChildren(restaurantPlaceholder);
+
+  // Open saved restaurant when navigating from My Favorites
+  loadRestaurantFromFavorite();
 
   // Recalculate Leaflet dimensions after layout
   requestAnimationFrame(() => {

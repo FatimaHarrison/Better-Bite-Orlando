@@ -133,6 +133,11 @@
   border-radius: 3px;
 }
 
+/* Hide Favorites until authentication is confirmed */
+#navbar-favorites-item[hidden] {
+  display: none !important;
+}
+
 /* responsive Navigation */
 @media (max-width: 991.98px) {
   .site-header .navbar {

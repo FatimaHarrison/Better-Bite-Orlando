@@ -23,6 +23,8 @@
     <link rel="stylesheet" href="../css/navbar.css" />
     <link rel="stylesheet" href="../css/footer.css" />
     <link rel="stylesheet" href="../css/recipes.css" />
+    <link rel="stylesheet" href="../css/favorite-button.css" />
+    <link rel="stylesheet" href="../css/toast.css">
   </head>
   <body>
     <div id="site-navbar"></div>
@@ -163,9 +165,8 @@
               aria-labelledby="tab-overview"
             ></div>
             <div class="detail-actions">
-              <button type="button" id="save-recipe" class="save-recipe">
-                <i class="bi bi-heart" aria-hidden="true"></i> Save Recipe</button
-              ><a
+              <div id="recipe-detail-favorite"></div>
+              <a
                 id="recipe-source"
                 href="#"
                 target="_blank"
@@ -189,6 +190,9 @@
 
     <!-- Shared Components JS -->
     <script src="../js/config.js"></script>
+    <script src="../js/toast.js"></script>
+    <script src="../js/favorites-api.js"></script>
+    <script src="../js/favorite-button.js"></script>
     <script src="../js/navbar.js"></script>
     <script src="../js/footer.js"></script>
 

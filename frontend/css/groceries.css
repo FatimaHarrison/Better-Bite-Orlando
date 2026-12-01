@@ -938,6 +938,29 @@
     background-color: #FFF7ED;
 }
 
+/* Grocery card and favorite button layout */
+
+.grocery-result-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.grocery-result-row .grocery-result-card {
+    grid-area: 1 / 1;
+    min-width: 0;
+}
+
+.grocery-result-row:has(> .favorite-button) .grocery-result-card {
+    padding-right: 65px;
+}
+
+.grocery-result-row > .favorite-button {
+    grid-area: 1 / 1;
+    justify-self: end;
+    align-self: center;
+    margin-right: 15px;
+    z-index: 1;
+}
 
 /* ========================================
    ISSUE #64 - MOBILE GROCERY MAP LAYOUT
