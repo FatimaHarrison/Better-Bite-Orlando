@@ -1,105 +1,306 @@
-<!DOCTYPE html>
+
+<!doctype html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="View and manage your saved groceries, restaurants, and recipes.">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <meta
+        name="description"
+        content="View your saved healthy meals, restaurants, groceries, and recipes in Orlando."
+    >
+
     <title>My Favorites | Better Bite Orlando</title>
 
-    <!-- Shared fonts and theme -->
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Bootstrap Icons -->
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+    >
+
+    <!-- Custom Bootstrap Theme -->
     <link rel="stylesheet" href="../css/bootstrap-custom.min.css">
+
+    <!-- Global Theme -->
     <link rel="stylesheet" href="../css/theme.css">
+
+    <!-- Shared Components CSS -->
     <link rel="stylesheet" href="../css/navbar.css">
-    <link rel="stylesheet" href="../css/footer.css">
+
+    <!-- Favorites CSS -->
     <link rel="stylesheet" href="../css/favorites.css">
-    <link rel="stylesheet" href="../css/favorite-button.css">
-    <link rel="stylesheet" href="../css/toast.css">
+
+    <!-- Footer CSS -->
+    <link rel="stylesheet" href="../css/footer.css">
+
 </head>
-<body>
+
+<body class="favorites-page">
+
+    <!-- SHARED NAVBAR -->
     <div id="site-navbar"></div>
 
-    <main class="favorites-page">
-        <section class="favorites-hero" aria-labelledby="favorites-heading">
-            <div class="container-xl favorites-hero-layout">
+    <main>
+
+        <!-- HERO -->
+        <section class="favorites-hero">
+
+            <div class="favorites-hero-overlay"></div>
+
+            <div class="favorites-hero-content container">
+
+                <span class="favorites-eyebrow">
+                    YOUR PERSONAL COLLECTION
+                </span>
+
+                <h1>My Favorites</h1>
+
+                <p>
+                    Your saved spots, groceries, and recipes in one place.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- FAVORITES SECTION -->
+        <section
+            class="favorites-section container"
+            id="favorites-content"
+            aria-label="Saved favorites"
+        >
+
+            <!-- SECTION HEADING -->
+            <div class="favorites-heading">
+
                 <div>
-                    <h1 id="favorites-heading">My Favorites</h1>
-                    <p>Your saved groceries, restaurants, and recipes in one place.</p>
-                    <div class="favorites-hero-line" aria-hidden="true"></div>
+                    <h2>Saved Items</h2>
+                    <p>Keep track of the things you love.</p>
                 </div>
-                <div class="favorites-hero-icon" aria-hidden="true">
-                    <i class="bi bi-heart-fill"></i>
-                </div>
+
+                <span class="favorites-count" id="favorites-count">
+                    0 Saved
+                </span>
+
             </div>
+
+            <!-- CATEGORY TABS -->
+            <div
+                class="favorites-tabs"
+                role="tablist"
+                aria-label="Favorite categories"
+            >
+
+                <!-- GROCERIES -->
+                <button
+                    class="favorites-tab active"
+                    id="grocery-tab"
+                    type="button"
+                    role="tab"
+                    aria-selected="true"
+                    aria-controls="grocery-panel"
+                    data-type="grocery"
+                >
+                    <i class="bi bi-basket"></i>
+                    Groceries
+                </button>
+
+                <!-- RESTAURANTS -->
+                <button
+                    class="favorites-tab"
+                    id="restaurant-tab"
+                    type="button"
+                    role="tab"
+                    aria-selected="false"
+                    aria-controls="restaurant-panel"
+                    data-type="restaurant"
+                    tabindex="-1"
+                >
+                    <i class="bi bi-shop"></i>
+                    Restaurants
+                </button>
+
+                <!-- RECIPES -->
+                <button
+                    class="favorites-tab"
+                    id="recipe-tab"
+                    type="button"
+                    role="tab"
+                    aria-selected="false"
+                    aria-controls="recipe-panel"
+                    data-type="recipe"
+                    tabindex="-1"
+                >
+                    <i class="bi bi-journal-text"></i>
+                    Recipes
+                </button>
+
+            </div>
+
+            <!-- LOADING MESSAGE -->
+            <div class="favorites-message" id="favorites-loading">
+
+                <div class="favorites-spinner"></div>
+
+                <p>Loading your favorites...</p>
+
+            </div>
+
+            <!-- ERROR MESSAGE -->
+            <div class="favorites-error" id="favorites-error" hidden>
+
+                <i class="bi bi-exclamation-circle"></i>
+
+                <p>
+                    We couldn't load your favorites. Please try again.
+                </p>
+
+                <button
+                    class="favorites-retry-btn"
+                    id="favorites-retry"
+                    type="button"
+                >
+                    Try Again
+                </button>
+
+            </div>
+
+            <!-- GROCERY PANEL -->
+            <div
+                class="favorites-panel"
+                id="grocery-panel"
+                role="tabpanel"
+                aria-labelledby="grocery-tab"
+            >
+
+                <div
+                    class="favorites-grid"
+                    id="grocery-grid"
+                ></div>
+
+                <div
+                    class="favorites-empty"
+                    id="grocery-empty"
+                    hidden
+                >
+
+                    <i class="bi bi-basket"></i>
+
+                    <h3>No Saved Groceries Yet</h3>
+
+                    <p>
+                        Save grocery stores to keep your favorite places
+                        easy to find.
+                    </p>
+
+                    <a href="groceries.html">
+                        Explore Groceries
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- RESTAURANT PANEL -->
+            <div
+                class="favorites-panel"
+                id="restaurant-panel"
+                role="tabpanel"
+                aria-labelledby="restaurant-tab"
+                hidden
+            >
+
+                <div
+                    class="favorites-grid"
+                    id="restaurant-grid"
+                ></div>
+
+                <div
+                    class="favorites-empty"
+                    id="restaurant-empty"
+                    hidden
+                >
+
+                    <i class="bi bi-shop"></i>
+
+                    <h3>No Saved Restaurants Yet</h3>
+
+                    <p>
+                        Save healthy restaurants you would like to visit.
+                    </p>
+
+                    <a href="restaurants.html">
+                        Explore Restaurants
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- RECIPE PANEL -->
+            <div
+                class="favorites-panel"
+                id="recipe-panel"
+                role="tabpanel"
+                aria-labelledby="recipe-tab"
+                hidden
+            >
+
+                <div
+                    class="favorites-grid"
+                    id="recipe-grid"
+                ></div>
+
+                <div
+                    class="favorites-empty"
+                    id="recipe-empty"
+                    hidden
+                >
+
+                    <i class="bi bi-journal-text"></i>
+
+                    <h3>No Saved Recipes Yet</h3>
+
+                    <p>
+                        Save recipes you want to prepare and enjoy later.
+                    </p>
+
+                    <a href="recipes.html">
+                        Explore Recipes
+                    </a>
+
+                </div>
+
+            </div>
+
         </section>
 
-        <section class="container-xl favorites-content" aria-label="Saved favorites">
-            <p id="favorites-status" class="favorites-status" role="status" aria-live="polite">Loading your favorites…</p>
-            <p id="favorites-error" class="favorites-error" role="alert" hidden></p>
-            <button id="favorites-retry" class="btn btn-outline-primary" type="button" hidden>Try again</button>
-
-            <!-- Keep account-specific content hidden until the API authorizes access. -->
-            <div id="favorites-account-content" hidden>
-                <div class="favorites-tabs" role="tablist" aria-label="Favorite categories">
-                    <button id="favorites-tab-grocery" class="favorites-tab" type="button" role="tab"
-                        aria-selected="true" aria-controls="favorites-panel-grocery" data-type="grocery">
-                        <i class="bi bi-cart" aria-hidden="true"></i> Groceries
-                        <span class="favorites-count" id="favorites-count-grocery">0</span>
-                    </button>
-                    <button id="favorites-tab-restaurant" class="favorites-tab" type="button" role="tab"
-                        aria-selected="false" aria-controls="favorites-panel-restaurant" tabindex="-1" data-type="restaurant">
-                        <i class="bi bi-fork-knife" aria-hidden="true"></i> Restaurants
-                        <span class="favorites-count" id="favorites-count-restaurant">0</span>
-                    </button>
-                    <button id="favorites-tab-recipe" class="favorites-tab" type="button" role="tab"
-                        aria-selected="false" aria-controls="favorites-panel-recipe" tabindex="-1" data-type="recipe">
-                        <i class="bi bi-journal-text" aria-hidden="true"></i> Recipes
-                        <span class="favorites-count" id="favorites-count-recipe">0</span>
-                    </button>
-                </div>
-
-                <section id="favorites-panel-grocery" role="tabpanel" aria-labelledby="favorites-tab-grocery" tabindex="0">
-                    <div class="favorites-grid" id="favorites-grid-grocery"></div>
-                    <div class="favorites-empty" id="favorites-empty-grocery" hidden>
-                        <i class="bi bi-cart" aria-hidden="true"></i>
-                        <h2>No saved groceries yet</h2>
-                        <p>Save grocery stores, farmers markets, and food pantries to find them here.</p>
-                        <a class="btn btn-outline-primary" href="groceries.html">Explore Groceries</a>
-                    </div>
-                </section>
-                <section id="favorites-panel-restaurant" role="tabpanel" aria-labelledby="favorites-tab-restaurant" tabindex="0" hidden>
-                    <div class="favorites-grid" id="favorites-grid-restaurant"></div>
-                    <div class="favorites-empty" id="favorites-empty-restaurant" hidden>
-                        <i class="bi bi-fork-knife" aria-hidden="true"></i>
-                        <h2>No saved restaurants yet</h2>
-                        <p>Save restaurants you would like to visit again.</p>
-                        <a class="btn btn-outline-primary" href="restaurants.html">Explore Restaurants</a>
-                    </div>
-                </section>
-                <section id="favorites-panel-recipe" role="tabpanel" aria-labelledby="favorites-tab-recipe" tabindex="0" hidden>
-                    <div class="favorites-grid" id="favorites-grid-recipe"></div>
-                    <div class="favorites-empty" id="favorites-empty-recipe" hidden>
-                        <i class="bi bi-journal-text" aria-hidden="true"></i>
-                        <h2>No saved recipes yet</h2>
-                        <p>Save recipes you would like to cook at home.</p>
-                        <a class="btn btn-outline-primary" href="recipes.html">Explore Recipes</a>
-                    </div>
-                </section>
-            </div>
-        </section>
     </main>
 
+    <!-- SHARED FOOTER -->
     <div id="footer-container"></div>
 
+    <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Shared Components -->
     <script src="../js/config.js"></script>
-    <script src="../js/toast.js"></script>
-    <script src="../js/favorites-api.js"></script>
     <script src="../js/navbar.js"></script>
     <script src="../js/footer.js"></script>
-    <script src="../js/favorites.js"></script>
+
+    <!-- Favorites Functionality -->
+    <script src="../js/favorites-api.js"></script>
+    <script src="../js/favorites.js" defer></script>
+
 </body>
 </html>

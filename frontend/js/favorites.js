@@ -1,270 +1,475 @@
-/* Better Bite Orlando | My Favorites */
+
+/* ==========================================
+   BETTER BITE ORLANDO
+   MY FAVORITES PAGE
+========================================== */
+
 (() => {
+
     "use strict";
 
-    const api = window.BBOFavorites;
-    const $ = (id) => document.getElementById(id);
-    const tabs = [...document.querySelectorAll(".favorites-tab")];
-    const status = $("favorites-status");
-    const errorMessage = $("favorites-error");
-    const retry = $("favorites-retry");
-    const accountContent = $("favorites-account-content");
-    const pending = new Set();
+    // =====================================
+    // API CONFIGURATION
+    // =====================================
+
+    const favoritesAPI = window.BBOFavorites;
+
+    // =====================================
+    // PAGE ELEMENTS
+    // =====================================
+
+    const loadingMessage = document.getElementById("favorites-loading");
+    const errorMessage = document.getElementById("favorites-error");
+    const retryButton = document.getElementById("favorites-retry");
+    const favoritesCount = document.getElementById("favorites-count");
+
+    const tabs = document.querySelectorAll(".favorites-tab");
 
     const categories = {
-        grocery: { page: "groceries.html", label: "Groceries" },
-        restaurant: { page: "restaurants.html", label: "Restaurants" },
-        recipe: { page: "recipes.html", label: "Recipes" }
+        grocery: {
+            grid: document.getElementById("grocery-grid"),
+            empty: document.getElementById("grocery-empty"),
+            panel: document.getElementById("grocery-panel"),
+            page: "groceries.html"
+        },
+
+        restaurant: {
+            grid: document.getElementById("restaurant-grid"),
+            empty: document.getElementById("restaurant-empty"),
+            panel: document.getElementById("restaurant-panel"),
+            page: "restaurants.html"
+        },
+
+        recipe: {
+            grid: document.getElementById("recipe-grid"),
+            empty: document.getElementById("recipe-empty"),
+            panel: document.getElementById("recipe-panel"),
+            page: "recipes.html"
+        }
     };
 
-    let savedFavorites = [];
-    let loading = false;
+    // =====================================
+    // VARIABLES
+    // =====================================
 
-    function redirectToLogin() {
-        savedFavorites = [];
-        Object.keys(categories).forEach((type) => {
-            $(`favorites-grid-${type}`).replaceChildren();
-            $(`favorites-count-${type}`).textContent = "0";
+    let favorites = [];
+    let activeCategory = "grocery";
+
+    const fallbackImage = "../images/homepage-img.jpg";
+
+    // =====================================
+    // LOADING AND ERROR MESSAGES
+    // =====================================
+
+    function showLoading() {
+
+        loadingMessage.hidden = false;
+        errorMessage.hidden = true;
+
+        Object.values(categories).forEach(category => {
+            category.panel.hidden = true;
         });
-        accountContent.hidden = true;
-        window.location.replace("login.html");
+
     }
 
-    function showError(message = "") {
-        errorMessage.textContent = message;
-        errorMessage.hidden = !message;
+    function hideLoading() {
+
+        loadingMessage.hidden = true;
+
     }
 
-    function getAppearance(item) {
-        if (item.itemType === "recipe") {
-            return { label: "Recipe", icon: "bi-journal-text", style: "recipe" };
-        }
-        if (item.itemType === "restaurant") {
-            return { label: "Restaurant", icon: "bi-fork-knife", style: "restaurant" };
-        }
-        switch (item.itemSubtype) {
-            case "farmers-market":
-                return { label: "Farmers Market", icon: "bi-flower1", style: "farmers" };
-            case "food-pantry":
-                return { label: "Food Pantry", icon: "bi-heart", style: "pantry" };
-            case "grocery-store":
-                return { label: "Grocery Store", icon: "bi-shop", style: "grocery" };
-            default:
-                return { label: "Food Resource", icon: "bi-shop", style: "grocery" };
-        }
-    }
+    function showError(message) {
 
-    function safeImageUrl(value) {
-        if (typeof value !== "string" || !/^https?:\/\//i.test(value.trim())) return null;
-        try {
-            const url = new URL(value);
-            return ["http:", "https:"].includes(url.protocol) ? url.href : null;
-        } catch {
-            return null;
-        }
-    }
+        hideLoading();
 
-    function createIcon(name) {
-        const icon = document.createElement("i");
-        icon.className = `bi ${name}`;
-        icon.setAttribute("aria-hidden", "true");
-        return icon;
-    }
+        errorMessage.hidden = false;
 
-    function createCard(item) {
-        const appearance = getAppearance(item);
-        const name = item.itemName || "Unnamed favorite";
-        const card = document.createElement("article");
-        card.className = `favorite-card favorite-card--${appearance.style}`;
+        errorMessage.querySelector("p").textContent = message;
 
-        const art = document.createElement("div");
-        art.className = "favorite-card-art";
-        const fallback = createIcon(appearance.icon);
-        const imageUrl = safeImageUrl(item.imageUrl);
-
-        if (item.itemType === "recipe" && imageUrl) {
-            const image = document.createElement("img");
-            image.alt = "";
-            image.loading = "lazy";
-            image.addEventListener("error", () => image.replaceWith(fallback), { once: true });
-            image.src = imageUrl;
-            art.appendChild(image);
-        } else {
-            art.appendChild(fallback);
-        }
-
-        // Reuse the shared heart styling; My Favorites only removes saved items.
-        const heart = document.createElement("button");
-        heart.type = "button";
-        heart.className = "favorite-button";
-        heart.setAttribute("aria-pressed", "true");
-        heart.setAttribute("aria-label", `Remove ${name} from favorites`);
-        heart.title = "Remove from favorites";
-        heart.appendChild(createIcon("bi-heart-fill"));
-        heart.addEventListener("click", () => removeFavorite(item, card, heart));
-        art.appendChild(heart);
-
-        const body = document.createElement("div");
-        body.className = "favorite-card-body";
-
-        const badge = document.createElement("span");
-        badge.className = "favorite-card-badge";
-        badge.textContent = appearance.label;
-
-        const title = document.createElement("h2");
-        title.textContent = name;
-        body.append(badge, title);
-
-        if (item.itemType !== "recipe") {
-            const address = document.createElement("p");
-            address.className = "favorite-card-address";
-            address.append(createIcon("bi-geo-alt"), document.createTextNode(` ${item.address || "Address unavailable"}`));
-            body.appendChild(address);
-        }
-
-        // #89 will use this favoriteId to open the exact item's details.
-        const link = document.createElement("a");
-        link.className = "favorite-card-link";
-        const category = categories[item.itemType];
-        link.href = `${category.page}?favoriteId=${encodeURIComponent(item.id)}`;
-        link.textContent = `Open ${category.label} `;
-        link.setAttribute("aria-label", `Open ${category.label} for ${name}`);
-        link.appendChild(createIcon("bi-arrow-right"));
-        body.appendChild(link);
-
-        card.append(art, body);
-        return card;
-    }
-
-    function updateCategory(type) {
-        const count = savedFavorites.filter((item) => item.itemType === type).length;
-        $(`favorites-count-${type}`).textContent = String(count);
-        $(`favorites-empty-${type}`).hidden = count !== 0;
-    }
-
-    function renderFavorites() {
-        Object.keys(categories).forEach((type) => {
-            const grid = $(`favorites-grid-${type}`);
-            const items = savedFavorites.filter((item) => item.itemType === type);
-            grid.replaceChildren(...items.map(createCard));
-            updateCategory(type);
+        Object.values(categories).forEach(category => {
+            category.panel.hidden = true;
         });
+
     }
 
-    async function removeFavorite(item, card, button) {
-    const key = String(item.id);
-
-    if (pending.has(key)) return;
-
-    // Confirm before removing a favorite
-    const confirmed = window.confirm(
-        `Are you sure you want to remove "${item.itemName || "this item"}" from your favorites?`
-    );
-
-    if (!confirmed) return;
-
-    pending.add(key);
-        
-        button.disabled = true;
-        showError();
-        status.textContent = "";
-
-        try {
-            await api.removeFavorite(item.id);
-            // Only remove the card after the backend confirms success.
-            savedFavorites = savedFavorites.filter((favorite) => String(favorite.id) !== key);
-            const grid = card.parentElement;
-            const nextButton = card.nextElementSibling?.querySelector(".favorite-button") ||
-                card.previousElementSibling?.querySelector(".favorite-button");
-            const shouldRestoreFocus = card.contains(document.activeElement) || document.activeElement === document.body;
-            card.remove();
-            updateCategory(item.itemType);
-
-            if (window.BBOToast) {
-
-    window.BBOToast.success(
-        "Removed from Favorites",
-        item.itemName || "Item"
-    );
-
-} else {
-
-    status.textContent =
-        `${item.itemName || "Item"} removed from favorites.`;
-}
-
-            if (shouldRestoreFocus && !$(`favorites-panel-${item.itemType}`).hidden) {
-                const target = nextButton?.isConnected && !nextButton.disabled
-                    ? nextButton
-                    : grid?.querySelector(".favorite-button:not(:disabled)") || $(`favorites-tab-${item.itemType}`);
-                target?.focus();
-            }
-        } catch (error) {
-            if (error.status === 401) {
-                redirectToLogin();
-                return;
-            }
-            showError(error.message || "Unable to remove this favorite. Please try again.");
-        } finally {
-            pending.delete(key);
-            button.disabled = false;
-        }
-    }
-
-    function activateTab(type, moveFocus = false) {
-        tabs.forEach((tab) => {
-            const active = tab.dataset.type === type;
-            tab.setAttribute("aria-selected", String(active));
-            tab.tabIndex = active ? 0 : -1;
-            $(`favorites-panel-${tab.dataset.type}`).hidden = !active;
-            if (active && moveFocus) tab.focus();
-        });
-    }
-
-    tabs.forEach((tab, index) => {
-        tab.addEventListener("click", () => activateTab(tab.dataset.type));
-        tab.addEventListener("keydown", (event) => {
-            let next;
-            switch (event.key) {
-                case "ArrowRight": next = (index + 1) % tabs.length; break;
-                case "ArrowLeft": next = (index - 1 + tabs.length) % tabs.length; break;
-                case "Home": next = 0; break;
-                case "End": next = tabs.length - 1; break;
-                default: return;
-            }
-            event.preventDefault();
-            activateTab(tabs[next].dataset.type, true);
-        });
-    });
+    // =====================================
+    // LOAD FAVORITES FROM API
+    // =====================================
 
     async function loadFavorites() {
-        if (loading) return;
-        loading = true;
-        accountContent.hidden = true;
-        retry.hidden = true;
-        status.textContent = "Loading your favorites…";
-        showError();
+
+        showLoading();
 
         try {
-            const items = await api.getFavorites();
-            if (!Array.isArray(items)) throw new Error("Unexpected Favorites API response.");
-            savedFavorites = items.filter((item) => item && Object.hasOwn(categories, item.itemType) && item.id != null);
-            renderFavorites();
-            status.textContent = "";
-            accountContent.hidden = false;
-        } catch (error) {
-            status.textContent = "";
-            if (error.status === 401) {
-                redirectToLogin();
-                return;
+
+            if (!favoritesAPI) {
+                throw new Error("Favorites API could not be loaded.");
             }
-            showError(error.message || "Unable to load favorites. Please try again.");
-            retry.hidden = false;
-        } finally {
-            loading = false;
+
+            favorites = await favoritesAPI.getFavorites();
+
+            if (!Array.isArray(favorites)) {
+                throw new Error("The Favorites API returned an invalid response.");
+            }
+
+            updateFavoritesCount();
+
+            hideLoading();
+
+            renderFavorites();
+
+        } catch (error) {
+
+            console.error("Unable to load favorites:", error);
+
+            if (error.status === 401 || error.status === 403) {
+
+                window.location.href = "login.html";
+                return;
+
+            }
+
+            showError(
+                "We couldn't load your favorites. Please try again."
+            );
+
         }
+
     }
 
-    retry.addEventListener("click", loadFavorites);
+    // =====================================
+    // UPDATE FAVORITES COUNT
+    // =====================================
+
+    function updateFavoritesCount() {
+
+        const count = favorites.length;
+
+        favoritesCount.textContent =
+            `${count} ${count === 1 ? "Saved Item" : "Saved Items"}`;
+
+    }
+
+    // =====================================
+    // RENDER FAVORITES
+    // =====================================
+
+    function renderFavorites() {
+
+        // Clear existing cards
+
+        Object.values(categories).forEach(category => {
+
+            category.grid.innerHTML = "";
+
+            category.empty.hidden = true;
+
+        });
+
+        // Organize favorites by category
+
+        favorites.forEach(item => {
+
+            const category = categories[item.itemType];
+
+            if (!category) {
+                console.warn("Unknown favorite category:", item.itemType);
+                return;
+            }
+
+            const card = createFavoriteCard(item);
+
+            category.grid.appendChild(card);
+
+        });
+
+        // Show the active category
+
+        showCategory(activeCategory);
+
+    }
+
+    // =====================================
+    // CREATE FAVORITE CARD
+    // =====================================
+
+    function createFavoriteCard(item) {
+
+        const card = document.createElement("article");
+
+        card.className = "favorite-card";
+
+        // Image container
+
+        const imageContainer = document.createElement("div");
+
+        imageContainer.className = "favorite-card-image";
+
+        const image = document.createElement("img");
+
+        image.src = item.imageUrl || fallbackImage;
+        image.alt = item.itemName || "Saved favorite";
+        image.loading = "lazy";
+
+        image.addEventListener("error", () => {
+            image.src = fallbackImage;
+            image.onerror = null;
+        });
+
+        imageContainer.appendChild(image);
+
+        // Card body
+
+        const body = document.createElement("div");
+
+        body.className = "favorite-card-body";
+
+        // Title and category
+
+        const titleRow = document.createElement("div");
+
+        titleRow.className = "favorite-card-title-row";
+
+        const title = document.createElement("h3");
+
+        title.textContent = item.itemName || "Untitled Favorite";
+
+        const categoryTag = document.createElement("span");
+
+        categoryTag.className = "favorite-category";
+
+        categoryTag.textContent =
+            item.itemType.charAt(0).toUpperCase() +
+            item.itemType.slice(1);
+
+        titleRow.append(title, categoryTag);
+
+        // Address or description
+
+        const description = document.createElement("p");
+
+        description.className = "favorite-card-address";
+
+        description.textContent =
+            item.address || "Saved to your favorites.";
+
+        // Card actions
+
+        const actions = document.createElement("div");
+
+        actions.className = "favorite-card-actions";
+
+        // View details link
+
+        const detailsLink = document.createElement("a");
+
+        detailsLink.className = "view-favorite-details";
+
+        detailsLink.textContent = "View Details";
+
+        const category = categories[item.itemType];
+
+        detailsLink.href =
+            `${category.page}?favoriteId=${encodeURIComponent(item.id)}`;
+
+        // Remove favorite button
+
+        const removeButton = document.createElement("button");
+
+        removeButton.type = "button";
+
+        removeButton.className = "remove-favorite-btn";
+
+        removeButton.innerHTML =
+            '<i class="bi bi-heartbreak" aria-hidden="true"></i> Remove Favorite';
+
+        removeButton.setAttribute(
+            "aria-label",
+            `Remove ${item.itemName} from favorites`
+        );
+
+        removeButton.addEventListener("click", () => {
+            removeFavorite(item.id, removeButton);
+        });
+
+        actions.append(detailsLink, removeButton);
+
+        // Assemble card
+
+        body.append(titleRow, description, actions);
+
+        card.append(imageContainer, body);
+
+        return card;
+
+    }
+
+    // =====================================
+    // REMOVE FAVORITE
+    // =====================================
+
+    async function removeFavorite(id, button) {
+
+        if (!id || button.disabled) {
+            return;
+        }
+
+        const originalText = button.innerHTML;
+
+        button.disabled = true;
+
+        button.innerHTML =
+            '<i class="bi bi-arrow-repeat" aria-hidden="true"></i> Removing...';
+
+        try {
+
+            await favoritesAPI.removeFavorite(id);
+
+            // Remove from local favorites array
+
+            favorites = favorites.filter(item =>
+                String(item.id) !== String(id)
+            );
+
+            // Update page
+
+            updateFavoritesCount();
+
+            renderFavorites();
+
+        } catch (error) {
+
+            console.error("Unable to remove favorite:", error);
+
+            if (error.status === 401 || error.status === 403) {
+
+                window.location.href = "login.html";
+                return;
+
+            }
+
+            button.disabled = false;
+
+            button.innerHTML = originalText;
+
+            alert("Unable to remove this favorite. Please try again.");
+
+        }
+
+    }
+
+    // =====================================
+    // SWITCH CATEGORY TABS
+    // =====================================
+
+    function showCategory(categoryName) {
+
+        if (!categories[categoryName]) {
+            return;
+        }
+
+        activeCategory = categoryName;
+
+        // Update tabs
+
+        tabs.forEach(tab => {
+
+            const isActive = tab.dataset.type === categoryName;
+
+            tab.classList.toggle("active", isActive);
+
+            tab.setAttribute("aria-selected", String(isActive));
+
+            tab.tabIndex = isActive ? 0 : -1;
+
+        });
+
+        // Show selected panel
+
+        Object.entries(categories).forEach(([name, category]) => {
+
+            const isActive = name === categoryName;
+
+            category.panel.hidden = !isActive;
+
+            if (isActive) {
+
+                const hasFavorites = favorites.some(item =>
+                    item.itemType === name
+                );
+
+                category.empty.hidden = hasFavorites;
+
+            }
+
+        });
+
+    }
+
+    // =====================================
+    // TAB CLICK EVENTS
+    // =====================================
+
+    tabs.forEach(tab => {
+
+        tab.addEventListener("click", () => {
+
+            showCategory(tab.dataset.type);
+
+        });
+
+    });
+
+    // =====================================
+    // KEYBOARD TAB NAVIGATION
+    // =====================================
+
+    tabs.forEach((tab, index) => {
+
+        tab.addEventListener("keydown", event => {
+
+            let nextIndex = index;
+
+            if (event.key === "ArrowRight") {
+                nextIndex = (index + 1) % tabs.length;
+            }
+
+            else if (event.key === "ArrowLeft") {
+                nextIndex = (index - 1 + tabs.length) % tabs.length;
+            }
+
+            else if (event.key === "Home") {
+                nextIndex = 0;
+            }
+
+            else if (event.key === "End") {
+                nextIndex = tabs.length - 1;
+            }
+
+            else {
+                return;
+            }
+
+            event.preventDefault();
+
+            tabs[nextIndex].focus();
+
+            showCategory(tabs[nextIndex].dataset.type);
+
+        });
+
+    });
+
+    // =====================================
+    // RETRY BUTTON
+    // =====================================
+
+    retryButton.addEventListener("click", loadFavorites);
+
+    // =====================================
+    // INITIALIZE PAGE
+    // =====================================
+
     loadFavorites();
+
 })();

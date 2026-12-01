@@ -1,4 +1,5 @@
-/* Fav botton */
+
+/* Shared Favorites Button Controller */
 
 window.BBOFavoriteButtons = {
 
@@ -10,12 +11,14 @@ window.BBOFavoriteButtons = {
 
         let state = "idle";
 
-        // load saved favorites 
         async function load() {
 
-            if (state === "ready" || state === "guest") return;
+            if (state === "ready" || state === "guest") {
+                return;
+            }
 
             try {
+
                 const items = await api.getFavorites(type);
 
                 favorites.clear();
@@ -28,19 +31,22 @@ window.BBOFavoriteButtons = {
 
             } catch (error) {
 
-                if(error.status === 401) {
+                if (error.status === 401) {
+
                     state = "guest";
+
                 } else {
+
                     state = "error";
 
                     console.error("Unable to load favorites:", error);
 
                     alert("Unable to load saved favorites. Search again to retry.");
+
                 }
             }
         }
 
-        // update the heart 
         function updateButton(button, key) {
 
             const isSaved = favorites.has(key);
@@ -51,28 +57,30 @@ window.BBOFavoriteButtons = {
                 ? "Remove from favorites"
                 : "Add to favorites";
 
-            button.querySelector("i").className = isSaved
-                ? "bi bi-heart-fill"
-                : "bi bi-heart";
+            const icon = button.querySelector("i");
 
-            button.disabled = 
-                    pending.has(key) || state === "error";
+            if (icon) {
+                icon.className = isSaved
+                    ? "bi bi-heart-fill"
+                    : "bi bi-heart";
+            }
+
+            button.disabled =
+                pending.has(key) || state === "error";
         }
 
-        // synchronize buttons 
         function syncButton(key) {
 
             document.querySelectorAll(".favorite-button")
-            .forEach(button => {
+                .forEach(button => {
 
-                if (button.dataset.favoriteKey === key) {
-                    updateButton(button, key);
-                }
-            });
+                    if (button.dataset.favoriteKey === key) {
+                        updateButton(button, key);
+                    }
 
+                });
         }
 
-        // reusable fav button
         function createButton(item) {
 
             const key = api.getFavoriteKey(item);
@@ -102,7 +110,7 @@ window.BBOFavoriteButtons = {
 
                 if (pending.has(key)) return;
 
-                if(state === "guest") {
+                if (state === "guest") {
                     window.location.href = "login.html";
                     return;
                 }
@@ -110,6 +118,7 @@ window.BBOFavoriteButtons = {
                 if (state !== "ready") return;
 
                 pending.add(key);
+
                 syncButton(key);
 
                 try {
@@ -125,45 +134,51 @@ window.BBOFavoriteButtons = {
                         window.BBOToast?.success(
                             "Removed from Favorites",
                             item.itemName
-                        )
+                        );
+
                     } else {
 
                         const saved = await api.addFavorite(item);
-                        
+
                         favorites.set(key, saved);
 
                         window.BBOToast?.success(
                             "Added to Favorites",
                             item.itemName
                         );
+
                     }
 
                 } catch (error) {
-                    
+
                     if (error.status === 401) {
 
                         window.location.href = "login.html";
 
-                } else {
+                    } else {
 
-                    if (window.BBOToast) {
+                        if (window.BBOToast) {
 
-                        window.BBOToast.error(
-                            "Unable to update Favorites",
-                            error.message || "Please try again."
-                        );
+                            window.BBOToast.error(
+                                "Unable to update Favorites",
+                                error.message || "Please try again."
+                            );
 
-                } else {
+                        } else {
 
-                        alert(error.message || "Unable to update favorite.");
-                }
-            }
+                            alert(error.message || "Unable to update favorite.");
 
-            } finally {
+                        }
+                    }
+
+                } finally {
 
                     pending.delete(key);
+
                     syncButton(key);
+
                 }
+
             });
 
             return button;
