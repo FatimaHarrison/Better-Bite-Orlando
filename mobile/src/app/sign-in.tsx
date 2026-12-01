@@ -4,13 +4,12 @@ import {
     TextInput,
     ScrollView,
     Pressable,
-    Alert,
 } from "react-native";
 
 
-import * as SecureStore from "expo-secure-store";
+import { useAuth } from "@/context/AuthContext";
 
-import { Stack, Link } from "expo-router";
+import { Stack, Link, useRouter } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { useState } from "react";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -21,6 +20,11 @@ import { styles } from "../styles/signInStyles";
 import AuthHeader from "@/components/AuthHeader";
 
 export default function SignInScreen() {
+
+    const router = useRouter();
+
+    const { signIn, isLoading } = useAuth();
+
 
     const [email, setEmail ] = useState("");
     const [password, setPassword] = useState("");
@@ -33,85 +37,48 @@ export default function SignInScreen() {
 
     const handleSignIn = async () => {
 
-        // check for empty fields
-        if (!email.trim() || !password ) {
-            setErrorMessage("Please enter your email and password.");
-            return;
-        }
-
-        // validate email format
-        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-        if (!emailRegex.test(email.trim())) {
-            setErrorMessage("Please enter a valid email address.");
-            return;
-        }
-
-        if (isSigningIn) return;
-
-        // clear previous errors
-        setErrorMessage("");
-        setIsSigningIn(true);
-
-        try {
-
-            // connect to Better Bite Orlando backend
-            const response = await fetch(
-                "https://api-dev.betterbiteorlando.com/auth/login", 
-                {
-                    method: "POST",
-
-                    headers: {
-                        "Content-Type": "application/json",                    
-                    },
-
-                    credentials: "include",
-
-                    body: JSON.stringify({
-                        email: email.trim(),
-                        password: password,
-                    }),
-                }
-            );
-
-            const result = await response.json();
-
-            // handle backend errors
-            if (!response.ok) {
-                setErrorMessage(
-                    result.error || "Unable to sign in."
-                );
-                return;
-            }
-
-
-        // securely store the authentication token 
-        await SecureStore.setItemAsync(
-            "bbo_auth_token",
-            token
+    if (!email.trim() || !password) {
+        setErrorMessage(
+            "Please enter your email and password."
         );
+        return;
+    }
 
-        //clear password field
-        setPassword("");
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-
-        Alert.alert(
-            "Sign In successful!",
-            "Your credentials were verified successfully."
+    if (!emailRegex.test(email.trim())) {
+        setErrorMessage(
+            "Please enter a valid email address."
         );
+        return;
+    }
 
+    if (isSigningIn) return;
+
+    setErrorMessage("");
+    setIsSigningIn(true);
+
+    try {
+
+            await signIn(email, password);
+
+            setPassword("");
+
+            router.replace("/");
 
     } catch (error) {
 
         setErrorMessage(
-            "Unable to complete sign in or save your session. Please try again."
+            error instanceof Error
+                ? error.message
+                : "Unable to sign in. Please try again."
         );
 
     } finally {
-        
+
         setIsSigningIn(false);
 
-    }   
+    }
 };
 
 
@@ -242,7 +209,7 @@ export default function SignInScreen() {
                 pressed && styles.signInButtonPressed,
             ]}
             onPress={handleSignIn}
-            disabled={isSigningIn}
+            disabled={isSigningIn || isLoading}
             accessibilityRole="button"
         >
             <Text style={styles.signInButtonText}>

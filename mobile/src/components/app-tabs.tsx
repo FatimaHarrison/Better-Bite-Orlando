@@ -42,7 +42,7 @@ export default function AppTabs() {
 
           {/*== Home Tab ==*/}
 
-      <NativeTabs.Trigger name="index">
+      <NativeTabs.Trigger name="(home)">
 
         <NativeTabs.Trigger.Label>
           Home

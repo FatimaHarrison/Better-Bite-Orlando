@@ -10,11 +10,12 @@ import {
 import { StatusBar } from "expo-status-bar";
 
 import { SafeAreaView } from "react-native-safe-area-context";
-import { styles } from "../../styles/homeStyles";
+import { styles } from "@/styles/homeStyles";
 
 import { useRouter } from "expo-router";
 
-import BotanicalBackground from "../../components/BotanicalBackground";
+import BotanicalBackground from "@/components/BotanicalBackground";
+
 export default function HomeScreen() {
 
   const router = useRouter();
@@ -22,17 +23,17 @@ export default function HomeScreen() {
   const categories = [
   // existing categories
     {
-      icon: require("../../../assets/images/icon-groceries.png"),
+      icon: require("../../../../assets/images/icon-groceries.png"),
       title: "Find Groceries",
       description: "Markets & food pantries",
     },
     {
-      icon: require("../../../assets/images/icon-restaurant.png"),
+      icon: require("../../../../assets/images/icon-restaurant.png"),
       title: "Healthy Restaurants",
       description: "Healthier meals nearby",
     },
     {
-      icon:require("../../../assets/images/icon-resources.png"),
+      icon:require("../../../../assets/images/icon-resources.png"),
       title:"Recipes",
       description:"Cook healthy meals at home",
     },
@@ -55,7 +56,7 @@ export default function HomeScreen() {
       <View style={styles.header}>
 
       <Image
-        source={require("../../../assets/images/better-bite-logo.png")}
+        source={require("../../../../assets/images/better-bite-logo.png")}
         style={styles.brandLogo}
         resizeMode="contain"
         accessibilityLabel="Better Bite Orlando Logo"
@@ -83,7 +84,7 @@ export default function HomeScreen() {
 
           {/* Orlando skyline decoration */}
           <Image
-            source={require("../../../assets/images/orlando-skyline.png")}
+            source={require("../../../../assets/images/orlando-skyline.png")}
             style={styles.skylineImage}
             resizeMode="contain"
             pointerEvents="none"
@@ -140,18 +141,26 @@ export default function HomeScreen() {
 
         accessibilityRole="button"
 
-        onPress={() => {
-          if (category.title === "Healthy Restaurants") {
-            router.push("/healthy-restaurants");
-          } else {
-            Alert.alert(
-              category.title,
-              "This section is coming soon!"
-            );
+onPress={() => {
 
-          }
-          
-        }}
+    if (category.title === "Find Groceries") {
+
+        router.push("/find-groceries");
+
+    } else if (category.title === "Healthy Restaurants") {
+
+        router.push("/healthy-restaurants");
+
+    } else {
+
+        Alert.alert(
+            category.title,
+            "This section is coming soon!"
+        );
+
+    }
+
+}}
           >
 
           {/* Category Icon */}

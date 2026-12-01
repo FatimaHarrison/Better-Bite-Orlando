@@ -108,4 +108,120 @@ export const styles = StyleSheet.create ({
         fontWeight: "700",
     },
 
+categoryCount: {
+    fontSize: 16,
+    fontWeight: "800",
+    color: "#3D622C",
+    marginTop: 6,
+},
+
+resultsCount: {
+    fontSize: 14,
+    fontWeight: "600",
+    color: "#666666",
+    marginBottom: 15,
+},
+
+favoriteCard: {
+    backgroundColor: "#FFFFFF",
+    borderWidth: 1,
+    borderColor: "#E0E5DC",
+    borderRadius: 16,
+    padding: 18,
+    marginBottom: 14,
+    elevation: 2,
+},
+
+favoriteName: {
+    flex: 1,
+    fontSize: 18,
+    fontWeight: "700",
+    color: "#3D622C",
+    marginBottom: 8,
+},
+
+favoriteBadge: {
+    alignSelf: "flex-start",
+    backgroundColor: "#DDF5DF",
+    color: "#315A29",
+    fontSize: 12,
+    fontWeight: "600",
+    paddingVertical: 5,
+    paddingHorizontal: 10,
+    borderRadius: 8,
+    marginBottom: 8,
+    textTransform: "capitalize",
+},
+
+favoriteAddress: {
+    fontSize: 13,
+    color: "#666666",
+    lineHeight: 20,
+},
+
+errorMessage: {
+    color: "#B33A3A",
+    fontSize: 14,
+    textAlign: "center",
+    marginTop: 10,
+},
+
+
+
+favoriteHeader: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: 12,
+},
+
+removeButton: {
+    width: 44,
+    height: 44,
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: "#FCE8E8",
+    borderRadius: 22,
+},
+
+removeIcon: {
+    fontSize: 26,
+    color: "#C64040",
+},
+
+
+groceryBadge: {
+    backgroundColor: "#DDF5DF",
+    color: "#315A29",
+},
+
+farmersMarketBadge: {
+    backgroundColor: "#FFE1CC",
+    color: "#984A15",
+},
+
+foodPantryBadge: {
+    backgroundColor: "#EEDBF5",
+    color: "#70369C",
+},
+
+
+
+// Get Directions button
+
+directionsButton: {
+    backgroundColor: "#3D622C",
+    borderRadius: 10,
+    paddingVertical: 12,
+    paddingHorizontal: 16,
+    marginTop: 16,
+    alignItems: "center",
+},
+
+directionsButtonText: {
+    color: "#FFFFFF",
+    fontSize: 14,
+    fontWeight: "700",
+},
+
 });

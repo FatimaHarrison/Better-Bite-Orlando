@@ -3,50 +3,55 @@ import {
     DefaultTheme,
     ThemeProvider,
     Stack,
-} from 'expo-router';
+} from "expo-router";
 
-import * as SplashScreen from 'expo-splash-screen';
-import { useColorScheme } from 'react-native';
+import * as SplashScreen from "expo-splash-screen";
+
+import { useColorScheme } from "react-native";
 
 import { AnimatedSplashOverlay } from "@/components/animated-icon";
 
+import { AuthProvider } from "@/context/AuthContext";
+
+
 SplashScreen.preventAutoHideAsync();
+
 
 export default function RootLayout() {
 
     const colorScheme = useColorScheme();
 
     return (
-        <ThemeProvider
-         value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}
-         >
 
-            <AnimatedSplashOverlay />
+        <AuthProvider>
 
-            <Stack>
+            <ThemeProvider
+                value={
+                    colorScheme === "dark"
+                        ? DarkTheme
+                        : DefaultTheme
+                }
+            >
 
-                {/* Main application tabs */}
-                <Stack.Screen 
-                name="(tabs)"
-                options={{
-                     headerShown: false,
-                      }}
-                 />
+                <AnimatedSplashOverlay />
 
-                 {/* Healthy Restaurants screen    */}
-                 <Stack.Screen 
-                 name="healthy-restaurants"
-                 options={{
-                    title: "Healthy Restaurants",
-                    headerTintColor: "#3D622C",
-                    headerStyle: {
-                        backgroundColor: "#F4ECE5",
-                        },  
-                    }}
-                 />
+                <Stack>
 
-            </Stack>
-            
-        </ThemeProvider>
+                    {/* Main application tabs */}
+
+                    <Stack.Screen
+                        name="(tabs)"
+                        options={{
+                            headerShown: false,
+                        }}
+                    />
+
+                </Stack>
+
+            </ThemeProvider>
+
+        </AuthProvider>
+
     );
+
 }
