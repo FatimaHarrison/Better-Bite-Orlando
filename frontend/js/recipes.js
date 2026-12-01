@@ -3,6 +3,9 @@
   "use strict";
   const base = (window.BBO_CONFIG?.API_BASE_URL || "").replace(/\/$/, "");
   const $ = (id) => document.getElementById(id);
+
+  // shared fav controller
+  const recipeFavorites = window.BBOFavoriteButtons.createController("recipe");
   const state = {
     recipes: [],
     time: null,
@@ -35,21 +38,19 @@
     return Number.isFinite(n) ? n : null;
   };
 
-const safeUrl = (value) => {
-  if (typeof value !== "string") return "";
+  const safeUrl = (value) => {
+    if (typeof value !== "string") return "";
 
-  const link = value.trim();
-  if (!/^https?:\/\//i.test(link)) return "";
+    const link = value.trim();
+    if (!/^https?:\/\//i.test(link)) return "";
 
-  try {
-    const url = new URL(link);
-    return ["http:", "https:"].includes(url.protocol)
-      ? url.href
-      : "";
-  } catch {
-    return "";
-  }
-};
+    try {
+      const url = new URL(link);
+      return ["http:", "https:"].includes(url.protocol) ? url.href : "";
+    } catch {
+      return "";
+    }
+  };
 
   const list = (value) => (Array.isArray(value) ? value : []);
   const recipeId = (r) => r.id ?? r.recipeId ?? r.spoonacularId;
@@ -131,7 +132,11 @@ const safeUrl = (value) => {
       credentials: "include",
       headers: { Accept: "application/json" },
     });
-    if (!res.ok) throw new Error(`Recipe service returned HTTP ${res.status}.`);
+    if (!res.ok) {
+      const error = new Error(`Recipe service returned HTTP ${res.status}.`);
+      error.status = res.status;
+      throw error;
+    }
     return res.json();
   }
   async function fetchRecipes() {
@@ -163,6 +168,29 @@ const safeUrl = (value) => {
       .toLowerCase();
     return haystack.includes(state.query);
   }
+
+  // Convert recipe API results into favorite records
+  function getRecipeFavoriteItem(recipe) {
+    const id = recipeId(recipe);
+
+    if (id == null || String(id).trim() === "") {
+      return null;
+    }
+
+    return {
+      itemType: "recipe",
+
+      sourceProvider: "spoonacular",
+
+      externalItemId: String(id).trim(),
+
+      itemName: title(recipe) || "Untitled Recipe",
+
+      imageUrl:
+        safeUrl(recipe.image ?? recipe.imageUrl ?? recipe.thumbnail) || null,
+    };
+  }
+
   function displayRecipes() {
     const filtered = state.recipes.filter(matches);
     if (state.sort === "time")
@@ -199,6 +227,28 @@ const safeUrl = (value) => {
     $("recipes-grid")
       .querySelectorAll(".recipe-card")
       .forEach((card) => {
+        // Create a wrapper for the recipe card and heart button
+        const index = Number(card.dataset.recipeIndex);
+
+        const recipe = filtered[index];
+
+        const row = document.createElement("div");
+
+        row.className = "recipe-result-row";
+
+        // Move the existing card into its wrapper
+        card.before(row);
+        row.appendChild(card);
+
+        // Create the favorite button
+        const favoriteItem = getRecipeFavoriteItem(recipe);
+
+        if (favoriteItem) {
+          const favoriteButton = recipeFavorites.createButton(favoriteItem);
+
+          row.appendChild(favoriteButton);
+        }
+
         const openDetails = () => {
           const index = Number(card.dataset.recipeIndex);
           const recipe = filtered[index];
@@ -224,23 +274,23 @@ const safeUrl = (value) => {
         });
       });
   }
-  async function selectRecipe(recipe) {
+  async function selectRecipe(recipe, fetchDetail = true) {
     state.selected = recipe;
     state.tab = "overview";
     $("recipe-details").hidden = false;
     document.querySelector(".recipes-workspace").classList.add("has-selection");
     renderDetail();
     if (window.matchMedia("(max-width: 768px)").matches) {
-  requestAnimationFrame(() => {
-    const details = $("recipe-details");
-    details?.scrollIntoView({
-      behavior: "smooth",
-      block: "start"
-    });
-  });
-}
+      requestAnimationFrame(() => {
+        const details = $("recipe-details");
+        details?.scrollIntoView({
+          behavior: "smooth",
+          block: "start",
+        });
+      });
+    }
     const id = recipeId(recipe);
-    if (id == null) return;
+    if (id == null || !fetchDetail) return;
     try {
       const response = await apiGet(`/recipes/${encodeURIComponent(id)}`);
       const detail = response?.data ?? response?.recipe ?? response;
@@ -248,6 +298,7 @@ const safeUrl = (value) => {
         detail &&
         typeof detail === "object" &&
         !Array.isArray(detail) &&
+        state.selected &&
         recipeId(state.selected) === id
       ) {
         state.selected = { ...recipe, ...detail };
@@ -262,6 +313,11 @@ const safeUrl = (value) => {
   }
   function nutritionRows(r) {
     const nutrition = r.nutrition ?? {};
+    const servingCount = servings(r);
+    const servingLabel =
+      servingCount != null
+        ? `Recipe makes ${servingCount} servings. Nutrition values are shown as provided by the source; per-serving basis not verified.`
+        : "Serving count not available. Nutrition values are shown as provided by the source; per-serving basis not verified.";
     const nutrients = list(nutrition.nutrients);
     const rows = nutrients.length
       ? nutrients.map((n) => [n.name, `${n.amount ?? "—"} ${n.unit ?? ""}`])
@@ -289,9 +345,17 @@ const safeUrl = (value) => {
               ? `${value} g`
               : value,
           ]);
-    return rows.length
-      ? `<table class="nutrition-table"><tbody>${rows.map(([k, v]) => `<tr><td>${escapeHtml(k)}</td><td>${escapeHtml(v)}</td></tr>`).join("")}</tbody></table>`
-      : "<p>Nutrition information is not available for this recipe.</p>";
+    return (
+      `<p>${escapeHtml(servingLabel)}</p>` +
+      (rows.length
+        ? `<table class="nutrition-table"><tbody>${rows
+            .map(
+              ([name, value]) =>
+                `<tr><th scope="row">${escapeHtml(name)}</th><td>${escapeHtml(String(value))}</td></tr>`,
+            )
+            .join("")}</tbody></table>`
+        : "<p>Nutrition information is not available for this recipe.</p>")
+    );
   }
   // Normalized backend instructions are [{number, step}]; Spoonacular can also
   // return analyzedInstructions [{steps:[...]}] or an HTML instructions string.
@@ -394,50 +458,36 @@ const safeUrl = (value) => {
     const url = safeUrl(r.sourceUrl ?? r.spoonacularSourceUrl ?? r.url);
     $("recipe-source").hidden = !url;
     if (url) $("recipe-source").href = url;
-    const saved = isSaved(r);
-    $("save-recipe").innerHTML =
-      `<i class="bi bi-heart${saved ? "-fill" : ""}" aria-hidden="true"></i> ${saved ? "Saved Recipe" : "Save Recipe"}`;
-    $("save-recipe").setAttribute("aria-pressed", String(saved));
+
+    // Display shared favorite control in recipe details
+    const favoriteContainer = $("recipe-detail-favorite");
+
+    favoriteContainer.replaceChildren();
+
     $("save-status").textContent = "";
-  }
-  // Local-only favorites until a documented authenticated recipe-favorites API is available.
-  const favoritesKey = "bbo-saved-recipes";
-  function readFavorites() {
-    try {
-      const a = JSON.parse(localStorage.getItem(favoritesKey) || "[]");
-      return Array.isArray(a) ? a : [];
-    } catch {
-      return [];
+
+    const favoriteItem = getRecipeFavoriteItem(r);
+
+    if (favoriteItem) {
+      const favoriteButton = recipeFavorites.createButton(favoriteItem);
+
+      const label = document.createElement("span");
+
+      label.textContent = "Favorite Recipe";
+      favoriteButton.setAttribute(
+        "aria-label",
+        `Favorite Recipe: ${favoriteItem.itemName}`,
+      );
+
+      favoriteButton.appendChild(label);
+
+      favoriteContainer.appendChild(favoriteButton);
+    } else {
+      $("save-status").textContent =
+        "Favorites are unavailable for this recipe.";
     }
   }
-  const savedKey = (r) => String(recipeId(r) ?? title(r));
-  const isSaved = (r) => readFavorites().some((x) => x.key === savedKey(r));
-  function toggleSaved() {
-    const r = state.selected;
-    if (!r) return;
-    const items = readFavorites(),
-      key = savedKey(r);
-    const existing = items.findIndex((x) => x.key === key);
-    if (existing >= 0) items.splice(existing, 1);
-    else
-      items.push({
-        key,
-        id: recipeId(r) ?? null,
-        title: title(r),
-        image: imageUrl(r),
-      });
-    try {
-      localStorage.setItem(favoritesKey, JSON.stringify(items));
-      renderDetail();
-      $("save-status").textContent =
-        existing >= 0
-          ? "Removed from this browser’s saved recipes."
-          : "Saved in this browser only (not synced to your account).";
-    } catch {
-      $("save-status").textContent =
-        "Unable to save this recipe in this browser.";
-    }
-  }
+
   function bind() {
     document.querySelectorAll("[data-time]").forEach((btn) =>
       btn.addEventListener("click", () => {
@@ -501,39 +551,102 @@ const safeUrl = (value) => {
         renderDetail();
       }),
     );
-    $("save-recipe").addEventListener("click", toggleSaved);
   }
+  // Open a saved recipe from My Favorites
+  async function loadRecipeFromFavorite() {
+    const params = new URLSearchParams(window.location.search);
+    const favoriteId = params.get("favoriteId");
+
+    if (!favoriteId) return;
+
+    try {
+      const favorite = await window.BBOFavorites.getFavoriteById(favoriteId);
+
+      if (
+        !favorite ||
+        favorite.itemType !== "recipe" ||
+        favorite.sourceProvider !== "spoonacular" ||
+        !favorite.externalItemId
+      ) {
+        throw new Error("Invalid recipe favorite.");
+      }
+
+      // Retrieve the complete recipe from the API
+      const response = await apiGet(
+        `/recipes/${encodeURIComponent(favorite.externalItemId)}`,
+      );
+
+      const recipe = response?.data ?? response?.recipe ?? response;
+
+      if (
+        !recipe ||
+        typeof recipe !== "object" ||
+        Array.isArray(recipe) ||
+        recipeId(recipe) == null
+      ) {
+        throw new Error("Recipe details are unavailable.");
+      }
+
+      // Ensure saved favorite states are loaded
+      await recipeFavorites.load();
+
+      // Display the complete recipe without fetching it again
+      await selectRecipe(recipe, false);
+    } catch (error) {
+      if (error.status === 401 || error.status === 403) {
+        window.location.href = "login.html";
+        return;
+      }
+
+      console.error("Unable to open saved recipe:", error);
+
+      $("recipes-status").textContent = "Unable to open the saved recipe.";
+
+      window.BBOToast?.error(
+        "Unable to open favorite",
+        error.message || "Please try again.",
+      );
+    }
+  }
+
   async function init() {
     bind();
 
     // Apply saved account preferences before displaying recipes
     await loadSavedRecipePreferences();
 
-
     try {
-      state.recipes = await fetchRecipes();
+      const recipes = await fetchRecipes();
+
+      // Retrieve the authenticated user's saved recipes
+      await recipeFavorites.load();
+
+      state.recipes = recipes;
+
       $("recipes-status").textContent = state.recipes.length
         ? ""
         : "No recipes were returned by the API.";
+
       displayRecipes();
     } catch (err) {
       console.error("Recipes API error:", err);
+
       $("recipes-status").textContent =
         `Unable to load recipes: ${err.message} Please try again later.`;
     }
+
+    // Open a saved recipe when navigating from My Favorites
+    await loadRecipeFromFavorite();
   }
 
   // load saved dietary preferences from user account
   async function loadSavedRecipePreferences() {
     try {
-      const response = await fetch(
-        `${base}/auth/profile`,
-        {
-          method: "GET",
-          credentials: "include",
-          cache: "no-store",
-        }
-      );
+      const response = await fetch(`${base}/auth/profile`, {
+        method: "GET",
+        credentials: "include",
+        cache: "no-store",
+      });
 
       // guest without an account
       if (!response.ok) {
@@ -542,46 +655,37 @@ const safeUrl = (value) => {
 
       const result = await response.json();
 
-      const preferences =
-        result.data?.user?.dietaryPreferences;
+      const preferences = result.data?.user?.dietaryPreferences;
 
-        if (!preferences) {
-          return;
+      if (!preferences) {
+        return;
+      }
+
+      // match account preferences on filters
+      const recipePreferenceMap = {
+        vegetarian: "vegetarian",
+        vegan: "vegan",
+        glutenFree: "gluten free",
+        lowCarb: "low carb",
+        highProtein: "high protein",
+      };
+
+      state.diets.clear();
+
+      Object.entries(recipePreferenceMap).forEach(([key, value]) => {
+        if (preferences[key] === true) {
+          state.diets.add(value);
         }
+      });
 
-        // match account preferences on filters
-        const recipePreferenceMap = {
-          vegetarian: "vegetarian",
-          vegan: "vegan",
-          glutenFree: "gluten free",
-          lowCarb: "low carb",
-          highProtein: "high protein",
-        };
-
-        state.diets.clear();
-
-        Object.entries(recipePreferenceMap).forEach(
-          ([key, value]) => {
-            if (preferences[key] === true) {
-              state.diets.add(value);
-            }
-          }
+      document.querySelectorAll("[data-diet]").forEach((button) => {
+        button.setAttribute(
+          "aria-pressed",
+          String(state.diets.has(button.dataset.diet)),
         );
-
-        document.querySelectorAll("[data-diet]").forEach(
-          (button) => {
-            button.setAttribute(
-              "aria-pressed",
-              String(state.diets.has(button.dataset.diet))
-            );
-          }
-        );
-
+      });
     } catch (error) {
-      console.warn(
-        "Unable to load saved recipe preferences:",
-        error
-      );
+      console.warn("Unable to load saved recipe preferences:", error);
     }
   }
 

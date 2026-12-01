@@ -30,45 +30,37 @@
       // insert html into the page
       navbarContainer.innerHTML = navbarHtml;
 
+      //identify current page
+      const currentPage =
+        window.location.pathname.split("/").pop() || "index.html";
 
-            //identify current page
-            const currentPage =
-             window.location.pathname.split("/").pop()
-             || "index.html";
+      // highlight the current page in the navbar
+      const navLinks = navbarContainer.querySelectorAll(
+        ".navbar-nav .nav-link",
+      );
 
-            // highlight the current page in the navbar
-            const navLinks =
-                navbarContainer.querySelectorAll(
-                    ".navbar-nav .nav-link"
-                );
+      navLinks.forEach((link) => {
+        const linkPage = link.getAttribute("href");
 
+        if (linkPage === currentPage) {
+          link.classList.add("active");
 
-            navLinks.forEach(link => {
+          link.setAttribute("aria-current", "page");
+        } else {
+          link.classList.remove("active");
+          link.removeAttribute("aria-current");
+        }
+      });
 
-                const linkPage = link.getAttribute("href");
+      // profile icon navigation
+      const profileLink = navbarContainer.querySelector(".account-link");
+      const logoutBtn = navbarContainer.querySelector("#navbar-logout-btn");
+      const accountTextLink =
+        navbarContainer.querySelector("#account-text-link");
 
-                if (linkPage === currentPage) {
-
-                    link.classList.add("active");
-
-                    link.setAttribute(
-                        "aria-current",
-                         "page"
-                        );
-                } else {
-
-                    link.classList.remove("active");
-                    link.removeAttribute("aria-current");
-
-                }
-
-            });
-
-            // profile icon navigation
-            const profileLink = navbarContainer.querySelector(".account-link");
-	          const logoutBtn = navbarContainer.querySelector("#navbar-logout-btn");
-
-            const accountTextLink = navbarContainer.querySelector("#account-text-link");
+      const favoritesNavItem = navbarContainer.querySelector(
+        "#navbar-favorites-item",
+      );
 
       if (profileLink) {
         // default destination for signed out users
@@ -83,7 +75,6 @@
           accountTextLink.text = "Sign In";
         }
 
-
         try {
           const sessionResponse = await fetch(
             `${window.BBO_CONFIG.API_BASE_URL}/auth/profile`,
@@ -95,7 +86,6 @@
           );
 
           if (sessionResponse.ok) {
-
             // hide homepage registration options for sign in and sign up
             const homeAuthCta = document.getElementById("home-auth-cta");
 
@@ -117,15 +107,19 @@
             if (accountTextLink) {
               accountTextLink.href = "profile.html";
               accountTextLink.textContent = "My Account";
-          }
+            }
 
             if (logoutBtn) {
               logoutBtn.hidden = false;
             }
-          } else {
-              profileLink.setAttribute("aria-label", "Sign In");
-          }
 
+            // Display Favorites for authenticated users
+            if (favoritesNavItem) {
+              favoritesNavItem.hidden = false;
+            }
+          } else {
+            profileLink.setAttribute("aria-label", "Sign In");
+          }
         } catch (error) {
           console.warn("Unable to check login session.");
         }
@@ -133,32 +127,35 @@
 
       // Navbar logout
       logoutBtn?.addEventListener("click", async () => {
-      logoutBtn.disabled = true;
+        logoutBtn.disabled = true;
 
-      try {
-        const response = await fetch(
-          `${window.BBO_CONFIG.API_BASE_URL}/auth/logout`,
-          {
-            method: "POST",
-            credentials: "include"
+        try {
+          const response = await fetch(
+            `${window.BBO_CONFIG.API_BASE_URL}/auth/logout`,
+            {
+              method: "POST",
+              credentials: "include",
+            },
+          );
+
+          if (!response.ok) {
+            throw new Error("Logout failed");
           }
-        );
 
-        if (!response.ok) {
-          throw new Error("Logout failed");
-        }
+          // Hide Favorites after logout
+          if (favoritesNavItem) {
+            favoritesNavItem.hidden = true;
+          }
 
-        window.location.replace("login.html");
-      } catch (error) {
-        console.error("Navbar logout failed:", error);
-        alert("Unable to sign out. Please try again.");
-        logoutBtn.disabled = false;
-      }
-    });
-
+          window.location.replace("login.html");
         } catch (error) {
-
-            console.error("Error loading navbar:", error);
+          console.error("Navbar logout failed:", error);
+          alert("Unable to sign out. Please try again.");
+          logoutBtn.disabled = false;
+        }
+      });
+    } catch (error) {
+      console.error("Error loading navbar:", error);
 
       navbarContainer.textContent = "Navigation could not be loaded";
     }

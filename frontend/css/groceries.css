@@ -284,8 +284,7 @@
 
 .map-placeholder p {
   font-size: 13px;
-
-  color: #777;
+  color: var(--bbo-text-muted);
 }
 
 /* ========================================
@@ -583,14 +582,10 @@
 
 .grocery-modal-badge {
   display: inline-block;
-
   padding: 7px 14px;
-
   background-color: #a6c8a7;
-  color: var(--bbo-primary);
-
+  color: var(--bbo-text-dark);
   border-radius: 8px;
-
   font-size: 12px;
   font-weight: 600;
 }
@@ -733,22 +728,6 @@
   font-weight: 800;
   color: var(--bbo-text-dark);
   margin: 0;
-}
-
-/* Category badge */
-
-.grocery-modal-badge {
-  display: inline-block;
-
-  padding: 7px 14px;
-
-  background-color: #a6c8a7;
-  color: var(--bbo-primary);
-
-  border-radius: 8px;
-
-  font-size: 12px;
-  font-weight: 600;
 }
 
 /* Address */
@@ -938,6 +917,29 @@
     background-color: #FFF7ED;
 }
 
+/* Grocery card and favorite button layout */
+
+.grocery-result-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.grocery-result-row .grocery-result-card {
+    grid-area: 1 / 1;
+    min-width: 0;
+}
+
+.grocery-result-row:has(> .favorite-button) .grocery-result-card {
+    padding-right: 65px;
+}
+
+.grocery-result-row > .favorite-button {
+    grid-area: 1 / 1;
+    justify-self: end;
+    align-self: center;
+    margin-right: 15px;
+    z-index: 1;
+}
 
 /* ========================================
    ISSUE #64 - MOBILE GROCERY MAP LAYOUT

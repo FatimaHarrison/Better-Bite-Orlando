@@ -1,0 +1,53 @@
+/* Better Bite Orlando | Shared Favorite Button */
+
+/* Default favorite button */
+.favorite-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+
+    background-color: var(--bbo-white);
+    color: var(--bbo-primary);
+
+    border: 1px solid #d3ded3;
+    border-radius: 50%;
+
+    font-size: 20px;
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s ease;
+}
+
+/* Hover effect */
+.favorite-button:hover {
+    background-color: #fff1f1;
+    color: #b42318;
+    transform: scale(1.08);
+}
+
+/* Saved favorite */
+.favorite-button[aria-pressed="true"] {
+    background-color: #fff1f1;
+    color: #b42318;
+    border-color: #b42318;
+}
+
+/* Keyboard accessibility */
+.favorite-button:focus-visible {
+    outline: 3px solid var(--bbo-primary);
+    outline-offset: 3px;
+}
+
+/* API request in progress */
+.favorite-button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+    transform: none;
+}

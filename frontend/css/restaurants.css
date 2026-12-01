@@ -352,9 +352,9 @@ body > #footer-container {
 
 .card-meta {
   font-family: var(--bbo-font);
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.5;
-  color: #666;
+  color: var(--bbo-text-muted);
 }
 
 .card-meta span {
@@ -385,8 +385,7 @@ body > #footer-container {
   display: flex;
   align-items: center;
   justify-content: space-between;
-
-  font-size: 6px;
+  font-size: 12px;
 }
 
 .view-details {
@@ -492,13 +491,13 @@ body > #footer-container {
 }
 
 .restaurant-card-info p {
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.5;
   margin-bottom: 4px;
 }
 
 .restaurant-card-address {
-  color: #666;
+  color: var(--bbo-text-muted);
   overflow-wrap: anywhere;
 }
 
@@ -507,9 +506,6 @@ body > #footer-container {
   font-weight: 600;
 }
 
-.restaurant-card-hours {
-  color: #777;
-}
 
 .restaurant-card-arrow {
   flex-shrink: 0;
@@ -831,9 +827,9 @@ body > #footer-container {
 /* Compact hours on restaurant cards */
 
 .restaurant-card-hours {
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.5;
-  color: #657064;
+  color: var(--bbo-text-muted);
 }
 
 /* Match Groceries results header */
@@ -1387,6 +1383,33 @@ body > #footer-container {
 
 .restaurant-detail-directions .restaurant-direction-link i {
     font-size: 14px;
+  }
+
+  /* Restaurant card and favorite button layout */
+
+.restaurant-result-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    min-width: 0;
+}
+
+.restaurant-result-row .restaurant-card {
+    grid-area: 1 / 1;
+    width: 100%;
+    min-width: 0;
+}
+
+.restaurant-result-row:has(> .favorite-button) .restaurant-card {
+    padding-right: 65px;
+}
+
+.restaurant-result-row > .favorite-button {
+    grid-area: 1 / 1;
+
+    justify-self: end;
+    align-self: center;
+    margin-right: 15px;
+    z-index: 1;
 }
 
 /* ==========================================
@@ -1568,13 +1591,16 @@ body > #footer-container {
 
 .accessibility-info strong,
 .hours-info strong {
-  font-size: 9px;
+  font-size: 14px;
+  color: var(--bbo-text-dark);
+  font-weight: 600;
 }
 
 .accessibility-info p,
 .hours-info p {
-  font-size: 8px;
-  color: #777;
+  font-size: 13px;
+  color: var(--bbo-text-muted);
+  line-height: 1.5;
 }
 
 /* ==========================================
