@@ -4,6 +4,7 @@ import { generateToken } from "../utils/generateToken.js";
 import crypto from "node:crypto";
 import nodemailer from "nodemailer";
 import jwt from "jsonwebtoken";
+import { getAuthCookieOptions } from "../utils/authCookieOptions.js";
 
 const registerUser = async (req, res) => {
   try {
@@ -158,12 +159,7 @@ const loginUser = async (req, res) => {
 };
 
 const logoutUser = async (req, res) => {
-  res.clearCookie("bbo_auth", {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "strict",
-    path: "/",
-  });
+  res.clearCookie("bbo_auth", getAuthCookieOptions());
 
   return res.status(200).json({
     status: "success",
