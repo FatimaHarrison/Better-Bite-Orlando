@@ -1,23 +1,22 @@
-
 /* ==========================================
    BETTER BITE ORLANDO
    MY FAVORITES PAGE
 ========================================== */
 
 :root {
-    --bbo-green: #416b32;
-    --bbo-dark-green: #365d2c;
-    --bbo-light-green: #d9f0d4;
-    --bbo-orange: #ff8519;
-    --bbo-text: #263b23;
-    --bbo-muted: #6b7568;
-    --bbo-white: #ffffff;
+  --bbo-green: #416b32;
+  --bbo-dark-green: #365d2c;
+  --bbo-light-green: #d9f0d4;
+  --bbo-orange: #ff8519;
+  --bbo-text: #263b23;
+  --bbo-muted: #6b7568;
+  --bbo-white: #ffffff;
 }
 
 .favorites-page {
-    min-height: 70vh;
-    background: #f8faf6;
-    color: var(--bbo-text);
+  min-height: 70vh;
+  background: #f8faf6;
+  color: var(--bbo-text);
 }
 
 /* ==========================================
@@ -25,51 +24,51 @@
 ========================================== */
 
 .favorites-hero {
-    position: relative;
-    isolation: isolate;
-    min-height: 220px;
-    display: flex;
-    align-items: center;
-    padding: 45px 20px;
-    background-image: url("../images/homepage-img.jpg");
-    background-size: cover;
-    background-position: center 48%;
+  position: relative;
+  isolation: isolate;
+  min-height: 220px;
+  display: flex;
+  align-items: center;
+  padding: 45px 20px;
+  background-image: url("../images/homepage-img.jpg");
+  background-size: cover;
+  background-position: center 48%;
 }
 
 .favorites-hero-overlay {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: rgba(239, 247, 235, 0.84);
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(239, 247, 235, 0.84);
 }
 
 .favorites-hero-content {
-    position: relative;
-    z-index: 1;
+  position: relative;
+  z-index: 1;
 }
 
 .favorites-eyebrow {
-    display: inline-block;
-    margin-bottom: 10px;
-    color: var(--bbo-green);
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 2px;
+  display: inline-block;
+  margin-bottom: 10px;
+  color: var(--bbo-green);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
 }
 
 .favorites-hero h1 {
-    margin-bottom: 10px;
-    color: #203b1c;
-    font-size: clamp(30px, 5vw, 44px);
-    font-weight: 800;
+  margin-bottom: 10px;
+  color: #203b1c;
+  font-size: clamp(30px, 5vw, 44px);
+  font-weight: 800;
 }
 
 .favorites-hero p {
-    max-width: 550px;
-    margin: 0;
-    color: #43533f;
-    font-size: 15px;
-    line-height: 1.7;
+  max-width: 550px;
+  margin: 0;
+  color: #43533f;
+  font-size: 15px;
+  line-height: 1.7;
 }
 
 /* ==========================================
@@ -77,39 +76,39 @@
 ========================================== */
 
 .favorites-section {
-    padding-top: 45px;
-    padding-bottom: 65px;
+  padding-top: 45px;
+  padding-bottom: 65px;
 }
 
 .favorites-heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 15px;
-    margin-bottom: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 25px;
 }
 
 .favorites-heading h2 {
-    margin-bottom: 6px;
-    color: var(--bbo-dark-green);
-    font-size: 25px;
-    font-weight: 800;
+  margin-bottom: 6px;
+  color: var(--bbo-dark-green);
+  font-size: 25px;
+  font-weight: 800;
 }
 
 .favorites-heading p {
-    margin: 0;
-    color: var(--bbo-muted);
-    font-size: 14px;
+  margin: 0;
+  color: var(--bbo-muted);
+  font-size: 14px;
 }
 
 .favorites-count {
-    padding: 9px 16px;
-    border-radius: 25px;
-    background: var(--bbo-light-green);
-    color: var(--bbo-dark-green);
-    font-size: 13px;
-    font-weight: 700;
-    white-space: nowrap;
+  padding: 9px 16px;
+  border-radius: 25px;
+  background: var(--bbo-light-green);
+  color: var(--bbo-dark-green);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
 }
 
 /* ==========================================
@@ -117,48 +116,50 @@
 ========================================== */
 
 .favorites-tabs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 30px;
-    padding-bottom: 15px;
-    border-bottom: 1px solid #dce5d8;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 30px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #dce5d8;
 }
 
 .favorites-tab {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 9px;
-    padding: 11px 20px;
-    border: 1px solid #d5dfd0;
-    border-radius: 25px;
-    background: #ffffff;
-    color: var(--bbo-green);
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background 0.2s ease, color 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 11px 20px;
+  border: 1px solid #d5dfd0;
+  border-radius: 25px;
+  background: #ffffff;
+  color: var(--bbo-green);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
 }
 
 .favorites-tab i {
-    font-size: 16px;
+  font-size: 16px;
 }
 
 .favorites-tab:hover {
-    border-color: var(--bbo-green);
-    background: #f0f6ed;
+  border-color: var(--bbo-green);
+  background: #f0f6ed;
 }
 
 .favorites-tab.active {
-    border-color: var(--bbo-green);
-    background: var(--bbo-green);
-    color: #ffffff;
+  border-color: var(--bbo-green);
+  background: var(--bbo-green);
+  color: #ffffff;
 }
 
 .favorites-tab:focus-visible {
-    outline: 3px solid var(--bbo-orange);
-    outline-offset: 3px;
+  outline: 3px solid var(--bbo-orange);
+  outline-offset: 3px;
 }
 
 /* ==========================================
@@ -166,9 +167,9 @@
 ========================================== */
 
 .favorites-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 24px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
 }
 
 /* ==========================================
@@ -176,79 +177,105 @@
 ========================================== */
 
 .favorite-card {
-    min-width: 0;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    border: 1px solid #e0e7dc;
-    border-radius: 15px;
-    background: #ffffff;
-    box-shadow: 0 3px 12px rgba(30, 60, 25, 0.07);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  min-width: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #e0e7dc;
+  border-radius: 15px;
+  background: #ffffff;
+  box-shadow: 0 3px 12px rgba(30, 60, 25, 0.07);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .favorite-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 20px rgba(30, 60, 25, 0.12);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(30, 60, 25, 0.12);
 }
 
 .favorite-card[hidden] {
-    display: none !important;
+  display: none !important;
 }
 
 .favorite-card-image {
-    width: 100%;
-    height: 175px;
-    overflow: hidden;
-    background: #e8eee4;
+  width: 100%;
+  height: 175px;
+  overflow: hidden;
+  background: #e8eee4;
 }
 
 .favorite-card-image img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .favorite-card-body {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    padding: 18px;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 18px;
 }
 
 .favorite-card-title-row {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 12px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
 }
 
 .favorite-card h3 {
-    margin: 0;
-    color: var(--bbo-dark-green);
-    font-size: 17px;
-    font-weight: 700;
-    line-height: 1.4;
+  margin: 0;
+  color: var(--bbo-dark-green);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.4;
 }
 
 .favorite-category {
-    flex-shrink: 0;
-    padding: 5px 10px;
-    border-radius: 20px;
-    background: var(--bbo-light-green);
-    color: var(--bbo-dark-green);
-    font-size: 10px;
-    font-weight: 700;
+  flex-shrink: 0;
+  padding: 5px 10px;
+  border-radius: 20px;
+  background: var(--bbo-light-green);
+  color: var(--bbo-dark-green);
+  font-size: 10px;
+  font-weight: 700;
 }
 
 .favorite-card-address {
-    margin: 0 0 16px;
-    color: var(--bbo-muted);
-    font-size: 13px;
-    line-height: 1.6;
-    overflow-wrap: anywhere;
+  margin: 0 0 16px;
+  color: var(--bbo-muted);
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.favorite-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px;
+}
+
+.favorite-placeholder-grocery {
+  background-color: #e8f3e4;
+  color: var(--bbo-primary);
+}
+
+.favorite-placeholder-restaurant {
+  background-color: #e8f3e4;
+  color: var(--bbo-primary);
+}
+
+.favorite-placeholder-recipe {
+  background-color: #f4f4f4;
+  color: var(--bbo-primary);
 }
 
 /* ==========================================
@@ -256,36 +283,38 @@
 ========================================== */
 
 .remove-favorite-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    width: 100%;
-    margin-top: auto;
-    padding: 10px 14px;
-    border: 1px solid #f0c8c8;
-    border-radius: 8px;
-    background: #fff;
-    color: #c83c3c;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background 0.2s ease, color 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  margin-top: auto;
+  padding: 10px 14px;
+  border: 1px solid #f0c8c8;
+  border-radius: 8px;
+  background: #fff;
+  color: #c83c3c;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
 }
 
 .remove-favorite-btn:hover {
-    background: #c83c3c;
-    color: #ffffff;
+  background: #c83c3c;
+  color: #ffffff;
 }
 
 .remove-favorite-btn:disabled {
-    cursor: wait;
-    opacity: 0.6;
+  cursor: wait;
+  opacity: 0.6;
 }
 
 .remove-favorite-btn:focus-visible {
-    outline: 3px solid var(--bbo-orange);
-    outline-offset: 3px;
+  outline: 3px solid var(--bbo-orange);
+  outline-offset: 3px;
 }
 
 /* ==========================================
@@ -293,49 +322,49 @@
 ========================================== */
 
 .favorites-empty {
-    padding: 55px 20px;
-    border: 1px dashed #cbd9c5;
-    border-radius: 15px;
-    background: #ffffff;
-    text-align: center;
+  padding: 55px 20px;
+  border: 1px dashed #cbd9c5;
+  border-radius: 15px;
+  background: #ffffff;
+  text-align: center;
 }
 
 .favorites-empty > i {
-    display: block;
-    margin-bottom: 15px;
-    color: var(--bbo-green);
-    font-size: 42px;
+  display: block;
+  margin-bottom: 15px;
+  color: var(--bbo-green);
+  font-size: 42px;
 }
 
 .favorites-empty h3 {
-    margin-bottom: 10px;
-    color: var(--bbo-dark-green);
-    font-size: 20px;
-    font-weight: 700;
+  margin-bottom: 10px;
+  color: var(--bbo-dark-green);
+  font-size: 20px;
+  font-weight: 700;
 }
 
 .favorites-empty p {
-    max-width: 430px;
-    margin: 0 auto 20px;
-    color: var(--bbo-muted);
-    font-size: 14px;
-    line-height: 1.7;
+  max-width: 430px;
+  margin: 0 auto 20px;
+  color: var(--bbo-muted);
+  font-size: 14px;
+  line-height: 1.7;
 }
 
 .favorites-empty a {
-    display: inline-block;
-    padding: 10px 20px;
-    border-radius: 25px;
-    background: var(--bbo-green);
-    color: #ffffff;
-    font-size: 13px;
-    font-weight: 600;
-    text-decoration: none;
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: 25px;
+  background: var(--bbo-green);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
 }
 
 .favorites-empty a:hover {
-    background: var(--bbo-dark-green);
-    color: #ffffff;
+  background: var(--bbo-dark-green);
+  color: #ffffff;
 }
 
 /* ==========================================
@@ -343,30 +372,30 @@
 ========================================== */
 
 .favorites-message {
-    padding: 40px 20px;
-    color: var(--bbo-muted);
-    text-align: center;
+  padding: 40px 20px;
+  color: var(--bbo-muted);
+  text-align: center;
 }
 
 .favorites-message p {
-    margin: 15px 0 0;
-    font-size: 14px;
+  margin: 15px 0 0;
+  font-size: 14px;
 }
 
 .favorites-spinner {
-    width: 38px;
-    height: 38px;
-    margin: 0 auto;
-    border: 4px solid #dce8d7;
-    border-top-color: var(--bbo-green);
-    border-radius: 50%;
-    animation: favorites-spin 0.8s linear infinite;
+  width: 38px;
+  height: 38px;
+  margin: 0 auto;
+  border: 4px solid #dce8d7;
+  border-top-color: var(--bbo-green);
+  border-radius: 50%;
+  animation: favorites-spin 0.8s linear infinite;
 }
 
 @keyframes favorites-spin {
-    to {
-        transform: rotate(360deg);
-    }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 /* ==========================================
@@ -374,35 +403,35 @@
 ========================================== */
 
 .favorites-error {
-    padding: 35px 20px;
-    border: 1px solid #f0d0d0;
-    border-radius: 12px;
-    background: #fff7f7;
-    color: #a52d2d;
-    text-align: center;
+  padding: 35px 20px;
+  border: 1px solid #f0d0d0;
+  border-radius: 12px;
+  background: #fff7f7;
+  color: #a52d2d;
+  text-align: center;
 }
 
 .favorites-error > i {
-    font-size: 32px;
+  font-size: 32px;
 }
 
 .favorites-error p {
-    margin: 12px 0;
-    font-size: 14px;
+  margin: 12px 0;
+  font-size: 14px;
 }
 
 .favorites-retry-btn {
-    padding: 9px 20px;
-    border: none;
-    border-radius: 20px;
-    background: var(--bbo-green);
-    color: #ffffff;
-    font-weight: 600;
-    cursor: pointer;
+  padding: 9px 20px;
+  border: none;
+  border-radius: 20px;
+  background: var(--bbo-green);
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
 }
 
 .favorites-retry-btn:hover {
-    background: var(--bbo-dark-green);
+  background: var(--bbo-dark-green);
 }
 
 /* ==========================================
@@ -410,7 +439,7 @@
 ========================================== */
 
 .favorites-page [hidden] {
-    display: none !important;
+  display: none !important;
 }
 
 /* ==========================================
@@ -418,76 +447,74 @@
 ========================================== */
 
 @media (max-width: 900px) {
-    .favorites-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+  .favorites-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 600px) {
-    .favorites-hero {
-        min-height: 200px;
-        padding: 35px 15px;
-    }
+  .favorites-hero {
+    min-height: 200px;
+    padding: 35px 15px;
+  }
 
-    .favorites-section {
-        padding: 30px 18px 45px;
-    }
+  .favorites-section {
+    padding: 30px 18px 45px;
+  }
 
-    .favorites-heading {
-        align-items: flex-start;
-        flex-direction: column;
-    }
+  .favorites-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
 
-    .favorites-tabs {
-        display: grid;
-        grid-template-columns: 1fr;
-    }
+  .favorites-tabs {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
 
-    .favorites-tab {
-        width: 100%;
-    }
+  .favorites-tab {
+    width: 100%;
+  }
 
-    .favorites-grid {
-        grid-template-columns: 1fr;
-    }
+  .favorites-grid {
+    grid-template-columns: 1fr;
+  }
 
-    .favorite-card-image {
-        height: 190px;
-    }
-
+  .favorite-card-image {
+    height: 190px;
+  }
+}
 
 /* ==========================================
    FAVORITE CARD ACTIONS
 ========================================== */
 
 .favorite-card-actions {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: auto;
 }
 
 .view-favorite-details {
-    display: inline-block;
-    padding: 10px 14px;
-    border-radius: 8px;
-    background: var(--bbo-green);
-    color: #ffffff;
-    font-size: 13px;
-    font-weight: 600;
-    text-align: center;
-    text-decoration: none;
-    transition: background 0.2s ease;
+  display: inline-block;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: var(--bbo-green);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  transition: background 0.2s ease;
 }
 
 .view-favorite-details:hover {
-    background: var(--bbo-dark-green);
-    color: #ffffff;
+  background: var(--bbo-dark-green);
+  color: #ffffff;
 }
 
 .view-favorite-details:focus-visible {
-    outline: 3px solid var(--bbo-orange);
-    outline-offset: 3px;
-}
-
+  outline: 3px solid var(--bbo-orange);
+  outline-offset: 3px;
 }
