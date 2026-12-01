@@ -114,7 +114,7 @@ body {
 }
 
 .hero-books span:nth-child(2) {
-  background-color: #e78131;
+  background-color: var(--bbo-orange-text);
   width: 100%;
 }
 
@@ -204,7 +204,7 @@ body {
 /* Help & Support - Orange */
 .panel-orange .panel-heading > i,
 .panel-orange .item-icon {
-    color: #B96A19;
+    color: var(--bbo-orange-text);
 }
 
 /* About & Legal - Purple */
@@ -260,10 +260,15 @@ body {
 }
 
 .item-icon {
-  flex-shrink: 0;
-  width: 48px;
-  text-align: center;
-  font-size: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+    width: 48px;
+
+    text-align: center;
+    font-size: 28px;
 }
 
 .item-text {
@@ -279,6 +284,7 @@ body {
 }
 
 .item-text p {
+  color: var(--bbo-text-muted);
   font-size: 14px;
   line-height: 1.5;
   margin: 0;
@@ -311,22 +317,11 @@ a.resource-item:focus-visible {
 
 .coming-soon {
   flex-shrink: 0;
-  font-size: 11px;
-  color: #667764;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--bbo-text-muted);
 }
 
-/* Resource Card Icons */
-
-.item-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    flex-shrink: 0;
-    width: 48px;
-
-    font-size: 28px;
-}
 
 
 

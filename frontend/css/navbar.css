@@ -64,7 +64,13 @@
 /* Hover Effect */
 .site-header .navbar-nav .nav-link:hover {
   background-color: #e5f2df;
-  color: var(--bbo-primary-hover);
+  color: var(--bbo-primary-hover-accessible);
+}
+
+/* Keyboard navigation focus */
+.site-header .navbar-nav .nav-link:focus-visible {
+  outline: 3px solid var(--bbo-primary);
+  outline-offset: 3px;
 }
 
 /*Active Page */
@@ -105,7 +111,7 @@
 /* profile icon hover effect */
 .site-header .account-link:hover,
 .site-header .account-link:focus-visible {
-  background-color: var(--bbo-primary-hover);
+  background-color: var(--bbo-primary-hover-accessible);
 }
 
 .site-header .account-link:hover i {
@@ -123,7 +129,7 @@
 }
 
 .account-auth-links a:hover {
-  color: var(--bbo-primary-hover);
+  color: var(--bbo-primary-hover-accessible);
   text-decoration: underline;
 }
 
@@ -136,6 +142,13 @@
 /* Hide Favorites until authentication is confirmed */
 #navbar-favorites-item[hidden] {
   display: none !important;
+}
+
+/* Mobile navigation keyboard focus */
+.site-header .navbar-toggler:focus-visible {
+  outline: 3px solid var(--bbo-primary);
+  outline-offset: 3px;
+  box-shadow: none;
 }
 
 /* responsive Navigation */
