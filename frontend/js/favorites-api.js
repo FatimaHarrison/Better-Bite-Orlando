@@ -31,10 +31,10 @@ window.BBOFavorites = (() => {
         return result;
     }
 
-    // retrieve all fav or filter by type 
+    // retrieve all fav or filter by type
     async function getFavorites(type = "") {
 
-        const query = type 
+        const query = type
         ? `?type=${encodeURIComponent(type)}`
         : "";
 

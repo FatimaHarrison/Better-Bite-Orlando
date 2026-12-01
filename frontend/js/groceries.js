@@ -667,12 +667,12 @@ viewDetailsButton.addEventListener("click", () => {
 }
 
 
-// favorite records 
+// favorite records
 function getGroceryFavoriteItem(location) {
 
   const subtypes = {
     grocery: "grocery-store",
-    "farmers-market": "farmers-market", 
+    "farmers-market": "farmers-market",
     "food-pantry": "food-pantry"
   };
 

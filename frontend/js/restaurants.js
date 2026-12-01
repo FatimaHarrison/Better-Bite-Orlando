@@ -3,7 +3,7 @@
 // API
 const RESTAURANT_API_URL = `${window.BBO_CONFIG.API_BASE_URL}/places/restaurants`;
 
-const restaurantFavorites = 
+const restaurantFavorites =
   window.BBOFavoriteButtons.createController("restaurant");
 
 
@@ -717,7 +717,7 @@ function showRestaurantDetails(restaurant) {
 
 // fav records
 
-// favorite records 
+// favorite records
 function getRestaurantFavoriteItem(restaurant) {
 
   if (
@@ -878,7 +878,7 @@ function renderRestaurants(restaurants, searchContext) {
 
     if (favoriteItem) {
 
-      const favoriteButton = 
+      const favoriteButton =
         restaurantFavorites.createButton(favoriteItem);
 
         row.appendChild(favoriteButton);
@@ -1060,7 +1060,7 @@ async function searchRestaurants() {
     renderRestaurants(sortedRestaurants, latestRestaurantSearchContext);
 
     updateRestaurantMap(sortedRestaurants);
-    
+
   } catch (error) {
     console.error("Restaurant search failed:", error);
 
