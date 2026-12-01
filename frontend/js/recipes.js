@@ -1,4 +1,4 @@
-/* Better Bite Orlando refipes: vanilla JS, API-driven; no mock recipe records. */
+/* Better Bite Orlando recipes: vanilla JS, API-driven; no mock recipe records. */
 (() => {
   "use strict";
   const base = (window.BBO_CONFIG?.API_BASE_URL || "").replace(/\/$/, "");
@@ -35,21 +35,19 @@
     return Number.isFinite(n) ? n : null;
   };
 
-const safeUrl = (value) => {
-  if (typeof value !== "string") return "";
+  const safeUrl = (value) => {
+    if (typeof value !== "string") return "";
 
-  const link = value.trim();
-  if (!/^https?:\/\//i.test(link)) return "";
+    const link = value.trim();
+    if (!/^https?:\/\//i.test(link)) return "";
 
-  try {
-    const url = new URL(link);
-    return ["http:", "https:"].includes(url.protocol)
-      ? url.href
-      : "";
-  } catch {
-    return "";
-  }
-};
+    try {
+      const url = new URL(link);
+      return ["http:", "https:"].includes(url.protocol) ? url.href : "";
+    } catch {
+      return "";
+    }
+  };
 
   const list = (value) => (Array.isArray(value) ? value : []);
   const recipeId = (r) => r.id ?? r.recipeId ?? r.spoonacularId;
@@ -231,14 +229,14 @@ const safeUrl = (value) => {
     document.querySelector(".recipes-workspace").classList.add("has-selection");
     renderDetail();
     if (window.matchMedia("(max-width: 768px)").matches) {
-  requestAnimationFrame(() => {
-    const details = $("recipe-details");
-    details?.scrollIntoView({
-      behavior: "smooth",
-      block: "start"
-    });
-  });
-}
+      requestAnimationFrame(() => {
+        const details = $("recipe-details");
+        details?.scrollIntoView({
+          behavior: "smooth",
+          block: "start",
+        });
+      });
+    }
     const id = recipeId(recipe);
     if (id == null) return;
     try {
@@ -263,9 +261,10 @@ const safeUrl = (value) => {
   function nutritionRows(r) {
     const nutrition = r.nutrition ?? {};
     const servingCount = servings(r);
-const servingLabel = servingCount != null
-  ? `Recipe makes ${servingCount} servings. Nutrition values are shown as provided by the source; per-serving basis not verified.`
-  : "Serving count not available. Nutrition values are shown as provided by the source; per-serving basis not verified.";
+    const servingLabel =
+      servingCount != null
+        ? `Recipe makes ${servingCount} servings. Nutrition values are shown as provided by the source; per-serving basis not verified.`
+        : "Serving count not available. Nutrition values are shown as provided by the source; per-serving basis not verified.";
     const nutrients = list(nutrition.nutrients);
     const rows = nutrients.length
       ? nutrients.map((n) => [n.name, `${n.amount ?? "—"} ${n.unit ?? ""}`])
@@ -293,13 +292,17 @@ const servingLabel = servingCount != null
               ? `${value} g`
               : value,
           ]);
-   return `<p>${servingLabel}</p>` + (
-  rows.length
-    ? `<table class="nutrition-table"><tbody>${rows
-        .map(([name, value]) => `<tr><th>${escapeHtml(name)}</th><td>${escapeHtml(String(value))}</td></tr>`)
-        .join("")}</tbody></table>`
-    : "<p>Nutrition information is not available for this recipe.</p>"
-);
+    return (
+      `<p>${escapeHtml(servingLabel)}</p>` +
+      (rows.length
+        ? `<table class="nutrition-table"><tbody>${rows
+            .map(
+              ([name, value]) =>
+                `<tr><th scope="row">${escapeHtml(name)}</th><td>${escapeHtml(String(value))}</td></tr>`,
+            )
+            .join("")}</tbody></table>`
+        : "<p>Nutrition information is not available for this recipe.</p>")
+    );
   }
   // Normalized backend instructions are [{number, step}]; Spoonacular can also
   // return analyzedInstructions [{steps:[...]}] or an HTML instructions string.
@@ -517,7 +520,6 @@ const servingLabel = servingCount != null
     // Apply saved account preferences before displaying recipes
     await loadSavedRecipePreferences();
 
-
     try {
       state.recipes = await fetchRecipes();
       $("recipes-status").textContent = state.recipes.length
@@ -534,14 +536,11 @@ const servingLabel = servingCount != null
   // load saved dietary preferences from user account
   async function loadSavedRecipePreferences() {
     try {
-      const response = await fetch(
-        `${base}/auth/profile`,
-        {
-          method: "GET",
-          credentials: "include",
-          cache: "no-store",
-        }
-      );
+      const response = await fetch(`${base}/auth/profile`, {
+        method: "GET",
+        credentials: "include",
+        cache: "no-store",
+      });
 
       // guest without an account
       if (!response.ok) {
@@ -550,46 +549,37 @@ const servingLabel = servingCount != null
 
       const result = await response.json();
 
-      const preferences =
-        result.data?.user?.dietaryPreferences;
+      const preferences = result.data?.user?.dietaryPreferences;
 
-        if (!preferences) {
-          return;
+      if (!preferences) {
+        return;
+      }
+
+      // match account preferences on filters
+      const recipePreferenceMap = {
+        vegetarian: "vegetarian",
+        vegan: "vegan",
+        glutenFree: "gluten free",
+        lowCarb: "low carb",
+        highProtein: "high protein",
+      };
+
+      state.diets.clear();
+
+      Object.entries(recipePreferenceMap).forEach(([key, value]) => {
+        if (preferences[key] === true) {
+          state.diets.add(value);
         }
+      });
 
-        // match account preferences on filters
-        const recipePreferenceMap = {
-          vegetarian: "vegetarian",
-          vegan: "vegan",
-          glutenFree: "gluten free",
-          lowCarb: "low carb",
-          highProtein: "high protein",
-        };
-
-        state.diets.clear();
-
-        Object.entries(recipePreferenceMap).forEach(
-          ([key, value]) => {
-            if (preferences[key] === true) {
-              state.diets.add(value);
-            }
-          }
+      document.querySelectorAll("[data-diet]").forEach((button) => {
+        button.setAttribute(
+          "aria-pressed",
+          String(state.diets.has(button.dataset.diet)),
         );
-
-        document.querySelectorAll("[data-diet]").forEach(
-          (button) => {
-            button.setAttribute(
-              "aria-pressed",
-              String(state.diets.has(button.dataset.diet))
-            );
-          }
-        );
-
+      });
     } catch (error) {
-      console.warn(
-        "Unable to load saved recipe preferences:",
-        error
-      );
+      console.warn("Unable to load saved recipe preferences:", error);
     }
   }
 
