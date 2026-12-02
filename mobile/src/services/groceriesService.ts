@@ -1,6 +1,7 @@
 import { apiRequest } from "./api";
 
 export type GroceryCategory =
+    | "all"
     | "groceries"
     | "farmers-markets"
     | "food-pantries";
@@ -37,11 +38,18 @@ export async function searchGroceries(
     distance: number
 ): Promise<GroceryLocation[]> {
 
-    const params = new URLSearchParams({
-        location: zipcode,
-        types: category,
-        maxDistance: String(distance),
-    });
+const types = category === "all"
+    ? "groceries,farmers-markets,food-pantries"
+    : category;
+
+const params = new URLSearchParams({
+    location: zipcode,
+    types: types,
+    maxDistance: String(distance),
+});
+
+
+
 
     const results = await apiRequest<GroceryLocation[]>(
         `/places/groceries?${params.toString()}`,

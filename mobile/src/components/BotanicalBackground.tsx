@@ -13,18 +13,21 @@ export default function BotanicalBackground() {
             source={require("../../assets/images/leaf-top-left.png")}
             style={styles.leafTopLeft}
             resizeMode="contain"
+            accessible={false}
             />
 
          <Image 
         source={require("../../assets/images/leaf-top-right.png")}
         style={styles.leafTopRight}
         resizeMode="contain"
+        accessible={false}
         />
 
          <Image 
         source={require("../../assets/images/leaf-mid-left.png")}
         style={styles.leafMidLeft}
         resizeMode="contain"
+        accessible={false}
         />
             </View>
     );
@@ -33,7 +36,7 @@ export default function BotanicalBackground() {
 const styles = StyleSheet.create({
 
     background: {
-        ...StyleSheet.absoluteFillObject,
+        ...StyleSheet.absoluteFill,
         zIndex: 0,
     },
 

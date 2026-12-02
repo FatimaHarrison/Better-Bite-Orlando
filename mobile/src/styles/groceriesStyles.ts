@@ -12,12 +12,11 @@ export const styles = StyleSheet.create({
         paddingBottom: 35,
     },
 
-    pageTitle: {
-        fontSize: 28,
-        fontWeight: "800",
-        color: "#3D622C",
-        marginBottom: 10,
-    },
+pageTitle: {
+    fontSize: 28,
+    fontWeight: "800",
+    color: "#3D622C",
+},
 
     pageDescription: {
         fontSize: 14,
@@ -41,35 +40,34 @@ export const styles = StyleSheet.create({
         marginBottom: 12,
     },
 
-    categoryRow: {
-        flexDirection: "row",
-        gap: 8,
-        marginBottom: 24,
-    },
+categoryRow: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    justifyContent: "space-between",
+    rowGap: 10,
+    marginBottom: 24,
+},
 
-    categoryButton: {
-        flex: 1,
-        alignItems: "center",
-        justifyContent: "center",
-        backgroundColor: "#F7F7F7",
-        borderColor: "#E5E5E5",
-        borderWidth: 2,
-        borderRadius: 12,
-        paddingVertical: 14,
-        paddingHorizontal: 6,
-    },
+categoryButton: {
+    width: "48.5%",
+    minHeight: 100,
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: "#F7F7F7",
+    borderColor: "#E5E5E5",
+    borderWidth: 2,
+    borderRadius: 12,
+    paddingVertical: 14,
+    paddingHorizontal: 8,
+},
 
-    categoryIcon: {
-        fontSize: 26,
-        marginBottom: 8,
-    },
 
-    categoryLabel: {
-        fontSize: 12,
-        fontWeight: "700",
-        textAlign: "center",
-        color: "#315A29",
-    },
+categoryLabel: {
+    fontSize: 13,
+    fontWeight: "700",
+    textAlign: "center",
+    color: "#315A29",
+},
 
     input: {
         backgroundColor: "#F5F5F5",
@@ -197,9 +195,10 @@ export const styles = StyleSheet.create({
     },
 
     address: {
-        fontSize: 14,
-        lineHeight: 21,
-        color: "#666666",
+      flex: 1,
+    fontSize: 14,
+    lineHeight: 21,
+    color: "#666666",
     },
 
     distanceLabel: {
@@ -229,11 +228,6 @@ favoriteButton: {
     justifyContent: "center",
 },
 
-favoriteIcon: {
-    fontSize: 28,
-    color: "#C64040",
-},
-
 // Directions button
 
 directionsButton: {
@@ -242,13 +236,145 @@ directionsButton: {
     paddingVertical: 12,
     paddingHorizontal: 16,
     marginTop: 16,
+
+    flexDirection: "row",
     alignItems: "center",
+    justifyContent: "center",
+    gap: 8,
 },
 
 directionsButtonText: {
     color: "#FFFFFF",
     fontSize: 14,
     fontWeight: "700",
+},
+
+
+// Opening hours
+
+hoursContainer: {
+    backgroundColor: "#F5F7F2",
+    borderRadius: 10,
+    padding: 12,
+    marginTop: 14,
+},
+
+hoursTitle: {
+    fontSize: 13,
+    fontWeight: "700",
+    color: "#3D622C",
+},
+
+hoursText: {
+    fontSize: 13,
+    color: "#666666",
+    lineHeight: 20,
+    marginTop: 6,
+},
+
+// Visit Website button
+
+websiteButton: {
+    backgroundColor: "#FFFFFF",
+    borderWidth: 1.5,
+    borderColor: "#3D622C",
+    borderRadius: 10,
+    paddingVertical: 12,
+    paddingHorizontal: 16,
+    marginTop: 10,
+
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 8,
+},
+
+websiteButtonText: {
+    color: "#3D622C",
+    fontSize: 14,
+    fontWeight: "700",
+},
+
+
+
+iconRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 8,
+},
+
+categoryIconContainer: {
+    marginBottom: 10,
+    alignItems: "center",
+    justifyContent: "center",
+},
+
+addressRow: {
+    flexDirection: "row",
+    alignItems: "flex-start",
+    gap: 8,
+},
+
+
+pageTitleRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 10,
+    marginBottom: 10,
+},
+
+
+// Transportation options
+
+directionsContainer: {
+    marginTop: 16,
+},
+
+directionsTitle: {
+    fontSize: 14,
+    fontWeight: "700",
+    color: "#3D622C",
+    marginBottom: 10,
+},
+
+transportationRow: {
+    flexDirection: "row",
+    gap: 8,
+},
+
+transportationButton: {
+    flex: 1,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: "#3D622C",
+    borderRadius: 10,
+    paddingVertical: 13,
+    gap: 6,
+},
+
+transportationText: {
+    fontSize: 13,
+    fontWeight: "700",
+    color: "#FFFFFF",
+},
+
+
+detailsButton: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: "#3D622C",
+    borderRadius: 10,
+    paddingVertical: 14,
+    marginTop: 16,
+    gap: 8,
+},
+
+detailsButtonText: {
+    fontSize: 14,
+    fontWeight: "700",
+    color: "#FFFFFF",
 },
 
 

@@ -200,5 +200,31 @@ eyeIcon: {
     color: "#315A29",
 },
 
+// Live Password Requirements
+
+requirementsContainer: {
+    marginTop: -5,
+    marginBottom: 20,
+    paddingHorizontal: 5,
+},
+
+requirementsTitle: {
+    fontSize: 14,
+    fontWeight: "700",
+    color: "#315A29",
+    marginBottom: 10,
+},
+
+requirementText: {
+    fontSize: 13,
+    color: "#A52626",
+    marginBottom: 6,
+},
+
+requirementMet: {
+    color: "#2E7D32",
+    fontWeight: "600",
+},
+
 
 });

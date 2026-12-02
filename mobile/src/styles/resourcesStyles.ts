@@ -1,139 +1,118 @@
-import { StyleSheet } from 'react-native';
+import { StyleSheet } from "react-native";
 
 export const styles = StyleSheet.create({
 
-    // Main screen 
+    container: {
+        flex: 1,
+        backgroundColor: "#FAF6F1",
+    },
 
-  container: {
-    flex: 1,
-    backgroundColor: "#FFFFFF",
-  },
-
-  content: {
-    padding: 20,
-    paddingBottom: 30,
-  },
-
-  // page header 
-  PageTitle: {
-    fontSize: 26,
-    fontWeight: 'bold',
-    color: "#3D622C",
-    marginBottom: 8,
-  },
-
-  pageDescription: {
-    fontSize: 14,
-    color: "#666666",
-    marginBottom: 25,
-    lineHeight: 21,
-  },
-
-  // section header 
-
-  sectionTitle: {
-    fontSize: 18,
-    fontWeight: 'bold',
-    color: "#3D622C",
-    marginTop: 20,
-    marginBottom: 15,
-  },
-
-  sectionDescription: {
-    fontSize: 13,
-    color: "#666666",
-    lineHeight: 20,
-    marginBottom: 18,
-  },
-  
-  // resrource cards
-
-  resourceCard: {
-    flexDirection: "row",
-    alignItems: "center",
-    borderRadius: 16,
-    borderLeftWidth: 5,
-    padding: 16,
-    marginBottom: 12,
-    minHeight: 105,
-  },
-
-  // card Icon
-
-  cardIcon: {
-    fontSize: 29,
-    marginRight: 15,
-  },
+    content: {
+        padding: 20,
+        paddingBottom: 35,
+    },
 
 
-  // card content
+    // Page header
 
-  cardContent: {
-    flex: 1,
-  },
+    pageTitleRow: {
+        flexDirection: "row",
+        alignItems: "center",
+        gap: 10,
+        marginBottom: 10,
+    },
 
-  cardTitle: {
-    fontSize: 16,
-    fontWeight: 'bold',
-    color: "#3D622C",
-    marginBottom: 5,
-  },
+    PageTitle: {
+        fontSize: 28,
+        fontWeight: "800",
+        color: "#3D622C",
+    },
 
-  cardDescription: {
-    fontSize: 12,
-    color: "#555555",
-    lineHeight: 18,
-  },
-
-  // navigation arrow
-  navigationArrow: {
-    fontSize: 28,
-    color: "#3D622C",
-    marginLeft: 8,
-  },
+    pageDescription: {
+        fontSize: 14,
+        color: "#666666",
+        lineHeight: 21,
+        marginBottom: 25,
+    },
 
 
-// =====
-// help & support cards
-// =====
+    // Resource sections
 
-  supportCard: {
-    flexDirection: "row",
-    alignItems: "center",
+    resourceSection: {
+        backgroundColor: "#FFFFFF",
+        borderRadius: 20,
+        padding: 16,
+        marginBottom: 20,
+        elevation: 2,
+    },
 
-    backgroundColor: "#F4ECE5",
+    sectionHeader: {
+        flexDirection: "row",
+        alignItems: "center",
+        gap: 12,
+        marginBottom: 12,
+    },
 
-    borderRadius: 12,
+    sectionIconContainer: {
+        width: 48,
+        height: 48,
+        borderRadius: 12,
+        justifyContent: "center",
+        alignItems: "center",
+    },
 
-    paddingVertical: 13,
-    paddingHorizontal: 14,
+    sectionTitle: {
+        flex: 1,
+        fontSize: 19,
+        fontWeight: "700",
+        color: "#3D622C",
+    },
 
-    marginBottom: 10,
+    sectionDescription: {
+        fontSize: 13,
+        lineHeight: 20,
+        color: "#666666",
+        marginBottom: 18,
+    },
 
-    minHeight: 72,
-  },
 
+    // Resource cards
 
-  supportIcon: {
-    fontSize: 22,
-    marginRight: 12,
-  },
+    resourceCard: {
+        flexDirection: "row",
+        alignItems: "center",
+        borderRadius: 12,
+        borderLeftWidth: 4,
+        padding: 14,
+        marginBottom: 12,
+        minHeight: 90,
+        gap: 12,
+    },
 
-  supportContent: {
-    flex: 1,
-  },
+    cardIconContainer: {
+        width: 42,
+        height: 42,
+        borderRadius: 10,
+        backgroundColor: "rgba(255, 255, 255, 0.55)",
+        justifyContent: "center",
+        alignItems: "center",
+    },
 
-  supportTitle: {
-    fontSize: 14,
-    fontWeight: "700",
-    color: "#3D622C",
-  },
+    cardContent: {
+        flex: 1,
+    },
 
-  supportDescription: {
-    fontSize: 11,
-    color: "#666666",
-    marginTop: 3,
-    lineHeight: 15,
-  },
+    cardTitle: {
+        fontSize: 15,
+        fontWeight: "700",
+        color: "#3D622C",
+        marginBottom: 5,
+    },
+
+    cardDescription: {
+        fontSize: 12,
+        color: "#555555",
+        lineHeight: 18,
+    },
 
 });

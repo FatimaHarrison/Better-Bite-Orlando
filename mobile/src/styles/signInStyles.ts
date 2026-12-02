@@ -101,35 +101,7 @@ passwordInput: {
   color: colors.text,
 },
 
-eyeButton: {
-  width: 48,
-  height: 48,
-  alignItems: "center",
-  justifyContent: "center",
-},
 
-eyeIcon: {
-  fontSize: 21,
-},
-
-passwordContainer: {
-  flexDirection: "row",
-  alignItems: "center",
-  backgroundColor: "rgba(255, 255, 255, 0.50)",
-  borderRadius: 12,
-  borderWidth: 1,
-  borderColor: "rgba(61, 98, 44, 0.15)",
-  height: 48,
-},
-
-
-passwordInput: {
-  flex: 1,
-  height: "100%",
-  paddingHorizontal: 14,
-  fontSize: 14,
-  color: colors.text,
-},
 
 eyeButton: {
   minWidth: 48,
