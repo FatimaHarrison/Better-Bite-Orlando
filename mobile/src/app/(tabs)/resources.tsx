@@ -3,20 +3,15 @@ import {
     Text,
     Pressable,
     ScrollView,
-    Alert,
 } from "react-native";
 
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { useRouter } from "expo-router";
 
-import * as WebBrowser from "expo-web-browser";
-
 import BBOIcon, {
     BBOIconName,
 } from "@/components/BBOIcon";
-
-import { RESOURCE_URLS } from "@/constants/websiteConfig";
 
 import { styles } from "@/styles/resourcesStyles";
 
@@ -29,7 +24,7 @@ type ResourceItem = {
     title: string;
     description: string;
 } & (
-    | { url: string }
+    | { page: string }
     | { route: "/find-groceries" }
 );
 
@@ -72,7 +67,7 @@ const resourceSections: ResourceSection[] = [
                 title: "Blog & Research",
                 description:
                     "Nutrition research, articles, and healthy living tips.",
-                url: RESOURCE_URLS.blog,
+                page: "blog",
             },
 
             {
@@ -81,7 +76,7 @@ const resourceSections: ResourceSection[] = [
                 title: "Nutrition Basics",
                 description:
                     "Learn how to read nutrition labels and make informed choices.",
-                url: RESOURCE_URLS.nutrition,
+                page: "nutrition",
             },
 
             {
@@ -118,7 +113,7 @@ const resourceSections: ResourceSection[] = [
                 title: "Frequently Asked Questions",
                 description:
                     "Find answers to common questions.",
-                url: RESOURCE_URLS.faq,
+                page: "faq",
             },
 
             {
@@ -127,7 +122,7 @@ const resourceSections: ResourceSection[] = [
                 title: "Getting Started",
                 description:
                     "Learn how to find food and save favorites.",
-                url: RESOURCE_URLS.gettingStarted,
+                page: "getting-started",
             },
 
             {
@@ -136,7 +131,7 @@ const resourceSections: ResourceSection[] = [
                 title: "Contact Us",
                 description:
                     "Get help, share feedback, or ask a question.",
-                url: RESOURCE_URLS.contact,
+                page: "contact",
             },
 
         ],
@@ -164,7 +159,7 @@ const resourceSections: ResourceSection[] = [
                 title: "About Us",
                 description:
                     "Learn about Better Bite Orlando and our mission.",
-                url: RESOURCE_URLS.about,
+                page: "about",
             },
 
             {
@@ -173,7 +168,7 @@ const resourceSections: ResourceSection[] = [
                 title: "Privacy Policy",
                 description:
                     "Understand how we handle your personal information.",
-                url: RESOURCE_URLS.privacy,
+                page: "privacy",
             },
 
             {
@@ -182,7 +177,7 @@ const resourceSections: ResourceSection[] = [
                 title: "Terms and Conditions",
                 description:
                     "Review the terms and conditions for using Better Bite.",
-                url: RESOURCE_URLS.terms,
+                page: "terms",
             },
 
         ],
@@ -198,37 +193,12 @@ export default function ResourcesScreen() {
 
     // Open a resource
 
-    const handleOpenResource = async (
-        resource: ResourceItem
-    ) => {
-
-        // Internal mobile navigation
-
+    const handleOpenResource = (resource: ResourceItem) => {
         if ("route" in resource) {
-
             router.push(resource.route);
             return;
-
         }
-
-
-        // Open website in the in-app browser
-
-        try {
-
-            await WebBrowser.openBrowserAsync(
-                resource.url
-            );
-
-        } catch {
-
-            Alert.alert(
-                "Unable to open resource",
-                "Please try again later."
-            );
-
-        }
-
+        router.push({ pathname: "/resource/[page]", params: { page: resource.page } });
     };
 
 
@@ -335,11 +305,7 @@ export default function ResourcesScreen() {
                                     handleOpenResource(item)
                                 }
 
-                                accessibilityRole={
-                                    "route" in item
-                                        ? "button"
-                                        : "link"
-                                }
+                                accessibilityRole="button"
 
                                 accessibilityLabel={item.title}
 
