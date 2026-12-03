@@ -295,7 +295,7 @@ main {
 }
 
 .restaurants-button {
-  background: #ff8519;
+  background: var(--bbo-orange-text, #c45100);
 }
 
 .recipes-button {
@@ -564,7 +564,6 @@ main {
 ========================================== */
 
 @media (max-width: 850px) {
-
   .hero-intro-row {
     grid-template-columns: 1fr;
     gap: 20px;
@@ -574,11 +573,9 @@ main {
     width: 100%;
     max-width: 400px;
   }
-
 }
 
 @media (max-width: 575.98px) {
-
   .hero-intro-row {
     padding: 0 5px;
     gap: 16px;
@@ -587,7 +584,6 @@ main {
   .home-auth-cta {
     padding: 16px;
   }
-
 }
 
 /* Homepage layout when user is signed in */
@@ -595,8 +591,6 @@ main {
 .hero-intro-row.user-signed-in {
   grid-template-columns: 1fr;
 }
-
-
 
 /* ==========================================
    MOBILE RESPONSIVE
