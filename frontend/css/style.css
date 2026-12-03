@@ -295,7 +295,7 @@ main {
 }
 
 .restaurants-button {
-  background: var(--bbo-orange-text, #c45100);
+  background: #c45100;
 }
 
 .recipes-button {
