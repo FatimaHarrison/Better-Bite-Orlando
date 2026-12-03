@@ -1687,30 +1687,62 @@ body > #footer-container {
   }
 }
 
-/* Tablet layout: stack results and map */
-@media (max-width: 991.98px) {
-  .restaurant-layout {
-    grid-template-columns: minmax(0, 1fr);
-  }
+/* Tablet and mobile layout: display map before results */
 
-  #restaurant-map {
-    height: 400px;
-    min-height: 400px;
-  }
+@media (max-width: 991.98px) {
+
+    .restaurant-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+    }
+
+    /* Display map first */
+
+    .restaurant-map-column {
+        order: -1;
+    }
+
+    /* Display restaurant results after map */
+
+    .restaurant-column {
+        order: 1;
+    }
+
+    /* Match grocery map dimensions */
+
+    #restaurant-map {
+        width: 100%;
+        height: 350px;
+        min-height: 350px;
+        border-radius: 14px;
+    }
+
+    /* Allow results to scroll naturally */
+
+    .restaurant-grid {
+        max-height: none;
+        overflow-y: visible;
+        padding-right: 0;
+    }
+
 }
 
 /* Phone layout */
+
 @media (max-width: 575.98px) {
-  #restaurant-map {
-    height: 320px;
-    min-height: 320px;
-  }
 
-  .restaurant-grid {
-    max-height: 500px;
-  }
+    #restaurant-map {
+        height: 320px;
+        min-height: 320px;
+    }
 
-  #restaurantDetailsModal #detailsContent {
-    padding: 15px;
-  }
+    .restaurant-grid {
+        max-height: none;
+        overflow-y: visible;
+    }
+
+    #restaurantDetailsModal #detailsContent {
+        padding: 15px;
+    }
+
 }
