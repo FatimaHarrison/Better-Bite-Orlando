@@ -189,27 +189,32 @@
               <button
                 type="button"
                 role="tab"
-                id="tab-overview"
-                aria-controls="detail-panel"
-                aria-selected="true"
-                data-tab="overview"
-              >
-                Overview</button
-              ><button
-                type="button"
-                role="tab"
                 id="tab-ingredients"
                 aria-controls="detail-panel"
-                aria-selected="false"
+                aria-selected="true"
+                tabindex="0"
                 data-tab="ingredients"
               >
-                Ingredients</button
-              ><button
+                Ingredients
+              </button>
+              <button
+                type="button"
+                role="tab"
+                id="tab-instructions"
+                aria-controls="detail-panel"
+                aria-selected="false"
+                tabindex="-1"
+                data-tab="instructions"
+              >
+                Instructions
+              </button>
+              <button
                 type="button"
                 role="tab"
                 id="tab-nutrition"
                 aria-controls="detail-panel"
                 aria-selected="false"
+                tabindex="-1"
                 data-tab="nutrition"
               >
                 Nutrition
@@ -218,7 +223,7 @@
             <div
               id="detail-panel"
               role="tabpanel"
-              aria-labelledby="tab-overview"
+              aria-labelledby="tab-ingredients"
             ></div>
             <div class="detail-actions">
               <div id="recipe-detail-favorite"></div>

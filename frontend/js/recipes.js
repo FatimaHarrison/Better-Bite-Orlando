@@ -16,7 +16,7 @@
     diets: new Set(),
     sort: "relevance",
     selected: null,
-    tab: "overview",
+    tab: "ingredients",
     criteria: null,
     offset: 0,
     hasMore: false,
@@ -352,7 +352,7 @@
   }
   async function selectRecipe(recipe, fetchDetail = true) {
     state.selected = recipe;
-    state.tab = "overview";
+    state.tab = "ingredients";
     $("recipe-details").hidden = false;
     document.querySelector(".recipes-workspace").classList.add("has-selection");
     renderDetail();
@@ -517,19 +517,24 @@
     });
     const ingredients = ingredientItems(r);
     const steps = instructionSteps(r);
+
     const instructions = steps.length
-      ? `<h3>Instructions</h3><ol>${steps.map((step) => `<li>${escapeHtml(step)}</li>`).join("")}</ol>`
+      ? `<ol>${steps.map((step) => `<li>${escapeHtml(step)}</li>`).join("")}</ol>`
       : "<p>Instructions are not available for this recipe.</p>";
-    const overview = `<p>${escapeHtml(text(r.summary ?? r.description ?? "Explore the ingredients and nutrition details for this recipe."))}</p>${instructions}`;
+
     const ingredientHtml = ingredients.length
-      ? `<ul>${ingredients.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>`
+      ? `<ul>${ingredients
+          .map((item) => `<li>${escapeHtml(item)}</li>`)
+          .join("")}</ul>`
       : "<p>Ingredients are not available in the API response for this recipe.</p>";
+
     $("detail-panel").innerHTML =
-      state.tab === "overview"
-        ? overview
-        : state.tab === "ingredients"
-          ? ingredientHtml
+      state.tab === "ingredients"
+        ? ingredientHtml
+        : state.tab === "instructions"
+          ? instructions
           : nutritionRows(r);
+
     $("detail-panel").setAttribute("aria-labelledby", `tab-${state.tab}`);
     const url = safeUrl(r.sourceUrl ?? r.spoonacularSourceUrl ?? r.url);
     $("recipe-source").hidden = !url;
