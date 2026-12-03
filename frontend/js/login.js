@@ -13,7 +13,7 @@ if (loginForm) {
     const submitButton = loginForm.querySelector('button[type="submit"]');
 
     submitButton.disabled = true;
-    loginStatus.textContent = "Signing in...";
+    window.BBOStatusMessage.show(loginStatus, "info", "Signing in...");
 
     try {
       const response = await fetch(
@@ -31,14 +31,23 @@ if (loginForm) {
         },
       );
 
-      const result = await response.json();
+      const result = await response.json().catch((error) => {
+        if (response.ok) throw error;
+        return null;
+      });
 
       if (!response.ok) {
-        loginStatus.textContent = result.error || "Unable to sign in.";
+        window.BBOStatusMessage.show(
+          loginStatus,
+          response.status === 429 ? "warning" : "error",
+          response.status === 429
+            ? "Too many attempts. Please wait before trying again."
+            : response.status === 401 ? "Invalid email or password." : result?.error || "Unable to sign in.",
+        );
         return;
       }
 
-      loginStatus.textContent = "Login successful!";
+      window.BBOStatusMessage.show(loginStatus, "success", "Login successful!");
 
         // redirect uset to My Account
         window.location.href = 'profile.html';
@@ -47,7 +56,7 @@ if (loginForm) {
       // will be implemented after session testing.
     } catch (error) {
       console.error("Login request failed:", error);
-      loginStatus.textContent = "Unable to connect to the server.";
+      window.BBOStatusMessage.show(loginStatus, "error", "Unable to connect to the server.");
     } finally {
       submitButton.disabled = false;
     }

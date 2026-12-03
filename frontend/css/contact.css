@@ -133,28 +133,6 @@
   text-align: right;
 }
 
-.contact-page .success-message,
-.contact-page .error-message-global {
-  margin: 16px 0;
-  padding: 15px;
-  border: 1px solid transparent;
-  border-radius: 8px;
-  font-size: 0.95rem;
-  line-height: 1.5;
-}
-
-.contact-page .success-message {
-  background-color: #e7f3e5;
-  border-color: #c5dec1;
-  color: #285a32;
-}
-
-.contact-page .error-message-global {
-  background-color: #fce8e8;
-  border-color: #edc1c1;
-  color: #962323;
-}
-
 .contact-page [hidden] {
   display: none !important;
 }

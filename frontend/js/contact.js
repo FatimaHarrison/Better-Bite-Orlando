@@ -72,15 +72,19 @@ function clearMessages() {
   contactFields.forEach(clearFieldError);
 }
 
-function showError(text) {
+function showError(text, type = "error") {
   successMessage.hidden = true;
-  errorMessage.textContent = text;
-  errorMessage.hidden = false;
+  window.BBOStatusMessage.show(errorMessage, type, text);
 }
 
 function showSuccess() {
   errorMessage.hidden = true;
-  successMessage.hidden = false;
+  window.BBOStatusMessage.show(
+    successMessage,
+    "success",
+    "Your message has been submitted successfully.",
+    "Thank you for contacting Better Bite Orlando.",
+  );
   successMessage.focus();
 }
 
@@ -184,6 +188,7 @@ form.addEventListener("submit", async (event) => {
       showError(
         "Too many messages have been submitted. " +
           "Please wait a few minutes and try again.",
+        "warning",
       );
 
       errorMessage.focus();
