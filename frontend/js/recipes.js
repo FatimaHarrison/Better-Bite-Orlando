@@ -6,15 +6,22 @@
 
   // shared fav controller
   const recipeFavorites = window.BBOFavoriteButtons.createController("recipe");
+  const PAGE_SIZE = 18;
+  const MAX_OFFSET = 900;
+  const INITIAL_MESSAGE =
+    "Select your preferences or enter a keyword, then click Search to discover recipes.";
   const state = {
     recipes: [],
-    time: null,
+    category: "",
     diets: new Set(),
-    query: "",
     sort: "relevance",
     selected: null,
     tab: "overview",
-    limit: 12,
+    criteria: null,
+    offset: 0,
+    hasMore: false,
+    loading: false,
+    requestId: 0,
   };
   const fallbackImage = "../images/recipes.png";
   const escapeHtml = (value) =>
@@ -34,6 +41,8 @@
       .replace(/<[^>]*>/g, "")
       .trim();
   const number = (value) => {
+    if (value == null || (typeof value === "string" && !value.trim()))
+      return null;
     const n = Number(value);
     return Number.isFinite(n) ? n : null;
   };
@@ -139,34 +148,105 @@
     }
     return res.json();
   }
-  async function fetchRecipes() {
-    // Backend convention: GET /recipes. Some deployments expose GET /recipes/search.
-    // A 404 is the only reason to try the alternate route; other failures are surfaced.
+  function searchCriteria() {
+    const params = {};
+    const query = $("recipe-search").value.trim();
+    const time = $("recipe-time").value;
+    if (query) params.query = query;
+    if (time) params.maxReadyTime = time;
+    if (state.category) params.mealType = state.category;
+    const diets = ["vegetarian", "vegan", "gluten free"].filter((diet) =>
+      state.diets.has(diet),
+    );
+    if (diets.length) params.diet = diets.join(",");
+    if (state.diets.has("low carb")) params.maxCarbs = 20;
+    if (state.diets.has("high protein")) params.minProtein = 30;
+    return params;
+  }
+
+  function setLoading(loading) {
+    state.loading = loading;
+    $("search-recipes").disabled = loading;
+    $("load-more").disabled = loading;
+    $("recipes-grid").setAttribute("aria-busy", String(loading));
+  }
+
+  function closeDetails() {
+    $("recipe-details").hidden = true;
+    document
+      .querySelector(".recipes-workspace")
+      .classList.remove("has-selection");
+    state.selected = null;
+  }
+
+  async function searchRecipes(append = false) {
+    if (state.loading || (append && (!state.criteria || !state.hasMore)))
+      return;
+    const requestId = ++state.requestId;
+    if (!append) {
+      state.criteria = searchCriteria();
+      state.recipes = [];
+      state.offset = 0;
+      state.hasMore = false;
+      closeDetails();
+      displayRecipes();
+    }
+    const offset = state.offset;
+    setLoading(true);
+    $("recipes-status").textContent = append
+      ? "Loading more recipes…"
+      : "Searching recipes…";
     try {
-      return normalizePayload(await apiGet("/recipes", { number: 100 }));
+      const payload = await apiGet("/recipes", {
+        ...state.criteria,
+        number: PAGE_SIZE,
+        offset,
+      });
+      if (requestId !== state.requestId) return;
+      const results = normalizePayload(payload);
+      const seen = new Set(state.recipes.map((r) => String(recipeId(r))));
+      for (const recipe of results) {
+        const id = recipeId(recipe);
+        if (id != null && seen.has(String(id))) continue;
+        if (id != null) seen.add(String(id));
+        state.recipes.push(recipe);
+      }
+      state.offset = offset + results.length;
+      const total = number(payload?.upstreamTotalResults);
+      state.hasMore =
+        results.length > 0 &&
+        state.offset <= MAX_OFFSET &&
+        (total !== null ? state.offset < total : results.length === PAGE_SIZE);
+      displayRecipes();
+      $("recipes-status").textContent = state.recipes.length
+        ? state.offset > MAX_OFFSET && total !== null && state.offset < total
+          ? "Search limit reached. Refine your criteria to find more recipes."
+          : ""
+        : "No recipes match your search. Try changing your criteria.";
     } catch (err) {
-      if (!/HTTP 404/.test(err.message)) throw err;
-      return normalizePayload(await apiGet("/recipes/search", { number: 100 }));
+      if (requestId !== state.requestId) return;
+      console.error("Recipes API error:", err);
+      $("recipes-status").textContent = append
+        ? "Unable to load more recipes. Please try again."
+        : "Unable to load recipes. Please try again.";
+    } finally {
+      if (requestId === state.requestId) setLoading(false);
     }
   }
-  function matches(r) {
-    const m = minutes(r);
+
+  function healthScoreHtml(recipe) {
+    const score = recipe.healthScore;
     if (
-      state.time !== null &&
-      (m === null || (state.time === 60 ? m < 60 : m > state.time))
+      typeof score !== "number" ||
+      !Number.isFinite(score) ||
+      score < 0 ||
+      score > 100
     )
-      return false;
-    const t = tags(r).map((x) => x.toLowerCase().replace(/[-_]/g, " "));
-    if (![...state.diets].every((d) => t.some((x) => x === d || x.includes(d))))
-      return false;
-    const haystack = [
-      title(r),
-      ...tags(r),
-      ...list(r.extendedIngredients).map((i) => i.name),
-    ]
-      .join(" ")
-      .toLowerCase();
-    return haystack.includes(state.query);
+      return "";
+    return `<div class="recipe-health-score">
+      <span class="recipe-health-score-value"><i class="bi bi-heart-pulse" aria-hidden="true"></i>Health Score: ${Math.round(score)}/100</span>
+      <span class="recipe-health-score-source">Score provided by Spoonacular</span>
+    </div>`;
   }
 
   // Convert recipe API results into favorite records
@@ -192,7 +272,7 @@
   }
 
   function displayRecipes() {
-    const filtered = state.recipes.filter(matches);
+    const filtered = [...state.recipes];
     if (state.sort === "time")
       filtered.sort(
         (a, b) => (minutes(a) ?? Infinity) - (minutes(b) ?? Infinity),
@@ -201,13 +281,13 @@
       filtered.sort((a, b) => title(a).localeCompare(title(b)));
     $("result-count").textContent = String(filtered.length);
     $("recipes-grid").innerHTML = filtered
-      .slice(0, state.limit)
       .map(
         (r, index) => `
       <article class="recipe-card" data-recipe-index="${index}" tabindex="0" role="button" aria-label="View ${escapeHtml(title(r))} details">
         <img src="${escapeHtml(imageUrl(r))}" alt="${escapeHtml(title(r))}" loading="lazy" onerror="this.onerror=null;this.src='../images/recipes.png'">
         <div class="recipe-card-body"><h3>${escapeHtml(title(r))}</h3>
           <div class="recipe-card-meta">${minutes(r) !== null ? `<span><i class="bi bi-clock"></i>${minutes(r)} min</span>` : ""}${servings(r) !== null ? `<span><i class="bi bi-people-fill"></i>${servings(r)} servings</span>` : ""}${calories(r) !== null ? `<span><i class="bi bi-fire"></i>${Math.round(calories(r))} cal</span>` : ""}</div>
+          ${healthScoreHtml(r)}
           <div class="recipe-card-bottom">${tags(r)
             .map((tag) => `<span class="recipe-tag">${escapeHtml(tag)}</span>`)
             .join("")}
@@ -219,11 +299,7 @@
       </article>`,
       )
       .join("");
-    $("load-more").hidden = filtered.length <= state.limit;
-    if (!state.recipes.length) return;
-    $("recipes-status").textContent = filtered.length
-      ? ""
-      : "No recipes match your filters. Try clearing one or more filters.";
+    $("load-more").hidden = !state.hasMore;
     $("recipes-grid")
       .querySelectorAll(".recipe-card")
       .forEach((card) => {
@@ -489,20 +565,17 @@
   }
 
   function bind() {
-    document.querySelectorAll("[data-time]").forEach((btn) =>
+    document.querySelectorAll("[data-category]").forEach((btn) =>
       btn.addEventListener("click", () => {
-        const n = Number(btn.dataset.time);
-        state.time = state.time === n ? null : n;
+        state.category = btn.dataset.category;
         document
-          .querySelectorAll("[data-time]")
+          .querySelectorAll("[data-category]")
           .forEach((b) =>
             b.setAttribute(
               "aria-pressed",
-              String(Number(b.dataset.time) === state.time),
+              String(b.dataset.category === state.category),
             ),
           );
-        state.limit = 12;
-        displayRecipes();
       }),
     );
     document.querySelectorAll("[data-diet]").forEach((btn) =>
@@ -510,41 +583,42 @@
         const d = btn.dataset.diet;
         state.diets.has(d) ? state.diets.delete(d) : state.diets.add(d);
         btn.setAttribute("aria-pressed", String(state.diets.has(d)));
-        state.limit = 12;
-        displayRecipes();
       }),
     );
-    $("clear-filters").addEventListener("click", () => {
-      state.time = null;
-      state.diets.clear();
-      state.query = "";
-      $("recipe-search").value = "";
-      document
-        .querySelectorAll("[data-time],[data-diet]")
-        .forEach((b) => b.setAttribute("aria-pressed", "false"));
-      state.limit = 12;
-      displayRecipes();
+    $("recipe-search-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      searchRecipes();
     });
-    $("recipe-search").addEventListener("input", (e) => {
-      state.query = e.target.value.trim().toLowerCase();
-      state.limit = 12;
+    $("clear-filters").addEventListener("click", () => {
+      ++state.requestId;
+      state.category = "";
+      state.diets.clear();
+      state.criteria = null;
+      state.offset = 0;
+      state.hasMore = false;
+      state.recipes = [];
+      state.sort = "relevance";
+      $("recipe-search-form").reset();
+      $("recipe-sort").value = state.sort;
+      document
+        .querySelectorAll("[data-category]")
+        .forEach((b) =>
+          b.setAttribute("aria-pressed", String(b.dataset.category === "")),
+        );
+      document
+        .querySelectorAll("[data-diet]")
+        .forEach((b) => b.setAttribute("aria-pressed", "false"));
+      setLoading(false);
+      closeDetails();
       displayRecipes();
+      $("recipes-status").textContent = INITIAL_MESSAGE;
     });
     $("recipe-sort").addEventListener("change", (e) => {
       state.sort = e.target.value;
       displayRecipes();
     });
-    $("load-more").addEventListener("click", () => {
-      state.limit += 12;
-      displayRecipes();
-    });
-    $("detail-close").addEventListener("click", () => {
-      $("recipe-details").hidden = true;
-      document
-        .querySelector(".recipes-workspace")
-        .classList.remove("has-selection");
-      state.selected = null;
-    });
+    $("load-more").addEventListener("click", () => searchRecipes(true));
+    $("detail-close").addEventListener("click", closeDetails);
     document.querySelectorAll(".detail-tabs button").forEach((btn) =>
       btn.addEventListener("click", () => {
         state.tab = btn.dataset.tab;
@@ -611,31 +685,27 @@
 
   async function init() {
     bind();
-
-    // Apply saved account preferences before displaying recipes
-    await loadSavedRecipePreferences();
-
+    setLoading(true);
+    $("clear-filters").disabled = true;
+    document.querySelectorAll("[data-diet]").forEach((b) => {
+      b.disabled = true;
+    });
     try {
-      const recipes = await fetchRecipes();
-
-      // Retrieve the authenticated user's saved recipes
+      await loadSavedRecipePreferences();
       await recipeFavorites.load();
-
-      state.recipes = recipes;
-
-      $("recipes-status").textContent = state.recipes.length
-        ? ""
-        : "No recipes were returned by the API.";
-
-      displayRecipes();
     } catch (err) {
-      console.error("Recipes API error:", err);
-
-      $("recipes-status").textContent =
-        `Unable to load recipes: ${err.message} Please try again later.`;
+      console.warn(
+        "Unable to initialize recipe preferences or favorites:",
+        err,
+      );
+    } finally {
+      setLoading(false);
+      $("clear-filters").disabled = false;
+      document.querySelectorAll("[data-diet]").forEach((b) => {
+        b.disabled = false;
+      });
     }
-
-    // Open a saved recipe when navigating from My Favorites
+    // No recipe search on page load. A favorite deep link is an explicit selection.
     await loadRecipeFromFavorite();
   }
 
