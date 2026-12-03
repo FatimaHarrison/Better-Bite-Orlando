@@ -2,324 +2,418 @@ import {
     View,
     Text,
     Pressable,
+    ScrollView,
     ActivityIndicator,
     Alert,
 } from "react-native";
+
 import { SafeAreaView } from "react-native-safe-area-context";
-import { Link } from "expo-router";
+
 import { useRouter } from "expo-router";
+
+import { useState } from "react";
 
 import { useAuth } from "@/context/AuthContext";
 
+import BBOIcon, {
+    BBOIconName,
+} from "@/components/BBOIcon";
+
+import { styles } from "@/styles/profileStyles";
+
+import MyProfileModal from "@/components/MyProfileModal";
+
+import SecurityModal from "@/components/SecurityModal";
+
+import NotificationPreferencesModal from "@/components/NotificationPreferencesModal";
+
+
+
+// Account sections
+
+type AccountSection =
+    | "profile"
+    | "preferences"
+    | "security";
+
+
+interface AccountCard {
+
+    id: AccountSection;
+    title: string;
+    description: string;
+    icon: BBOIconName;
+    backgroundColor: string;
+    accentColor: string;
+
+}
+
+
+const accountCards: AccountCard[] = [
+
+    {
+        id: "profile",
+        title: "My Profile",
+        description:
+            "Personal information and dietary preferences.",
+        icon: "profile",
+        backgroundColor: "#DDF5DF",
+        accentColor: "#315A29",
+    },
+
+    {
+        id: "preferences",
+        title: "Preferences",
+        description:
+            "Manage your notification preferences.",
+        icon: "preferences",
+        backgroundColor: "#FFE1CC",
+        accentColor: "#984A15",
+    },
+
+    {
+        id: "security",
+        title: "Security",
+        description:
+            "Change your password and manage account access.",
+        icon: "security",
+        backgroundColor: "#EEDBF5",
+        accentColor: "#70369C",
+    },
+
+];
 
 
 export default function ProfileScreen() {
 
-        const router = useRouter();
+    const router = useRouter();
 
-const {
-    user,
-    isAuthenticated,
-    isLoading,
-    signOut,
-} = useAuth();
+    const {
+        user,
+        isAuthenticated,
+        isLoading,
+        signOut,
+    } = useAuth();
 
-const handleSignOut = () => {
 
-    Alert.alert(
-        "Sign Out",
-        "Are you sure you want to sign out?",
-        [
-            {
-                text: "Cancel",
-                style: "cancel",
-            },
-            {
-                text: "Sign Out",
-                style: "destructive",
-                onPress: async () => {
-                    try {
-                        await signOut();
-                    } catch {
-                        Alert.alert(
-                            "Error",
-                            "Unable to sign out. Please try again."
-                        );
-                    }
+    const [selectedSection, setSelectedSection] =
+        useState<AccountSection | null>(null);
+
+
+    // Sign out
+
+    const handleSignOut = () => {
+
+        Alert.alert(
+            "Sign Out",
+            "Are you sure you want to sign out?",
+            [
+                {
+                    text: "Cancel",
+                    style: "cancel",
                 },
-            },
-        ]
-    );
+                {
+                    text: "Sign Out",
+                    style: "destructive",
+                    onPress: async () => {
+
+                        try {
+
+                            await signOut();
+
+                            setSelectedSection(null);
+
+                        } catch {
+
+                            Alert.alert(
+                                "Error",
+                                "Unable to sign out. Please try again."
+                            );
+
+                        }
+
+                    },
+                },
+            ]
+        );
+
+    };
+
+
+// Open account section
+
+const handleOpenSection = (
+    section: AccountSection
+) => {
+
+    setSelectedSection(section);
 
 };
 
 
-if (isLoading) {
-
-    return (
-        <SafeAreaView
-            style={{
-                flex: 1,
-                backgroundColor: "#FAF6F1",
-                justifyContent: "center",
-                alignItems: "center",
-            }}
-        >
-            <ActivityIndicator
-                size="large"
-                color="#3D622C"
-            />
-
-            <Text style={{ marginTop: 15 }}>
-                Checking your session...
-            </Text>
-
-        </SafeAreaView>
-    );
-
-}
 
 
-if (isAuthenticated && user) {
+    // Loading state
+
+    if (isLoading) {
+
+        return (
+
+            <SafeAreaView style={styles.loadingContainer}>
+
+                <ActivityIndicator
+                    size="large"
+                    color="#3D622C"
+                />
+
+                <Text>Checking your session...</Text>
+
+            </SafeAreaView>
+
+        );
+
+    }
+
 
     return (
 
         <SafeAreaView
-            style={{
-                flex: 1,
-                backgroundColor: "#FAF6F1",
-            }}
+            style={styles.container}
+            edges={["top", "left", "right"]}
         >
 
-            <View style={{ padding: 24 }}>
+            <ScrollView
+                contentContainerStyle={styles.content}
+                showsVerticalScrollIndicator={false}
+            >
 
-                <Text style={{
-                    fontSize: 28,
-                    fontWeight: "800",
-                    color: "#3D622C",
-                    marginBottom: 10,
-                }}>
-                    My Profile
-                </Text>
+                {/* Page header */}
 
-                <Text style={{
-                    color: "#555555",
-                    marginBottom: 24,
-                }}>
-                    Manage your account and dietary preferences.
-                </Text>
+                <View style={styles.pageTitleRow}>
 
-                {/* Account information */}
+                    <BBOIcon
+                        name="profile"
+                        size={30}
+                    />
 
-                <View style={{
-                    backgroundColor: "#A5C2A2",
-                    borderRadius: 24,
-                    padding: 24,
-                }}>
-
-                    <Text style={{
-                        fontSize: 24,
-                        fontWeight: "800",
-                        color: "#315A29",
-                        marginBottom: 24,
-                    }}>
-                        Welcome back, {user.firstName}!
-                    </Text>
-
-                    <Text style={{ fontWeight: "700" }}>
-                        First Name
-                    </Text>
-
-                    <Text style={{ marginBottom: 18 }}>
-                        {user.firstName}
-                    </Text>
-
-                    <Text style={{ fontWeight: "700" }}>
-                        Last Name
-                    </Text>
-
-                    <Text style={{ marginBottom: 18 }}>
-                        {user.lastName}
-                    </Text>
-
-                    <Text style={{ fontWeight: "700" }}>
-                        Email Address
-                    </Text>
-
-                    <Text style={{ marginBottom: 18 }}>
-                        {user.email}
-                    </Text>
-
-                    <Text style={{ fontWeight: "700" }}>
-                        ZIP Code
-                    </Text>
-
-                    <Text>
-                        {user.zipcode}
+                    <Text style={styles.pageTitle}>
+                        My Account
                     </Text>
 
                 </View>
 
-                {/* Sign Out button */}
+                <Text style={styles.pageDescription}>
 
-                <Pressable
-                    onPress={handleSignOut}
-                    accessibilityRole="button"
-                    style={({ pressed }) => ({
-                        backgroundColor: "#FFFFFF",
-                        borderWidth: 1,
-                        borderColor: "#B33A3A",
-                        borderRadius: 14,
-                        paddingVertical: 16,
-                        marginTop: 24,
-                        alignItems: "center",
-                        opacity: pressed ? 0.8 : 1,
-                    })}
-                >
+                    Manage your personal information,
+                    preferences, and account security.
 
-                    <Text style={{
-                        color: "#B33A3A",
-                        fontSize: 16,
-                        fontWeight: "700",
-                    }}>
-                        Sign Out
-                    </Text>
-
-                </Pressable>
-
-            </View>
-
-        </SafeAreaView>
-
-    );
-
-}
-
-
-return (
-
-<SafeAreaView
-
-    style={{
-        flex: 1,
-        backgroundColor: "#FAF6F1"
-        }}
-   >
-
-    <View style={{ padding:24 }}>
-
-        {/* Profile header */ }
-
-            <Text style={{
-            fontSize: 24,
-            fontWeight: "bold",
-            color: "#3D622C"
-        }}>
-            My Profile 👤
-        </Text>
-
-        <Text>
-           Manage your account and dietary preferences.
-        </Text>
-
-        
-        {/* Guest profile card */}
-        <View 
-         style={{
-                        backgroundColor: "#A5C2A2",
-                        borderRadius: 24,
-                        padding: 24,
-                        alignItems: "center",
-                    }}
-                >
-        <Text 
-            style={{
-                fontSize: 24,
-                fontWeight: "800",
-                color: "#315A29",
-                textAlign: "center",
-                marginBottom: 15,
-            }}
-            >
-                Welcome to Better Bite! 
-            </Text>
-            
-            <Text 
-                        style={{
-            fontSize: 14,
-            color: "#315A29",
-            textAlign: "center",
-            lineHeight: 22,
-            marginBottom: 25,
-        }}
-        >
-            Sign in to manage your profile, 
-            save your favorite places, and personalize your experience. 
-        </Text>
-
-        {/* Sign In Button */}
-
-            <Pressable
-            onPress={() => router.push("/sign-in")}
-            accessibilityRole="button"
-            style={({ pressed }) => ({
-                backgroundColor:"#315A29",
-                borderRadius: 14,
-                paddingVertical: 16,
-                width: "100%",
-                alignItems: "center",
-                opacity: pressed ? 0.85 : 1,
-            })}
-            >
-                <Text 
-                    style={{
-                        color: "#FFFFFF",
-                        fontSize: 16,
-                        fontWeight: "700",
-                    }}
-                >
-                    Sign In
                 </Text>
-            
-            </Pressable>
 
-                {/* Sign up navigation */}
 
-                <View 
-                    style={{
-                        flexDirection: "row",
-                        justifyContent: "center",
-                        alignItems: "center",
-                           marginTop: 25,
-                            flexWrap: "wrap",
-                        }}
-                    >
-                        <Text 
-                                                    style={{
-                                color: "#315A29",
-                                fontSize: 14,
-                            }}
-                        >
-                            Dont have an account? {""}
+                {isAuthenticated && user ? (
+
+                    <>
+
+                        {/* Welcome card */}
+
+                        <View style={styles.welcomeCard}>
+
+                            <Text style={styles.welcomeTitle}>
+                                Welcome back, {user.firstName}!
+                            </Text>
+
+                            <Text style={styles.welcomeDescription}>
+                                Personalize your Better Bite
+                                Orlando experience.
+                            </Text>
+
+                            <View style={styles.locationRow}>
+
+                                <BBOIcon
+                                    name="location"
+                                    size={18}
+                                />
+
+                                <Text style={styles.locationText}>
+                                    ZIP Code: {user.zipcode}
+                                </Text>
+
+                            </View>
+
+                        </View>
+
+
+                        {/* Account management cards */}
+
+                        {accountCards.map((card) => (
+
+                            <Pressable
+
+                                key={card.id}
+
+                                accessibilityRole="button"
+
+                                onPress={() =>
+                                    handleOpenSection(card.id)
+                                }
+
+                                style={({ pressed }) => [
+
+                                    styles.accountCard,
+
+                                    {
+                                        backgroundColor:
+                                            card.backgroundColor,
+
+                                        borderLeftColor:
+                                            card.accentColor,
+
+                                        opacity: pressed ? 0.8 : 1,
+                                    },
+
+                                ]}
+
+                            >
+
+                                <View style={styles.cardIconContainer}>
+
+                                    <BBOIcon
+                                        name={card.icon}
+                                        size={30}
+                                        color={card.accentColor}
+                                    />
+
+                                </View>
+
+                                <View style={styles.cardContent}>
+
+                                    <Text style={[
+                                        styles.cardTitle,
+                                        {
+                                            color: card.accentColor,
+                                        },
+                                    ]}>
+
+                                        {card.title}
+
+                                    </Text>
+
+                                    <Text style={styles.cardDescription}>
+                                        {card.description}
+                                    </Text>
+
+                                </View>
+
+                                <BBOIcon
+                                    name="chevronRight"
+                                    size={18}
+                                    color={card.accentColor}
+                                />
+
+                            </Pressable>
+
+                        ))}
+
+                    </>
+
+                ) : (
+
+                    // Guest account
+
+                    <View style={styles.welcomeCard}>
+
+                        <Text style={styles.welcomeTitle}>
+                            Welcome to Better Bite!
                         </Text>
-   
- <Link
-                            href="/sign-up"
-                            style={{
-                                color: "#E87522",
-                                fontSize: 14,
-                                fontWeight: "700",
-                                textDecorationLine: "underline",
-                            }}
+
+                        <Text style={styles.welcomeDescription}>
+
+                            Sign in to manage your profile,
+                            save your favorite places, and
+                            personalize your experience.
+
+                        </Text>
+
+                        <Pressable
+                            style={styles.primaryButton}
+                            onPress={() => router.push("/sign-in")}
                         >
-                            Sign Up
-                        </Link>
+
+                            <Text style={styles.primaryButtonText}>
+                                Sign In
+                            </Text>
+
+                        </Pressable>
+
+                        <Pressable
+                            onPress={() => router.push("/sign-up")}
+                        >
+
+                            <Text style={styles.registerLink}>
+                                Don't have an account? Sign Up
+                            </Text>
+
+                        </Pressable>
+
+                    </View>
+
+                )}
+
+            </ScrollView>
+
+                {/* My Profile Modal */}
+
+                {selectedSection === "profile" && user && (
+
+                    <MyProfileModal
+                        key={user.id}
+                        user={user}
+                        onClose={() => setSelectedSection(null)}
+                    />
+
+                )}
 
 
-                </View>
-        </View>    
+                {/* Notification Preferences Modal */}
 
-    </View>
-    </SafeAreaView>
+                {selectedSection === "preferences" && user && (
+
+                    <NotificationPreferencesModal
+
+                        key={user.id}
+
+                        user={user}
+
+                        onClose={() => setSelectedSection(null)}
+
+                    />
+
+                )}
+
+
+                {/* Security Modal */}
+
+                {selectedSection === "security" && user && (
+
+                    <SecurityModal
+
+                        key={user.id}
+
+                        onClose={() => setSelectedSection(null)}
+
+                        onSignOut={handleSignOut}
+
+                    />
+
+                )}
+
+
+
+
+
+
+        </SafeAreaView>
+
     );
+
 }

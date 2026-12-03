@@ -1,6 +1,11 @@
 // Better Bite Orlando API configuration
 
-export const API_BASE_URL = "http://127.0.0.1:3001";
+export const API_BASE_URL = (
+    process.env.EXPO_PUBLIC_API_URL ||
+    "http://127.0.0.1:3001"
+).replace(/\/+$/, "");
+
+
 
 export class ApiError extends Error {
 

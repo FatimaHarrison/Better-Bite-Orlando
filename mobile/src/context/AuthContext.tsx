@@ -32,6 +32,8 @@ interface AuthContextType {
 
     signOut: () => Promise<void>;
 
+    updateUser: (updatedUser: User) => void;
+
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(
@@ -109,16 +111,38 @@ const signOut = async () => {
 };
 
 
+const updateUser = (updatedUser: User) => {
+
+    setUser((currentUser) => {
+
+        if (!currentUser ||
+            currentUser.id !== updatedUser.id) {
+
+            return currentUser;
+
+        }
+
+        return {
+            ...currentUser,
+            ...updatedUser,
+        };
+
+    });
+
+};
+
+
     return (
 
         <AuthContext.Provider
             value={{
-        user,
-        isAuthenticated: user !== null,
-        isLoading,
-        signIn,
-        signOut,
-            }}
+                    user,
+                    isAuthenticated: user !== null,
+                    isLoading,
+                    signIn,
+                    signOut,
+                    updateUser,
+                }}
         >
             {children}
         </AuthContext.Provider>

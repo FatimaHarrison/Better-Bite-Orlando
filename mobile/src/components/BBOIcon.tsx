@@ -34,9 +34,31 @@ const icons = {
 
     grid: require("bootstrap-icons/icons/grid.svg"),
 
-flower: require("bootstrap-icons/icons/flower1.svg"),
+    flower: require("bootstrap-icons/icons/flower1.svg"),
 
-people: require("bootstrap-icons/icons/people.svg"),
+    people: require("bootstrap-icons/icons/people.svg"),
+
+    // Account management
+
+    profile: require("bootstrap-icons/icons/person-circle.svg"),
+
+    preferences: require("bootstrap-icons/icons/sliders.svg"),
+
+    security: require("bootstrap-icons/icons/shield-lock.svg"),
+
+    logout: require("bootstrap-icons/icons/box-arrow-right.svg"),
+
+    email: require("bootstrap-icons/icons/envelope.svg"),
+
+    calendar: require("bootstrap-icons/icons/calendar-event.svg"),
+
+    vegetarian: require("bootstrap-icons/icons/tree.svg"),
+
+    organic: require("bootstrap-icons/icons/stars.svg"),
+
+    lowCarb: require("bootstrap-icons/icons/graph-down-arrow.svg"),
+
+    highProtein: require("bootstrap-icons/icons/lightning-charge.svg"),
 
 
 // Resources
