@@ -63,19 +63,142 @@ Authentication request bodies and validation requirements are defined by the cor
 
 ## 2. Recipes
 
-Recipe information is retrieved using Spoonacular and normalized for the frontend.
+Recipe information is retrieved using Spoonacular and normalized
+for the frontend.
+
+The Recipes page uses user-initiated searches rather than
+automatically retrieving recipes on initial page load. This
+reduces unnecessary external API requests.
 
 ### GET /recipes
 
-Search for recipes.
+Search for recipes using optional keyword, category, dietary,
+nutrition, cooking time, and budget filters.
 
-The endpoint supports recipe searching and filtering according to the implemented recipe controller.
+### Query Parameters
+
+| Parameter      | Description                                          | Default     |
+| -------------- | ---------------------------------------------------- | ----------- |
+| `query`        | Recipe search keyword                                | None        |
+| `mealType`     | Recipe category or meal type                         | All recipes |
+| `cuisine`      | Spoonacular cuisine filter                           | None        |
+| `diet`         | Spoonacular dietary filter                           | None        |
+| `dietaryType`  | Supported dietary preferences                        | None        |
+| `maxReadyTime` | Maximum ready time in minutes                        | None        |
+| `maxCarbs`     | Maximum carbohydrates in grams                       | None        |
+| `minProtein`   | Minimum protein in grams                             | None        |
+| `maxProtein`   | Maximum protein in grams                             | None        |
+| `maxCalories`  | Maximum calories                                     | None        |
+| `maxFat`       | Maximum fat in grams                                 | None        |
+| `protein`      | Protein preference: 10g, 20g, 30g, or 40-50g         | None        |
+| `budget`       | Maximum estimated ingredient cost per serving in USD | None        |
+| `number`       | Maximum results per request, from 1 to 100           | 20          |
+| `offset`       | Pagination offset, from 0 to 900                     | 0           |
+
+### Supported Meal Types
+
+| API Value     | Spoonacular Mapping |
+| ------------- | ------------------- |
+| `breakfast`   | breakfast           |
+| `lunch`       | main course         |
+| `dinner`      | main course         |
+| `snack`       | snack               |
+| `main course` | main course         |
+| `side dish`   | side dish           |
+| `salad`       | salad               |
+| `soup`        | soup                |
+
+Meal type values are case-insensitive. Hyphens and underscores
+are normalized to spaces.
+
+Omit the `mealType` parameter to search all recipe categories.
+
+### Dietary Preferences
+
+The Recipes page supports:
+
+- Vegetarian
+- Vegan
+- Gluten-Free
+- Low Carb
+- High Protein
+
+The frontend uses the `diet` parameter for vegetarian, vegan,
+and gluten-free preferences.
+
+Multiple dietary values can be submitted as a comma-separated
+string.
+
+Low Carb uses a maximum of 20 grams of carbohydrates.
+
+High Protein uses a minimum of 30 grams of protein.
+
+The `dietaryType` parameter also supports vegan, vegetarian,
+high-protein, and low-carb.
+
+### Example Requests
+
+Search for main courses containing chicken:
+
+```http
+GET /recipes?query=chicken&mealType=main%20course&number=18&offset=0
+```
+
+Search for vegetarian side dishes:
+
+```http
+GET /recipes?mealType=side%20dish&diet=vegetarian&number=18&offset=0
+```
+
+Search for high-protein recipes ready within 30 minutes:
+
+```http
+GET /recipes?minProtein=30&maxReadyTime=30&number=18&offset=0
+```
+
+### Pagination
+
+The Recipes page requests 18 recipes per search.
+
+Additional results are retrieved when the user selects
+Load More. The same submitted search criteria are preserved
+between pagination requests.
+
+| Page | Number | Offset |
+| ---- | ------ | ------ |
+| 1    | 18     | 0      |
+| 2    | 18     | 18     |
+| 3    | 18     | 36     |
+| 4    | 18     | 54     |
+
+The frontend prevents duplicate recipe cards and stops requesting
+additional pages when no more results are available or the
+maximum supported offset is reached.
+
+### Search Response
+
+The recipe search endpoint returns an object containing:
+
+| Field                  | Description                                          |
+| ---------------------- | ---------------------------------------------------- |
+| `results`              | Array of normalized recipe objects                   |
+| `offset`               | Current result offset                                |
+| `number`               | Number of recipes returned                           |
+| `upstreamTotalResults` | Total matching results reported by Spoonacular       |
+| `metadata`             | Nutrition, protein, and budget filtering information |
+
+Budget filtering is applied to the returned page. The upstream
+total may therefore differ from the number of recipes satisfying
+the budget filter.
 
 ### GET /recipes/:id
 
-Retrieve detailed information for a recipe using its Spoonacular recipe ID.
+Retrieve detailed information for a recipe using its
+Spoonacular recipe ID.
 
-The detailed response may include nutritional information, dietary properties, and preparation instructions.
+The response may include nutritional information, serving
+count, ingredients, dietary properties, Health Score,
+and preparation instructions.
 
 ### Example Normalized Recipe
 
@@ -85,8 +208,18 @@ The detailed response may include nutritional information, dietary properties, a
   "title": "Healthy Chicken Bowl",
   "image": "https://example.com/chicken.jpg",
   "readyInMinutes": 30,
+  "servings": 4,
   "source": "Example Recipe Source",
   "healthScore": 90,
+  "ingredients": [
+    {
+      "id": 5006,
+      "name": "chicken breast",
+      "original": "1 pound chicken breast",
+      "amount": 1,
+      "unit": "pound"
+    }
+  ],
   "nutrition": {
     "calories": 450,
     "protein": 35,
@@ -110,9 +243,58 @@ The detailed response may include nutritional information, dietary properties, a
 }
 ```
 
-This is an illustrative normalized object, not a guaranteed response for every recipe or endpoint.
+This is an illustrative normalized object, not a guaranteed
+response for every recipe or endpoint.
 
-Recipe creation, updating, and deletion are not exposed by the current recipe router.
+### Health Score
+
+The `healthScore` field is supplied by Spoonacular.
+
+Better Bite Orlando does not calculate its own Health Score.
+
+The frontend displays valid numeric scores between 0 and 100
+with the attribution "Score provided by Spoonacular."
+
+Missing or invalid scores are not displayed.
+
+The Health Score is informational and is not a personalized
+medical or dietary recommendation.
+
+### Frontend Search Behavior
+
+- No general recipe search occurs on initial page load.
+- Saved dietary preferences initialize supported search controls.
+- Search requests occur when the user submits the search form.
+- Sorting applies to currently loaded recipes.
+- Clear Filters resets the search criteria and results.
+- Opening a saved recipe retrieves the individual recipe
+  without initiating a general search.
+- Loading, empty results, and API errors are communicated
+  through accessible status messages.
+
+### Input Validation
+
+- The `number` parameter must be an integer from 1 to 100.
+- The `offset` parameter must be an integer from 0 to 900.
+- Numeric nutrition and budget filters cannot be negative.
+- Unsupported meal types return HTTP 400.
+- Minimum protein cannot exceed maximum protein.
+- Recipe IDs must be positive safe integers.
+- Geographic search parameters are not supported for recipes.
+
+### HTTP Status Codes
+
+| Status | Description                                        |
+| ------ | -------------------------------------------------- |
+| 200    | Successful recipe retrieval                        |
+| 400    | Invalid search parameter or recipe ID              |
+| 404    | Recipe not found                                   |
+| 429    | API rate limit exceeded                            |
+| 500    | Missing API configuration or internal server error |
+| 502    | External recipe provider request failed            |
+
+Recipe creation, updating, and deletion are not exposed by
+the current recipe router.
 
 ---
 
