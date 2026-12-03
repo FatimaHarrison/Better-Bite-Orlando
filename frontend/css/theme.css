@@ -6,6 +6,10 @@ Design rulebook!
   --bbo-primary: #3d622c;
   --bbo-primary-hover: #559439;
 
+  /* Saved favorite colors */
+  --bbo-favorite-active: #b42318;
+  --bbo-favorite-background: #fff1f1;
+
   /* background colors */
   --bbo-beige: #f4e5e6;
   --bbo-white: #ffffff;

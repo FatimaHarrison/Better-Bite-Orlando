@@ -57,12 +57,12 @@ if (registerForm) {
     password.setCustomValidity("");
 
     if (!/^\d{5}$/.test(zipcode)) {
-      status.textContent = "Enter a valid 5-digit ZIP code.";
+      window.BBOStatusMessage.show(status, "error", "Enter a valid 5-digit ZIP code.");
       return;
     }
 
     submitButton.disabled = true;
-    status.textContent = "Creating your account...";
+    window.BBOStatusMessage.show(status, "info", "Creating your account...");
 
     try {
       const response = await fetch(
@@ -83,10 +83,19 @@ if (registerForm) {
         },
       );
 
-      const result = await response.json();
+      const result = await response.json().catch((error) => {
+        if (response.ok) throw error;
+        return null;
+      });
 
       if (!response.ok) {
-        status.textContent = result.error || "Registration failed.";
+        window.BBOStatusMessage.show(
+          status,
+          response.status === 429 ? "warning" : "error",
+          response.status === 429
+            ? "Too many attempts. Please wait before trying again."
+            : result?.error || "Registration failed.",
+        );
         return;
       }
 
@@ -114,7 +123,7 @@ if (registerForm) {
     } catch (error) {
       console.error("Registration error", error);
 
-      status.textContent = "Unable to connect to the server";
+      window.BBOStatusMessage.show(status, "error", "Unable to connect to the server");
     } finally {
       submitButton.disabled = false;
     }

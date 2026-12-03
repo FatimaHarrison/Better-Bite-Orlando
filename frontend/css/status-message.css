@@ -1,0 +1,64 @@
+/* Better Bite Orlando - Shared status messages */
+/* Include existing auth IDs to supersede legacy status spacing. */
+:is(.status-message, #login-status, #register-status).status-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 16px 0;
+  padding: 15px;
+  border: 1px solid var(--status-border, #c5d8e8);
+  border-radius: 8px;
+  background-color: var(--status-background, #eaf2f8);
+  color: var(--status-color, #315e80);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+:is(.status-message, #login-status, #register-status).status-message[hidden],
+:is(.status-message, #login-status, #register-status).status-message:empty {
+  display: none;
+}
+
+.status-message-icon {
+  flex: 0 0 auto;
+  font-size: 1.25rem;
+  line-height: 1.15;
+  margin-top: 2px;
+  color: inherit;
+}
+
+.status-message-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.status-message-title {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.status-message--error {
+  --status-background: #fce8e8;
+  --status-border: #edc1c1;
+  --status-color: #962323;
+}
+
+.status-message--success {
+  --status-background: #e7f3e5;
+  --status-border: #c5dec1;
+  --status-color: #285a32;
+}
+
+.status-message--warning {
+  --status-background: #fff6e5;
+  --status-border: #e9d3a5;
+  --status-color: #805b12;
+}
+
+.status-message--info {
+  --status-background: #eaf2f8;
+  --status-border: #c5d8e8;
+  --status-color: #315e80;
+}

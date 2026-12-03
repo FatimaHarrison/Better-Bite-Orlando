@@ -291,7 +291,7 @@ body {
    ================================== */
 
 /* Center the login information and form */
-.login-page:not(.register-page) {
+.login-page:not(.register-page):where(:not(.auth-split-page)) {
   grid-template-columns:
     minmax(0, 480px)
     minmax(0, 570px);
@@ -303,7 +303,7 @@ body {
 }
 
 /* Left information panel */
-.login-page:not(.register-page) .login-intro {
+.login-page:not(.register-page):where(:not(.auth-split-page)) .login-intro {
   width: 100%;
   max-width: 480px;
 
@@ -316,37 +316,11 @@ body {
   box-shadow: 0 8px 28px rgba(30, 55, 40, 0.08);
 }
 
-/* Welcome heading */
-.login-page:not(.register-page) .login-intro h1 {
-  color: #23452b;
-
-  font-size: clamp(28px, 2.2vw, 38px);
-  font-weight: 800;
-  line-height: 1.2;
-}
-
-/* Description */
-.login-page:not(.register-page) .login-intro > p {
-  color: #33443a;
-
-  font-size: 15px;
-  line-height: 1.7;
-}
-
-/* Benefits */
-.login-page:not(.register-page) .benefit {
-  color: #263b2b;
-
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 1.5;
-}
-
 /* ==================================
    Login Page - Align Panels at Top
    ================================== */
 
-.login-page:not(.register-page) .login-intro {
+.login-page:not(.register-page):where(:not(.auth-split-page)) .login-intro {
   align-self: start;
   padding-top: 38px;
 }
@@ -357,7 +331,7 @@ body {
    ================================== */
 
 /* Left heading: Welcome back! */
-.login-page:not(.register-page) .login-intro h1 {
+.login-page:not(.register-page):where(:not(.auth-split-page)) .login-intro h1 {
   font-family: "Inter", sans-serif;
   font-size: clamp(28px, 2.2vw, 38px);
   font-weight: 800;
@@ -366,7 +340,7 @@ body {
 }
 
 /* Right heading: Sign In */
-.login-page:not(.register-page) .login-card h2 {
+.login-page:not(.register-page):where(:not(.auth-split-page)) .login-card h2 {
   font-family: "Inter", sans-serif;
   font-size: 32px;
   font-weight: 800;
@@ -375,13 +349,15 @@ body {
 }
 
 /* Left description */
-.login-page:not(.register-page) .login-intro > p {
+.login-page:not(.register-page):where(:not(.auth-split-page)) .login-intro > p {
+  color: #33443a;
   font-size: 15px;
   line-height: 1.7;
 }
 
 /* Benefit descriptions */
-.login-page:not(.register-page) .benefit {
+.login-page:not(.register-page):where(:not(.auth-split-page)) .benefit {
+  color: #263b2b;
   font-size: 14px;
   font-weight: 500;
   line-height: 1.5;
@@ -392,12 +368,12 @@ body {
    ================================== */
 
 @media (max-width: 900px) {
-  .login-page:not(.register-page) {
+  .login-page:not(.register-page):where(:not(.auth-split-page)) {
     grid-template-columns: minmax(0, 1fr);
     gap: 24px;
   }
 
-  .login-page:not(.register-page) .login-intro {
+  .login-page:not(.register-page):where(:not(.auth-split-page)) .login-intro {
     max-width: 600px;
     margin: 0 auto;
     padding: 24px;
@@ -407,15 +383,15 @@ body {
 }
 
 @media (max-width: 480px) {
-  .login-page:not(.register-page) .login-intro {
+  .login-page:not(.register-page):where(:not(.auth-split-page)) .login-intro {
     padding: 20px;
   }
 
-  .login-page:not(.register-page) .login-intro h1 {
+  .login-page:not(.register-page):where(:not(.auth-split-page)) .login-intro h1 {
     font-size: 28px;
   }
 
-  .login-page:not(.register-page) .benefit {
+  .login-page:not(.register-page):where(:not(.auth-split-page)) .benefit {
     font-size: 13px;
   }
 }

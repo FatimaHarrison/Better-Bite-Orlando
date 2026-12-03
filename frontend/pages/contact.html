@@ -34,6 +34,7 @@
 
     <!-- Contact Page CSS -->
     <link rel="stylesheet" href="../css/contact.css" />
+    <link rel="stylesheet" href="../css/status-message.css" />
   </head>
 
   <body>
@@ -164,28 +165,22 @@
               <!-- SUCCESS MESSAGE -->
               <div
                 id="successMessage"
-                class="success-message"
+                class="status-message"
                 role="status"
                 aria-live="polite"
                 tabindex="-1"
                 hidden
               >
-                <strong> Thank you for contacting Better Bite Orlando. </strong>
-
-                <p class="mb-0 mt-2">
-                  Your message has been submitted successfully.
-                </p>
               </div>
 
               <!-- ERROR MESSAGE -->
               <div
                 id="errorMessage"
-                class="error-message-global"
+                class="status-message"
                 role="alert"
                 tabindex="-1"
                 hidden
               >
-                Please correct the highlighted fields.
               </div>
 
               <!-- SUBMIT BUTTON -->
@@ -259,6 +254,7 @@
     <script src="../js/footer.js"></script>
 
     <!-- CONTACT PAGE JAVASCRIPT -->
+    <script src="../js/status-message.js"></script>
     <script src="../js/contact.js"></script>
   </body>
 </html>

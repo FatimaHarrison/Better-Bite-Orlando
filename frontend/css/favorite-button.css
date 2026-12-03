@@ -27,16 +27,16 @@
 
 /* Hover effect */
 .favorite-button:hover {
-    background-color: #fff1f1;
-    color: #b42318;
+    background-color: var(--bbo-favorite-background, #fff1f1);
+    color: var(--bbo-favorite-active, #b42318);
     transform: scale(1.08);
 }
 
 /* Saved favorite */
 .favorite-button[aria-pressed="true"] {
-    background-color: #fff1f1;
-    color: #b42318;
-    border-color: #b42318;
+    background-color: var(--bbo-favorite-background, #fff1f1);
+    color: var(--bbo-favorite-active, #b42318);
+    border-color: var(--bbo-favorite-active, #b42318);
 }
 
 /* Keyboard accessibility */
