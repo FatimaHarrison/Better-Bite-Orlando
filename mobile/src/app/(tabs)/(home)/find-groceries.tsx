@@ -39,6 +39,16 @@ import BBOIcon from "@/components/BBOIcon";
 
 import LocationDetailsModal from "@/components/LocationDetailsModal";
 
+import LocationMap from "@/components/LocationMap";
+
+
+import FavoriteToast, {
+    useFavoriteToast,
+} from "@/components/FavoriteToast";
+
+import DistanceRuler from "@/components/DistanceRuler";
+
+
 // Grocery categories
 
 const categories = [
@@ -99,13 +109,18 @@ const locationCategoryDetails = {
 } as const;
 
 
-// Distance options
-
-const distances = [1, 3, 5, 10, 15, 20];
 
 export default function FindGroceriesScreen() {
 
     const router = useRouter();
+
+    const {
+    toast,
+    showFavoriteToast,
+    dismissToast,
+} = useFavoriteToast();
+
+
 
     const {
         user,
@@ -345,6 +360,13 @@ const handleToggleFavorite = async (
                 )
             );
 
+            showFavoriteToast(
+    "removed",
+    item.name || "Unnamed Location"
+);
+
+
+
         } else {
 
             const newFavorite = await addFavorite({
@@ -376,6 +398,11 @@ const handleToggleFavorite = async (
                 ...previous,
                 newFavorite,
             ]);
+
+showFavoriteToast(
+    "added",
+    item.name || "Unnamed Location"
+);
 
         }
 
@@ -553,11 +580,11 @@ const handleVisitWebsite = async (
 
 <View style={styles.categoryIconContainer}>
 
-    <BBOIcon
-        name={item.icon}
-        size={30}
-        color="#3D622C"
-    />
+<BBOIcon
+    name={item.icon}
+    size={22}
+    color="#3D622C"
+/>
 
 </View>
 
@@ -595,46 +622,17 @@ const handleVisitWebsite = async (
                     />
 
 
-                    {/* Distance selection */}
+                    {/* Search Radius */}
 
-                    <Text style={styles.sectionTitle}>
-                        Distance
-                    </Text>
+<Text style={styles.sectionTitle}>
+    Search Radius
+</Text>
 
-                    <View style={styles.distanceRow}>
-
-                        {distances.map((miles) => (
-
-                            <Pressable
-                                key={miles}
-                                disabled={isLoading}
-                                onPress={() => setDistance(miles)}
-                                style={[
-                                    styles.distanceButton,
-                                    distance === miles &&
-                                        styles.distanceSelected,
-                                ]}
-                                accessibilityRole="button"
-                                accessibilityState={{
-                                    selected: distance === miles,
-                                }}
-                            >
-
-                                <Text style={[
-                                    styles.distanceText,
-                                    distance === miles &&
-                                        styles.distanceTextSelected,
-                                ]}>
-
-                                    {miles} mi
-
-                                </Text>
-
-                            </Pressable>
-
-                        ))}
-
-                    </View>
+<DistanceRuler
+    value={distance}
+    onChange={setDistance}
+    disabled={isLoading}
+/>
 
 
                     {/* Search button */}
@@ -689,9 +687,11 @@ const handleVisitWebsite = async (
 
                     <View style={styles.emptyCard}>
 
-                        <Text style={styles.emptyIcon}>
-                            📍
-                        </Text>
+<BBOIcon
+    name="location"
+    size={42}
+    color="#3D622C"
+/>
 
                         <Text style={styles.emptyText}>
                             Enter your ZIP code and search
@@ -703,10 +703,11 @@ const handleVisitWebsite = async (
                 ) : !errorMessage && results.length === 0 ? (
 
                     <View style={styles.emptyCard}>
-
-                        <Text style={styles.emptyIcon}>
-                            🔍
-                        </Text>
+<BBOIcon
+    name="search"
+    size={42}
+    color="#3D622C"
+/>
 
                         <Text style={styles.emptyText}>
                             No locations found. Try increasing
@@ -718,6 +719,49 @@ const handleVisitWebsite = async (
                 ) : !errorMessage ? (
 
                     <View>
+
+
+{/* Grocery Location Map */}
+<LocationMap
+
+    locations={results}
+
+    getColor={(item) =>
+        locationCategoryDetails[item.type]?.accentColor
+        ?? "#315A29"
+    }
+
+    onSelect={(item) =>
+        setSelectedLocation(item)
+    }
+
+    legend={[
+        { label: "Groceries", color: "#315A29" },
+        { label: "Markets", color: "#984A15" },
+        { label: "Pantries", color: "#70369C" },
+    ]}
+
+    isFavorite={(item) =>
+        Boolean(findSavedFavorite(item))
+    }
+
+    onToggleFavorite={handleToggleFavorite}
+
+favoriteDisabled={(item) =>
+    favoritePending ||
+    isAuthLoading ||
+    item.id == null ||
+    !String(item.id).trim() ||
+    (isAuthenticated && (
+        !favoritesReady ||
+        favoritesUserId !== user?.id
+    ))
+}
+
+/>
+
+
+
 
                         <Text style={styles.resultsCount}>
                             {results.length} locations found
@@ -934,6 +978,13 @@ const handleVisitWebsite = async (
     />
 
 )}
+
+
+<FavoriteToast
+    toast={toast}
+    onClose={dismissToast}
+/>
+
 
         </SafeAreaView>
 

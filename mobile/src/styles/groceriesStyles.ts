@@ -44,29 +44,40 @@ categoryRow: {
     flexDirection: "row",
     flexWrap: "wrap",
     justifyContent: "space-between",
-    rowGap: 10,
-    marginBottom: 24,
+    gap: 10,
+    marginBottom: 22,
 },
 
 categoryButton: {
-    width: "48.5%",
-    minHeight: 100,
+   flexBasis: "46%",
+    flexGrow: 1,
+    minWidth: 0,
+
+    flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "#F7F7F7",
-    borderColor: "#E5E5E5",
-    borderWidth: 2,
+
+    backgroundColor: "#F5F5F5",
+
     borderRadius: 12,
-    paddingVertical: 14,
-    paddingHorizontal: 8,
+    borderWidth: 1.5,
+    borderColor: "#DDDDDD",
+
+    minHeight: 60,
+
+    paddingHorizontal: 10,
+    paddingVertical: 10,
+
+    gap: 8,
 },
 
 
 categoryLabel: {
     fontSize: 13,
-    fontWeight: "700",
-    textAlign: "center",
+    fontWeight: "600",
     color: "#315A29",
+    textAlign: "center",
+    flexShrink: 1,
 },
 
     input: {
@@ -304,9 +315,8 @@ iconRow: {
 },
 
 categoryIconContainer: {
-    marginBottom: 10,
-    alignItems: "center",
     justifyContent: "center",
+    alignItems: "center",
 },
 
 addressRow: {

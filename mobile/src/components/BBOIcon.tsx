@@ -61,32 +61,39 @@ const icons = {
     highProtein: require("bootstrap-icons/icons/lightning-charge.svg"),
 
 
-// Resources
+    // Resources
 
-lightbulb: require("bootstrap-icons/icons/lightbulb.svg"),
+    lightbulb: require("bootstrap-icons/icons/lightbulb.svg"),
 
-newspaper: require("bootstrap-icons/icons/newspaper.svg"),
+    newspaper: require("bootstrap-icons/icons/newspaper.svg"),
 
-nutrition: require("bootstrap-icons/icons/journal-medical.svg"),
+    nutrition: require("bootstrap-icons/icons/journal-medical.svg"),
 
-support: require("bootstrap-icons/icons/life-preserver.svg"),
+    support: require("bootstrap-icons/icons/life-preserver.svg"),
 
-question: require("bootstrap-icons/icons/question-circle.svg"),
+    question: require("bootstrap-icons/icons/question-circle.svg"),
 
-compass: require("bootstrap-icons/icons/compass.svg"),
+    compass: require("bootstrap-icons/icons/compass.svg"),
 
-contact: require("bootstrap-icons/icons/chat-dots.svg"),
+    contact: require("bootstrap-icons/icons/chat-dots.svg"),
 
-shieldCheck: require("bootstrap-icons/icons/shield-check.svg"),
+    shieldCheck: require("bootstrap-icons/icons/shield-check.svg"),
 
-shieldLock: require("bootstrap-icons/icons/shield-lock.svg"),
+    shieldLock: require("bootstrap-icons/icons/shield-lock.svg"),
 
-document: require("bootstrap-icons/icons/file-earmark-text.svg"),
+    document: require("bootstrap-icons/icons/file-earmark-text.svg"),
 
-chevronRight: require("bootstrap-icons/icons/chevron-right.svg"),
+    chevronRight: require("bootstrap-icons/icons/chevron-right.svg"),
 
-recipe: require("bootstrap-icons/icons/book.svg"),
+    recipe: require("bootstrap-icons/icons/book.svg"),
 
+    // Restaurant discovery
+
+    restaurant: require("bootstrap-icons/icons/fork-knife.svg"),
+
+    search: require("bootstrap-icons/icons/search.svg"),
+
+    sort: require("bootstrap-icons/icons/sort-down.svg"),
 
 };
 
