@@ -64,6 +64,15 @@ export function normalizeRecipe(recipe = {}) {
                 servings: recipe.servings ?? null,
 		source: recipe.sourceName ?? recipe.sourceUrl ?? null,
 		healthScore: recipe.healthScore ?? null,
+		ingredients: Array.isArray(recipe.extendedIngredients)
+			? recipe.extendedIngredients.map((ingredient) => ({
+				id: ingredient.id ?? null,
+				name: ingredient.name ?? ingredient.nameClean ?? null,
+				original: ingredient.original ?? null,
+				amount: ingredient.amount ?? null,
+				unit: ingredient.unit ?? null,
+			}))
+			: [],
 
 		nutrition: {
 			calories: getNutrient("Calories"),

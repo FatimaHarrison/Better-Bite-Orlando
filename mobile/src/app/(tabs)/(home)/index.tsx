@@ -153,10 +153,7 @@ onPress={() => {
 
     } else {
 
-        Alert.alert(
-            category.title,
-            "This section is coming soon!"
-        );
+        router.push("/recipe");
 
     }
 
