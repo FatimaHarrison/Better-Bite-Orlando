@@ -8,19 +8,20 @@ The application helps Orlando-area residents discover healthier food options, fi
 
 ## Features
 
-The application currently includes:
+The application includes:
 
 - User registration, login, logout, and password recovery
-- User profiles and dietary preferences
-- Recipe searches with nutritional information
+- User profiles, dietary preferences, and account password management
+- Saved favorites for recipes, restaurants, and grocery locations
+- Recipe searches with category, dietary, cooking time, and keyword filters, nutritional information, serving counts when available, and pagination
 - Restaurant searches
 - Grocery store searches
 - Farmers' market searches
 - Food pantry searches
 - Location-based searches using ZIP codes and distance filtering
 - Responsive website navigation and layouts
-
-Some additional features remain under development or testing.
+- Contact Us form and branded transactional emails for registration, password recovery, and contact acknowledgements
+- FAQ, User Guide, nutrition resources, Privacy Policy, and Terms and Conditions
 
 ## Technology Stack
 
@@ -36,14 +37,14 @@ Some additional features remain under development or testing.
 - Node.js
 - Express.js
 - Prisma ORM
-- MySQL
+- MariaDB (MySQL-compatible relational database)
 
 ### External APIs and Services
 
 - **Geoapify:** Geocoding, restaurants, grocery stores, and marketplaces
 - **Spoonacular:** Recipes and nutritional information
 - **Feeding America:** Food pantry resources
-- **SMTP2Go:** Transactional email delivery
+- **SMTP2GO:** Transactional email delivery
 
 ### Infrastructure
 
@@ -58,23 +59,62 @@ Some additional features remain under development or testing.
 ```text
 Better-Bite-Orlando/
 ├── backend/     # Express API, controllers, routes, Prisma, and schema
-├── frontend/    # HTML, CSS, JavaScript, images, and components
+├── frontend/    # HTML, CSS, JavaScript, images, icons, and components
+├── .vscode/     # Shared editor settings
+├── .gitignore
+├── .prettierignore
+├── .prettierrc.json
+├── package.json # Repository-wide development tools
+├── package-lock.json
 └── README.md
 ```
 
 ## Development Environments
 
-| Environment | Frontend                           | Backend                               |
-| ----------- | ---------------------------------- | ------------------------------------- |
-| Development | https://dev.betterbiteorlando.com  | https://api-dev.betterbiteorlando.com |
-| Testing     | https://test.betterbiteorlando.com | Separately configured test API        |
-| Production  | https://betterbiteorlando.com      | Production deployment planned         |
+| Environment | Frontend                           | Backend                                |
+| ----------- | ---------------------------------- | -------------------------------------- |
+| Development | https://dev.betterbiteorlando.com  | https://api-dev.betterbiteorlando.com  |
+| Testing     | https://test.betterbiteorlando.com | https://api-test.betterbiteorlando.com |
+| Production  | https://betterbiteorlando.com      | Production deployment planned          |
 
 Environment-specific credentials and API keys are maintained outside Git.
 
 ## Project Status
 
-The frontend and backend are integrated and running in the development environment. Beta testing and revisions are ongoing.
+Better Bite Orlando is a completed capstone web application integrating a responsive frontend, backend API, relational database, and external food and nutrition data sources. The planned web application features and beta revisions are integrated into `main`. Final regression testing and production release validation are underway.
+
+## Development Tools and Quality Checks
+
+The root npm package provides repository-wide formatting tools and is separate from the backend application dependencies. Use the Node.js version supported by `backend/package.json` for backend development.
+
+Install the pinned formatting dependency from the repository root:
+
+```bash
+npm ci
+```
+
+Apply the shared Prettier configuration or check formatting without modifying files:
+
+```bash
+npm run format
+npm run format:check
+```
+
+The project uses Prettier 3.10.2 with a 120-character print width, two-space indentation, and shared VS Code settings. Generated files, minified third-party files, database schemas and migrations, dependency lock files, and binary assets are excluded from automatic formatting. Install the Prettier VS Code extension to use the shared format-on-save settings.
+
+Run the backend unit tests from the repository root:
+
+```bash
+node --test backend/tests/*.test.js backend/tests/*.test.mjs
+```
+
+For local frontend testing, serve the frontend directory from the repository root and open `http://localhost:8080/pages/index.html`:
+
+```bash
+python3 -m http.server 8080 --directory frontend
+```
+
+Use the appropriate API configuration for your environment. Never copy production credentials into local configuration or commit secrets to Git.
 
 ---
 
@@ -88,7 +128,7 @@ Before making changes, make sure you are working with the most recent code.
 
 ```bash
 git switch main
-git pull origin main
+git pull --ff-only origin main
 ```
 
 Then switch to your working branch or create a new one:
@@ -222,6 +262,7 @@ Before requesting that your work be merged:
 - Test the feature you changed.
 - Check related features for regressions.
 - Review your own changed files.
+- Run `npm run format:check` and the relevant automated tests.
 - Remove unused or commented-out test code.
 
 ## 10. Use Pull Requests for Changes to `main`
@@ -305,7 +346,7 @@ If you are unsure whether your work is ready, leave it on your branch and ask th
 ```bash
 # Start with the latest main branch
 git switch main
-git pull origin main
+git pull --ff-only origin main
 
 # Create a branch for your task
 git switch -c feature/example-feature
@@ -316,7 +357,7 @@ git switch -c feature/example-feature
 git status
 
 # Stage and commit
-git add.
+git add .
 git commit -m "Add example feature"
 
 # Push your branch
@@ -330,7 +371,3 @@ Then create a pull request on GitHub.
 ## Project Documentation
 
 The team maintains project planning, research, QA documentation, and supporting documents in the team's shared documentation area. GitHub is used for source code, technical changes, issues, and version history.
-
-## Project Status
-
-Better Bite Orlando is actively under development. Features, APIs, implementation details, and deployment architecture may change as the team completes the prototype and integrates the frontend, backend, database, and external data sources.
