@@ -10,13 +10,14 @@ if (registerForm) {
 
   window.BBOPasswordField.initVisibility(registerForm);
   const validator = window.BBOFormValidation.create(registerForm, {
-    "first-name": (field) => field.value.trim() ? "" : "Please enter your first name.",
-    "last-name": (field) => field.value.trim() ? "" : "Please enter your last name.",
-    "register-email": (field) => field.value.trim() ? "" : "Please enter your email address.",
-    "register-zipcode": (field) => /^\d{5}$/.test(field.value.trim()) ? "" : "Please enter a valid 5-digit ZIP code.",
+    "first-name": (field) => (field.value.trim() ? "" : "Please enter your first name."),
+    "last-name": (field) => (field.value.trim() ? "" : "Please enter your last name."),
+    "register-email": (field) => (field.value.trim() ? "" : "Please enter your email address."),
+    "register-zipcode": (field) => (/^\d{5}$/.test(field.value.trim()) ? "" : "Please enter a valid 5-digit ZIP code."),
     "register-password": (field) => window.BBOPasswordField.validationError(field.value),
-    "confirm-password": (field) => !field.value ? "Please confirm your password." : field.value === password.value ? "" : "Passwords do not match.",
-    "agree-terms": (field) => field.checked ? "" : "Please accept the Terms and Conditions and Privacy Policy.",
+    "confirm-password": (field) =>
+      !field.value ? "Please confirm your password." : field.value === password.value ? "" : "Passwords do not match.",
+    "agree-terms": (field) => (field.checked ? "" : "Please accept the Terms and Conditions and Privacy Policy."),
   });
   window.BBOPasswordField.initRequirements(password, document.getElementById("password-requirements"));
   for (const event of ["input", "change"]) {
@@ -44,23 +45,20 @@ if (registerForm) {
     window.BBOStatusMessage.show(status, "info", "Creating your account...");
 
     try {
-      const response = await fetch(
-        `${window.BBO_CONFIG.API_BASE_URL}/auth/register`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          credentials: "include",
-          body: JSON.stringify({
-            firstName,
-            lastName,
-            email,
-            password: value,
-            zipcode,
-          }),
+      const response = await fetch(`${window.BBO_CONFIG.API_BASE_URL}/auth/register`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
         },
-      );
+        credentials: "include",
+        body: JSON.stringify({
+          firstName,
+          lastName,
+          email,
+          password: value,
+          zipcode,
+        }),
+      });
 
       const result = await response.json().catch((error) => {
         if (response.ok) throw error;
@@ -73,7 +71,7 @@ if (registerForm) {
           response.status === 429 ? "warning" : "error",
           response.status === 429
             ? "Too many attempts. Please wait before trying again."
-            : result?.error || "Registration failed.",
+            : result?.error || "Registration failed."
         );
         return;
       }

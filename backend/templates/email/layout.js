@@ -1,7 +1,11 @@
 // Shared email presentation and environment-specific links.
-export const escapeHtml = (value = "") => String(value)
-  .replace(/&/g, "&amp;").replace(/</g, "&lt;")
-  .replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+export const escapeHtml = (value = "") =>
+  String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
 
 export function siteUrl(path = "pages/index.html") {
   const base = new URL(process.env.FRONTEND_URL);
@@ -18,12 +22,17 @@ export function emailButton(label, url) {
 // Subscription footer is opt-in for future mailings only; all three current
 // templates are transactional. Require real links and a postal address.
 export function renderFooter(subscription) {
-  const links = [["Visit Our Website", siteUrl()], ["Contact Us", siteUrl("pages/contact.html")], ["Privacy Policy", siteUrl("pages/privacy.html")]];
+  const links = [
+    ["Visit Our Website", siteUrl()],
+    ["Contact Us", siteUrl("pages/contact.html")],
+    ["Privacy Policy", siteUrl("pages/privacy.html")],
+  ];
   let note = "You received this email regarding your interaction with Better Bite Orlando.";
   let address = "";
   if (subscription) {
     const { preferencesUrl, unsubscribeUrl, mailingAddress } = subscription;
-    if (!preferencesUrl || !unsubscribeUrl || !String(mailingAddress || "").trim()) throw new Error("Subscription footer requires live links and a mailing address");
+    if (!preferencesUrl || !unsubscribeUrl || !String(mailingAddress || "").trim())
+      throw new Error("Subscription footer requires live links and a mailing address");
     for (const url of [preferencesUrl, unsubscribeUrl]) {
       if (new URL(url).protocol !== "https:") throw new Error("Subscription links must use HTTPS");
     }

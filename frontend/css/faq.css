@@ -104,7 +104,9 @@
   color: var(--category-accent);
   text-decoration: none;
   text-align: center;
-  transition: border-color 0.2s ease, transform 0.2s ease;
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease;
 }
 
 .faq-page .faq-category-card--finding-food {

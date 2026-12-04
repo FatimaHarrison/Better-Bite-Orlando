@@ -11,11 +11,7 @@
   min-height: 225px;
   padding: 48px 0 85px;
   background:
-    linear-gradient(
-      90deg,
-      rgba(255, 255, 255, 0.88),
-      rgba(255, 255, 255, 0.55)
-    ),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.55)),
     url("../images/homepage-img.jpg") center 45% / cover;
   color: var(--recipe-green);
 }

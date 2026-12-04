@@ -31,13 +31,10 @@
       navbarContainer.innerHTML = navbarHtml;
 
       //identify current page
-      const currentPage =
-        window.location.pathname.split("/").pop() || "index.html";
+      const currentPage = window.location.pathname.split("/").pop() || "index.html";
 
       // highlight the current page in the navbar
-      const navLinks = navbarContainer.querySelectorAll(
-        ".navbar-nav .nav-link",
-      );
+      const navLinks = navbarContainer.querySelectorAll(".navbar-nav .nav-link");
 
       navLinks.forEach((link) => {
         const linkPage = link.getAttribute("href");
@@ -55,12 +52,9 @@
       // profile icon navigation
       const profileLink = navbarContainer.querySelector(".account-link");
       const logoutBtn = navbarContainer.querySelector("#navbar-logout-btn");
-      const accountTextLink =
-        navbarContainer.querySelector("#account-text-link");
+      const accountTextLink = navbarContainer.querySelector("#account-text-link");
 
-      const favoritesNavItem = navbarContainer.querySelector(
-        "#navbar-favorites-item",
-      );
+      const favoritesNavItem = navbarContainer.querySelector("#navbar-favorites-item");
 
       if (profileLink) {
         // default destination for signed out users
@@ -76,14 +70,11 @@
         }
 
         try {
-          const sessionResponse = await fetch(
-            `${window.BBO_CONFIG.API_BASE_URL}/auth/profile`,
-            {
-              method: "GET",
-              credentials: "include",
-              cache: "no-store",
-            },
-          );
+          const sessionResponse = await fetch(`${window.BBO_CONFIG.API_BASE_URL}/auth/profile`, {
+            method: "GET",
+            credentials: "include",
+            cache: "no-store",
+          });
 
           if (sessionResponse.ok) {
             // hide homepage registration options for sign in and sign up
@@ -92,9 +83,7 @@
             if (homeAuthCta) {
               homeAuthCta.remove();
 
-              document
-                .querySelector(".hero-intro-row")
-                ?.classList.add("user-signed-in");
+              document.querySelector(".hero-intro-row")?.classList.add("user-signed-in");
             }
 
             // User has a valid session
@@ -130,13 +119,10 @@
         logoutBtn.disabled = true;
 
         try {
-          const response = await fetch(
-            `${window.BBO_CONFIG.API_BASE_URL}/auth/logout`,
-            {
-              method: "POST",
-              credentials: "include",
-            },
-          );
+          const response = await fetch(`${window.BBO_CONFIG.API_BASE_URL}/auth/logout`, {
+            method: "POST",
+            credentials: "include",
+          });
 
           if (!response.ok) {
             throw new Error("Logout failed");

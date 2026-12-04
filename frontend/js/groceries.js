@@ -3,8 +3,7 @@
 // API
 const GROCERY_API_URL = `${window.BBO_CONFIG.API_BASE_URL}/places/groceries`;
 
-const groceryFavorites =
-  window.BBOFavoriteButtons.createController("grocery");
+const groceryFavorites = window.BBOFavoriteButtons.createController("grocery");
 
 // DOM Elements
 const groceryForm = document.getElementById("grocery-search-form");
@@ -16,15 +15,11 @@ const groceryResultsCount = document.getElementById("results-count");
 
 // Grocery details modal
 const groceryModalElement = document.getElementById("groceryDetailsModal");
-const groceryDetailsContent = document.getElementById(
-  "grocery-details-content",
-);
+const groceryDetailsContent = document.getElementById("grocery-details-content");
 const groceryModalTitle = document.getElementById("groceryDetailsModalLabel");
 
 // category navigation buttons
-const categoryButtons = document.querySelectorAll(
-  ".category-navigation .category-btn",
-);
+const categoryButtons = document.querySelectorAll(".category-navigation .category-btn");
 
 // Sorting dropdown
 const grocerySort = document.getElementById("grocer-sort");
@@ -70,9 +65,7 @@ function getGoogleMapsDirectionsUrl(location, mode = "drivering") {
     lon >= -180 &&
     lon <= 180;
 
-  const destination = hasCoordinates
-    ? `${lat},${lon}`
-    : `${location.name || ""},${location.address || ""}`;
+  const destination = hasCoordinates ? `${lat},${lon}` : `${location.name || ""},${location.address || ""}`;
 
   mapsUrl.searchParams.set("destination", destination);
 
@@ -146,31 +139,23 @@ function syncCategoryNavigation(category) {
   });
 }
 
-  // Convert 24-hour time to 12-hour time
+// Convert 24-hour time to 12-hour time
 function formatGroceryTime(time) {
   const [hour, minute] = time.split(":").map(Number);
 
   // Handle midnight at the end of the day
-if (hour === 24 && minute === 0) {
-  return "12 AM";
-}
+  if (hour === 24 && minute === 0) {
+    return "12 AM";
+  }
 
-  if (
-    !Number.isInteger(hour) ||
-    !Number.isInteger(minute) ||
-    hour < 0 ||
-    hour > 23 ||
-    minute < 0 ||
-    minute > 59
-  ) {
+  if (!Number.isInteger(hour) || !Number.isInteger(minute) || hour < 0 || hour > 23 || minute < 0 || minute > 59) {
     return time;
   }
 
   const period = hour >= 12 ? "PM" : "AM";
   const formattedHour = hour % 12 || 12;
 
-  const formattedMinute =
-    minute === 0 ? "" : `:${String(minute).padStart(2, "0")}`;
+  const formattedMinute = minute === 0 ? "" : `:${String(minute).padStart(2, "0")}`;
 
   return `${formattedHour}${formattedMinute} ${period}`;
 }
@@ -209,9 +194,7 @@ function formatGroceryHours(openingHours) {
     .map((part) => part.trim())
     .filter(Boolean)
     .map((part) => {
-      const match = part.match(
-        /^(.+?)\s+(\d{1,2}:\d{2})\s*-\s*(\d{1,2}:\d{2})$/
-      );
+      const match = part.match(/^(.+?)\s+(\d{1,2}:\d{2})\s*-\s*(\d{1,2}:\d{2})$/);
 
       if (!match) {
         return {
@@ -220,9 +203,7 @@ function formatGroceryHours(openingHours) {
         };
       }
 
-      const days = match[1]
-        .replace(/\b(Mo|Tu|We|Th|Fr|Sa|Su)\b/g, (day) => dayNames[day])
-        .replace(/\s*-\s*/g, "–");
+      const days = match[1].replace(/\b(Mo|Tu|We|Th|Fr|Sa|Su)\b/g, (day) => dayNames[day]).replace(/\s*-\s*/g, "–");
 
       const start = formatGroceryTime(match[2]);
       const end = formatGroceryTime(match[3]);
@@ -234,29 +215,24 @@ function formatGroceryHours(openingHours) {
     });
 }
 
-
 // display selected grocery details
 function showGroceryDetails(location) {
-
-// focus the selected grocery on map
+  // focus the selected grocery on map
   const selectedMarker = locationMarkers.get(location);
 
-if (selectedMarker && groceryMap) {
+  if (selectedMarker && groceryMap) {
     groceryMap.setView(selectedMarker.getLatLng(), 15);
 
     groceryMap.closePopup();
-}
+  }
 
   const name = location.name || "Unnamed Location";
   const address = formatGroceryAddress(name, location.address);
 
   const distance =
-    location.distanceMiles != null &&
-    Number.isFinite(Number(location.distanceMiles))
+    location.distanceMiles != null && Number.isFinite(Number(location.distanceMiles))
       ? `${Number(location.distanceMiles).toFixed(1)} miles away`
       : "Distance unavailable";
-
-
 
   // category information
   const categories = {
@@ -298,8 +274,7 @@ if (selectedMarker && groceryMap) {
   badge.className = "grocery-modal-badge";
   badge.textContent = category;
 
-heading.appendChild(badge);
-
+  heading.appendChild(badge);
 
   // Address
   const addressSection = document.createElement("div");
@@ -318,40 +293,38 @@ heading.appendChild(badge);
   distanceText.className = "grocery-modal-distance";
   distanceText.textContent = `Distance: ${distance}`;
 
+  // Opening hours
+  const hoursSection = document.createElement("div");
+  hoursSection.className = "grocery-modal-hours";
 
-// Opening hours
-const hoursSection = document.createElement("div");
-hoursSection.className = "grocery-modal-hours";
+  const hoursTitle = document.createElement("h4");
+  hoursTitle.textContent = "Opening Hours";
 
-const hoursTitle = document.createElement("h4");
-hoursTitle.textContent = "Opening Hours";
+  hoursSection.appendChild(hoursTitle);
 
-hoursSection.appendChild(hoursTitle);
+  const schedules = formatGroceryHours(location.openingHours);
 
-const schedules = formatGroceryHours(location.openingHours);
+  if (schedules.length === 0) {
+    const unavailable = document.createElement("p");
+    unavailable.textContent = "Hours unavailable";
 
-if (schedules.length === 0) {
-  const unavailable = document.createElement("p");
-  unavailable.textContent = "Hours unavailable";
+    hoursSection.appendChild(unavailable);
+  } else {
+    const hoursList = document.createElement("dl");
+    hoursList.className = "grocery-hours-list";
 
-  hoursSection.appendChild(unavailable);
-} else {
-  const hoursList = document.createElement("dl");
-  hoursList.className = "grocery-hours-list";
+    schedules.forEach((schedule) => {
+      const day = document.createElement("dt");
+      day.textContent = schedule.days;
 
-  schedules.forEach((schedule) => {
-    const day = document.createElement("dt");
-    day.textContent = schedule.days;
+      const time = document.createElement("dd");
+      time.textContent = schedule.time;
 
-    const time = document.createElement("dd");
-    time.textContent = schedule.time;
+      hoursList.append(day, time);
+    });
 
-    hoursList.append(day, time);
-  });
-
-  hoursSection.appendChild(hoursList);
-}
-
+    hoursSection.appendChild(hoursList);
+  }
 
   // action buttons
   const actions = document.createElement("div");
@@ -429,17 +402,12 @@ if (schedules.length === 0) {
       const rawWebsite = String(location.website).trim();
 
       // add https if the web has not protocol
-      const websiteUrl = /^https?:\/\//i.test(rawWebsite)
-        ? rawWebsite
-        : `https://${rawWebsite}`;
+      const websiteUrl = /^https?:\/\//i.test(rawWebsite) ? rawWebsite : `https://${rawWebsite}`;
 
       const url = new URL(websiteUrl);
 
       // only allow valid http and s sites
-      if (
-        ["https:", "http:"].includes(url.protocol) &&
-        url.hostname.includes(".")
-      ) {
+      if (["https:", "http:"].includes(url.protocol) && url.hostname.includes(".")) {
         const website = document.createElement("a");
 
         website.href = url.href;
@@ -467,24 +435,12 @@ if (schedules.length === 0) {
     icon.className = "bi bi-info-circle";
     icon.setAttribute("aria-hidden", "true");
 
-    message.append(
-      icon,
-      document.createTextNode(
-        "Website information is not available for this location.",
-      ),
-    );
+    message.append(icon, document.createTextNode("Website information is not available for this location."));
 
     actions.appendChild(message);
   }
 
-  details.append(
-    image,
-    heading,
-    addressSection,
-    distanceText,
-    hoursSection,
-    actions,
-  );
+  details.append(image, heading, addressSection, distanceText, hoursSection, actions);
 
   groceryDetailsContent.appendChild(details);
 
@@ -503,16 +459,12 @@ function sortGroceryResults(locations) {
   } else {
     sortedLocations.sort((a, b) => {
       const distanceA =
-        a.distanceMiles != null &&
-        a.distanceMiles !== "" &&
-        Number.isFinite(Number(a.distanceMiles))
+        a.distanceMiles != null && a.distanceMiles !== "" && Number.isFinite(Number(a.distanceMiles))
           ? Number(a.distanceMiles)
           : Infinity;
 
       const distanceB =
-        b.distanceMiles != null &&
-        b.distanceMiles !== "" &&
-        Number.isFinite(Number(b.distanceMiles))
+        b.distanceMiles != null && b.distanceMiles !== "" && Number.isFinite(Number(b.distanceMiles))
           ? Number(b.distanceMiles)
           : Infinity;
 
@@ -531,8 +483,7 @@ function initializeGroceryMap() {
   // Open Street Map
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 19,
-    attribution:
-      '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
   }).addTo(groceryMap);
 
   // layer for grocery markets
@@ -577,11 +528,7 @@ function updateGroceryMap(locations) {
     name.textContent = location.name || "Unnamed Location";
 
     const address = document.createElement("p");
-    address.textContent = formatGroceryAddress(
-    location.name,
-    location.address
-    );
-
+    address.textContent = formatGroceryAddress(location.name, location.address);
 
     address.style.margin = "5px 0 0";
 
@@ -626,27 +573,20 @@ function updateGroceryMap(locations) {
       });
     }
 
-  // View full grocery details
-  const viewDetailsButton = document.createElement("button");
+    // View full grocery details
+    const viewDetailsButton = document.createElement("button");
 
-  viewDetailsButton.type = "button";
-  viewDetailsButton.className = "grocery-popup-details";
-  viewDetailsButton.textContent = "View Full Details";
+    viewDetailsButton.type = "button";
+    viewDetailsButton.className = "grocery-popup-details";
+    viewDetailsButton.textContent = "View Full Details";
 
-viewDetailsButton.addEventListener("click", () => {
-    showGroceryDetails(location);
-});
+    viewDetailsButton.addEventListener("click", () => {
+      showGroceryDetails(location);
+    });
 
-  popup.append(
-      name,
-      address,
-      directionsContainer,
-      viewDetailsButton
-  );
-
+    popup.append(name, address, directionsContainer, viewDetailsButton);
 
     marker.bindPopup(popup);
-
 
     // Add marker to map
     marker.addTo(groceryMarkers);
@@ -666,22 +606,15 @@ viewDetailsButton.addEventListener("click", () => {
   groceryMap.invalidateSize();
 }
 
-
 // favorite records
 function getGroceryFavoriteItem(location) {
-
   const subtypes = {
     grocery: "grocery-store",
     "farmers-market": "farmers-market",
-    "food-pantry": "food-pantry"
+    "food-pantry": "food-pantry",
   };
 
-  if (
-      location.id == null ||
-      String(location.id).trim() === "" ||
-      !subtypes[location.type]
-
-  ) {
+  if (location.id == null || String(location.id).trim() === "" || !subtypes[location.type]) {
     return null;
   }
 
@@ -690,26 +623,19 @@ function getGroceryFavoriteItem(location) {
 
     itemSubtype: subtypes[location.type],
 
-    sourceProvider: location.type === "food-pantry"
-      ? "feeding-america"
-      : "geoapify",
+    sourceProvider: location.type === "food-pantry" ? "feeding-america" : "geoapify",
 
     externalItemId: String(location.id).trim(),
 
     itemName: location.name || "Unnamed Location",
 
-    address: typeof location.address === "string"
-      ? location.address
-      : null,
+    address: typeof location.address === "string" ? location.address : null,
 
     latitude: location.latitude ?? null,
 
     longitude: location.longitude ?? null,
   };
 }
-
-
-
 
 // Generate grocery Cards from API results
 function renderGroceryResults(locations) {
@@ -737,19 +663,14 @@ function renderGroceryResults(locations) {
         ? `${Number(location.distanceMiles).toFixed(1)} miles away`
         : "Distance unavailable";
 
-
     const formattedHours = formatGroceryHours(location.openingHours);
 
     const firstSchedule = formattedHours[0];
 
     const hours = firstSchedule
-    ? `${firstSchedule.days}: ${firstSchedule.time}` +
-      (formattedHours.length > 1
-        ? ` · +${formattedHours.length - 1} more`
-        : "")
-    : "Hours unavailable";
-
-
+      ? `${firstSchedule.days}: ${firstSchedule.time}` +
+        (formattedHours.length > 1 ? ` · +${formattedHours.length - 1} more` : "")
+      : "Hours unavailable";
 
     // create card content
     const content = document.createElement("div");
@@ -798,7 +719,6 @@ function renderGroceryResults(locations) {
       showGroceryDetails(location);
     });
 
-
     const row = document.createElement("div");
 
     row.className = "grocery-result-row";
@@ -808,9 +728,7 @@ function renderGroceryResults(locations) {
     const favoriteItem = getGroceryFavoriteItem(location);
 
     if (favoriteItem) {
-
-      const favoriteButton =
-        groceryFavorites.createButton(favoriteItem);
+      const favoriteButton = groceryFavorites.createButton(favoriteItem);
 
       row.appendChild(favoriteButton);
     }
@@ -829,9 +747,7 @@ function renderVisibleGroceryResults(reset = false) {
 
   const isMobile = mobileGroceryQuery.matches;
 
-  const visibleLocations = isMobile
-    ? sortedLocations.slice(0, visibleGroceryCount)
-    : sortedLocations;
+  const visibleLocations = isMobile ? sortedLocations.slice(0, visibleGroceryCount) : sortedLocations;
 
   renderGroceryResults(visibleLocations);
 
@@ -860,14 +776,11 @@ function renderVisibleGroceryResults(reset = false) {
 // Retrieve the signed-in user's saved ZIP code
 async function loadUserZipCode() {
   try {
-    const response = await fetch(
-      `${window.BBO_CONFIG.API_BASE_URL}/auth/profile`,
-      {
-        method: "GET",
-        credentials: "include",
-        cache: "no-store",
-      },
-    );
+    const response = await fetch(`${window.BBO_CONFIG.API_BASE_URL}/auth/profile`, {
+      method: "GET",
+      credentials: "include",
+      cache: "no-store",
+    });
 
     // Guest user or expired session
     if (!response.ok) {
@@ -893,83 +806,72 @@ async function loadUserZipCode() {
 
 // Open a saved grocery location from My Favorites
 async function loadGroceryFromFavorite() {
+  const params = new URLSearchParams(window.location.search);
 
-    const params = new URLSearchParams(window.location.search);
+  const favoriteId = params.get("favoriteId");
 
-    const favoriteId = params.get("favoriteId");
+  if (!favoriteId) return;
 
-    if (!favoriteId) return;
+  try {
+    const favorite = await BBOFavorites.getFavoriteById(favoriteId);
 
-    try {
-
-        const favorite =
-            await BBOFavorites.getFavoriteById(favoriteId);
-
-        if (!favorite || favorite.itemType !== "grocery") {
-            throw new Error("Invalid grocery favorite.");
-        }
-
-        const categoryMap = {
-            "grocery-store": "grocery",
-            "farmers-market": "farmers-market",
-            "food-pantry": "food-pantry"
-        };
-
-        // Reconstruct the discovery location
-        const location = {
-            id: favorite.externalItemId,
-
-            name: favorite.itemName,
-
-            type: categoryMap[favorite.itemSubtype],
-
-            address: favorite.address,
-
-            latitude: favorite.latitude,
-
-            longitude: favorite.longitude,
-
-            distanceMiles: null,
-
-            openingHours: null,
-
-            website: null
-        };
-
-        // Load saved heart states
-        await groceryFavorites.load();
-
-        // Display the saved location
-        groceryLocations = [location];
-
-        groceryResultsCount.textContent = "1";
-
-        renderVisibleGroceryResults(true);
-
-        // Display the location on the map
-        updateGroceryMap(groceryLocations);
-
-        // Automatically open the details modal
-        showGroceryDetails(location);
-
-    } catch (error) {
-
-        if (error.status === 401) {
-
-            window.location.href = "login.html";
-            return;
-        }
-
-        console.error("Unable to open favorite:", error);
-
-        window.BBOToast?.error(
-            "Unable to open favorite",
-            error.message || "Please try again."
-        );
+    if (!favorite || favorite.itemType !== "grocery") {
+      throw new Error("Invalid grocery favorite.");
     }
+
+    const categoryMap = {
+      "grocery-store": "grocery",
+      "farmers-market": "farmers-market",
+      "food-pantry": "food-pantry",
+    };
+
+    // Reconstruct the discovery location
+    const location = {
+      id: favorite.externalItemId,
+
+      name: favorite.itemName,
+
+      type: categoryMap[favorite.itemSubtype],
+
+      address: favorite.address,
+
+      latitude: favorite.latitude,
+
+      longitude: favorite.longitude,
+
+      distanceMiles: null,
+
+      openingHours: null,
+
+      website: null,
+    };
+
+    // Load saved heart states
+    await groceryFavorites.load();
+
+    // Display the saved location
+    groceryLocations = [location];
+
+    groceryResultsCount.textContent = "1";
+
+    renderVisibleGroceryResults(true);
+
+    // Display the location on the map
+    updateGroceryMap(groceryLocations);
+
+    // Automatically open the details modal
+    showGroceryDetails(location);
+  } catch (error) {
+    if (error.status === 401) {
+      window.location.href = "login.html";
+      return;
+    }
+
+    console.error("Unable to open favorite:", error);
+
+    window.BBOToast?.error("Unable to open favorite", error.message || "Please try again.");
+  }
 }
-
-
 
 // Search for groceries using backend api
 async function searchGroceries(event) {
@@ -992,11 +894,7 @@ async function searchGroceries(event) {
   grocerySearchInProgress = true;
 
   // Temporarily disable search controls
-  const searchControls = [
-    ...groceryForm.querySelectorAll("button, input, select"),
-    ...categoryButtons,
-    grocerySort,
-  ];
+  const searchControls = [...groceryForm.querySelectorAll("button, input, select"), ...categoryButtons, grocerySort];
 
   const controlStates = searchControls.map((control) => control.disabled);
 
@@ -1061,9 +959,6 @@ async function searchGroceries(event) {
 
     renderVisibleGroceryResults(true);
     updateGroceryMap(groceryLocations);
-
-
-
   } catch (error) {
     console.error("Grocery search failed:", error);
 
@@ -1171,9 +1066,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   backToTop.addEventListener("click", () => {
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     groceryZip.focus({ preventScroll: true });
 

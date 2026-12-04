@@ -8,8 +8,7 @@
   const recipeFavorites = window.BBOFavoriteButtons.createController("recipe");
   const PAGE_SIZE = 18;
   const MAX_OFFSET = 900;
-  const INITIAL_MESSAGE =
-    "Select your preferences or enter a keyword, then click Search to discover recipes.";
+  const INITIAL_MESSAGE = "Select your preferences or enter a keyword, then click Search to discover recipes.";
   const state = {
     recipes: [],
     category: "",
@@ -34,15 +33,14 @@
           ">": "&gt;",
           '"': "&quot;",
           "'": "&#39;",
-        })[c],
+        })[c]
     );
   const text = (value) =>
     String(value ?? "")
       .replace(/<[^>]*>/g, "")
       .trim();
   const number = (value) => {
-    if (value == null || (typeof value === "string" && !value.trim()))
-      return null;
+    if (value == null || (typeof value === "string" && !value.trim())) return null;
     const n = Number(value);
     return Number.isFinite(n) ? n : null;
   };
@@ -63,19 +61,13 @@
 
   const list = (value) => (Array.isArray(value) ? value : []);
   const recipeId = (r) => r.id ?? r.recipeId ?? r.spoonacularId;
-  const minutes = (r) =>
-    number(r.readyInMinutes ?? r.totalTime ?? r.cookingTime ?? r.time);
+  const minutes = (r) => number(r.readyInMinutes ?? r.totalTime ?? r.cookingTime ?? r.time);
   const servings = (r) => number(r.servings ?? r.numberOfServings);
   const calories = (r) => {
     const nutrients = list(r.nutrition?.nutrients);
-    return number(
-      r.calories ??
-        r.nutrition?.calories ??
-        nutrients.find((n) => /calories/i.test(n.name))?.amount,
-    );
+    return number(r.calories ?? r.nutrition?.calories ?? nutrients.find((n) => /calories/i.test(n.name))?.amount);
   };
-  const imageUrl = (r) =>
-    safeUrl(r.image ?? r.imageUrl ?? r.thumbnail) || fallbackImage;
+  const imageUrl = (r) => safeUrl(r.image ?? r.imageUrl ?? r.thumbnail) || fallbackImage;
   const title = (r) => text(r.title ?? r.name ?? "Untitled recipe");
   // Use normalized backend fields. Never label an unverified diet as confirmed.
   // The backend currently defines high protein as >=30g and low carb as <=20g per serving.
@@ -92,24 +84,16 @@
 
     const nutrients = list(nutrition.nutrients);
     const nutrient = (field, name) => {
-      const raw =
-        nutrition[field] ??
-        r[field] ??
-        nutrients.find((n) => n.name?.toLowerCase() === name)?.amount;
-      return raw === null || raw === undefined || raw === ""
-        ? null
-        : number(raw);
+      const raw = nutrition[field] ?? r[field] ?? nutrients.find((n) => n.name?.toLowerCase() === name)?.amount;
+      return raw === null || raw === undefined || raw === "" ? null : number(raw);
     };
     const protein = nutrient("protein", "protein");
     const carbs = nutrient("carbs", "carbohydrates");
     const fiber = nutrient("fiber", "fiber");
-    if (flag("highProtein") || (protein !== null && protein >= 30))
-      items.push("High Protein");
-    if (flag("lowCarb") || (carbs !== null && carbs <= 20))
-      items.push("Low Carb");
+    if (flag("highProtein") || (protein !== null && protein >= 30)) items.push("High Protein");
+    if (flag("lowCarb") || (carbs !== null && carbs <= 20)) items.push("Low Carb");
     // Optional convention for our app; only used when fiber is actually supplied.
-    if (flag("highFiber") || (fiber !== null && fiber >= 5))
-      items.push("High Fiber");
+    if (flag("highFiber") || (fiber !== null && fiber >= 5)) items.push("High Fiber");
     const unique = new Set();
     return items
       .map((x) => text(typeof x === "string" ? x : x?.name))
@@ -122,13 +106,8 @@
   };
   function normalizePayload(payload) {
     const data = payload?.data ?? payload;
-    const arr = Array.isArray(data)
-      ? data
-      : (data?.results ?? data?.recipes ?? data?.items ?? data?.data);
-    if (!Array.isArray(arr))
-      throw new Error(
-        "The recipes API returned an unexpected response format.",
-      );
+    const arr = Array.isArray(data) ? data : (data?.results ?? data?.recipes ?? data?.items ?? data?.data);
+    if (!Array.isArray(arr)) throw new Error("The recipes API returned an unexpected response format.");
     return arr;
   }
   async function apiGet(path, params) {
@@ -155,9 +134,7 @@
     if (query) params.query = query;
     if (time) params.maxReadyTime = time;
     if (state.category) params.mealType = state.category;
-    const diets = ["vegetarian", "vegan", "gluten free"].filter((diet) =>
-      state.diets.has(diet),
-    );
+    const diets = ["vegetarian", "vegan", "gluten free"].filter((diet) => state.diets.has(diet));
     if (diets.length) params.diet = diets.join(",");
     if (state.diets.has("low carb")) params.maxCarbs = 20;
     if (state.diets.has("high protein")) params.minProtein = 30;
@@ -173,15 +150,12 @@
 
   function closeDetails() {
     $("recipe-details").hidden = true;
-    document
-      .querySelector(".recipes-workspace")
-      .classList.remove("has-selection");
+    document.querySelector(".recipes-workspace").classList.remove("has-selection");
     state.selected = null;
   }
 
   async function searchRecipes(append = false) {
-    if (state.loading || (append && (!state.criteria || !state.hasMore)))
-      return;
+    if (state.loading || (append && (!state.criteria || !state.hasMore))) return;
     const requestId = ++state.requestId;
     if (!append) {
       state.criteria = searchCriteria();
@@ -193,9 +167,7 @@
     }
     const offset = state.offset;
     setLoading(true);
-    $("recipes-status").textContent = append
-      ? "Loading more recipes…"
-      : "Searching recipes…";
+    $("recipes-status").textContent = append ? "Loading more recipes…" : "Searching recipes…";
     try {
       const payload = await apiGet("/recipes", {
         ...state.criteria,
@@ -236,13 +208,7 @@
 
   function healthScoreHtml(recipe) {
     const score = recipe.healthScore;
-    if (
-      typeof score !== "number" ||
-      !Number.isFinite(score) ||
-      score < 0 ||
-      score > 100
-    )
-      return "";
+    if (typeof score !== "number" || !Number.isFinite(score) || score < 0 || score > 100) return "";
     return `<div class="recipe-health-score">
       <span class="recipe-health-score-value"><i class="bi bi-heart-pulse" aria-hidden="true"></i>Health Score: ${Math.round(score)}/100</span>
       <span class="recipe-health-score-source">Score provided by Spoonacular</span>
@@ -266,19 +232,14 @@
 
       itemName: title(recipe) || "Untitled Recipe",
 
-      imageUrl:
-        safeUrl(recipe.image ?? recipe.imageUrl ?? recipe.thumbnail) || null,
+      imageUrl: safeUrl(recipe.image ?? recipe.imageUrl ?? recipe.thumbnail) || null,
     };
   }
 
   function displayRecipes() {
     const filtered = [...state.recipes];
-    if (state.sort === "time")
-      filtered.sort(
-        (a, b) => (minutes(a) ?? Infinity) - (minutes(b) ?? Infinity),
-      );
-    if (state.sort === "title")
-      filtered.sort((a, b) => title(a).localeCompare(title(b)));
+    if (state.sort === "time") filtered.sort((a, b) => (minutes(a) ?? Infinity) - (minutes(b) ?? Infinity));
+    if (state.sort === "title") filtered.sort((a, b) => title(a).localeCompare(title(b)));
     $("result-count").textContent = String(filtered.length);
     $("recipes-grid").innerHTML = filtered
       .map(
@@ -296,7 +257,7 @@
               </span>
 			</div>
         </div>
-      </article>`,
+      </article>`
       )
       .join("");
     $("load-more").hidden = !state.hasMore;
@@ -381,10 +342,7 @@
         renderDetail();
       }
     } catch (err) {
-      console.warn(
-        "Recipe details unavailable; displaying search result details.",
-        err,
-      );
+      console.warn("Recipe details unavailable; displaying search result details.", err);
     }
   }
   function nutritionRows(r) {
@@ -398,36 +356,22 @@
     const rows = nutrients.length
       ? nutrients.map((n) => [n.name, `${n.amount ?? "—"} ${n.unit ?? ""}`])
       : [
-          [
-            "Calories",
-            calories(r) !== null ? `${Math.round(calories(r))} kcal` : null,
-          ],
+          ["Calories", calories(r) !== null ? `${Math.round(calories(r))} kcal` : null],
           ["Protein", nutrition.protein ?? r.protein],
-          [
-            "Carbohydrates",
-            nutrition.carbs ??
-              nutrition.carbohydrates ??
-              r.carbs ??
-              r.carbohydrates,
-          ],
+          ["Carbohydrates", nutrition.carbs ?? nutrition.carbohydrates ?? r.carbs ?? r.carbohydrates],
           ["Fat", nutrition.fat ?? r.fat],
           ["Fiber", nutrition.fiber ?? r.fiber],
           ["Sugar", nutrition.sugar ?? r.sugar],
         ]
           .filter((row) => row[1] != null)
-          .map(([name, value]) => [
-            name,
-            typeof value === "number" && name !== "Calories"
-              ? `${value} g`
-              : value,
-          ]);
+          .map(([name, value]) => [name, typeof value === "number" && name !== "Calories" ? `${value} g` : value]);
     return (
       `<p>${escapeHtml(servingLabel)}</p>` +
       (rows.length
         ? `<table class="nutrition-table"><tbody>${rows
             .map(
               ([name, value]) =>
-                `<tr><th scope="row">${escapeHtml(name)}</th><td>${escapeHtml(String(value))}</td></tr>`,
+                `<tr><th scope="row">${escapeHtml(name)}</th><td>${escapeHtml(String(value))}</td></tr>`
             )
             .join("")}</tbody></table>`
         : "<p>Nutrition information is not available for this recipe.</p>")
@@ -438,41 +382,26 @@
   function instructionSteps(r) {
     const raw = r.instructions;
     if (Array.isArray(raw)) {
-      const flattened = raw.flatMap((item) =>
-        Array.isArray(item?.steps) ? item.steps : [item],
-      );
+      const flattened = raw.flatMap((item) => (Array.isArray(item?.steps) ? item.steps : [item]));
       return flattened
-        .map((item) =>
-          typeof item === "string"
-            ? item
-            : (item?.step ?? item?.text ?? item?.instruction),
-        )
+        .map((item) => (typeof item === "string" ? item : (item?.step ?? item?.text ?? item?.instruction)))
         .map((step) => text(step))
         .filter(Boolean);
     }
-    const analyzed = list(r.analyzedInstructions).flatMap((group) =>
-      list(group.steps),
-    );
-    if (analyzed.length)
-      return analyzed
-        .map((step) => text(step?.step ?? step?.text))
-        .filter(Boolean);
+    const analyzed = list(r.analyzedInstructions).flatMap((group) => list(group.steps));
+    if (analyzed.length) return analyzed.map((step) => text(step?.step ?? step?.text)).filter(Boolean);
     return typeof raw === "string" && text(raw) ? [text(raw)] : [];
   }
   function ingredientItems(r) {
-    const raw = [
-      r.extendedIngredients,
-      r.ingredients,
-      r.ingredientList,
-      r.recipeIngredients,
-    ].find((value) => Array.isArray(value) && value.length);
+    const raw = [r.extendedIngredients, r.ingredients, r.ingredientList, r.recipeIngredients].find(
+      (value) => Array.isArray(value) && value.length
+    );
     return list(raw)
       .map((item) => {
         if (typeof item === "string") return text(item);
         if (!item || typeof item !== "object") return "";
         if (typeof item.original === "string") return text(item.original);
-        if (typeof item.originalString === "string")
-          return text(item.originalString);
+        if (typeof item.originalString === "string") return text(item.originalString);
         if (typeof item.description === "string") return text(item.description);
         const measure = item.measures?.us;
         return [
@@ -497,15 +426,9 @@
     };
     $("detail-title").textContent = title(r);
     $("detail-meta").innerHTML = [
-      minutes(r) != null
-        ? `<span><i class="bi bi-clock"></i>${minutes(r)} min</span>`
-        : "",
-      servings(r) != null
-        ? `<span><i class="bi bi-people-fill"></i>${servings(r)} servings</span>`
-        : "",
-      calories(r) != null
-        ? `<span><i class="bi bi-fire"></i>${Math.round(calories(r))} cal</span>`
-        : "",
+      minutes(r) != null ? `<span><i class="bi bi-clock"></i>${minutes(r)} min</span>` : "",
+      servings(r) != null ? `<span><i class="bi bi-people-fill"></i>${servings(r)} servings</span>` : "",
+      calories(r) != null ? `<span><i class="bi bi-fire"></i>${Math.round(calories(r))} cal</span>` : "",
     ].join("");
     $("detail-tags").innerHTML = tags(r)
       .map((tag) => `<span class="recipe-tag">${escapeHtml(tag)}</span>`)
@@ -523,17 +446,11 @@
       : "<p>Instructions are not available for this recipe.</p>";
 
     const ingredientHtml = ingredients.length
-      ? `<ul>${ingredients
-          .map((item) => `<li>${escapeHtml(item)}</li>`)
-          .join("")}</ul>`
+      ? `<ul>${ingredients.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>`
       : "<p>Ingredients are not available in the API response for this recipe.</p>";
 
     $("detail-panel").innerHTML =
-      state.tab === "ingredients"
-        ? ingredientHtml
-        : state.tab === "instructions"
-          ? instructions
-          : nutritionRows(r);
+      state.tab === "ingredients" ? ingredientHtml : state.tab === "instructions" ? instructions : nutritionRows(r);
 
     $("detail-panel").setAttribute("aria-labelledby", `tab-${state.tab}`);
     const url = safeUrl(r.sourceUrl ?? r.spoonacularSourceUrl ?? r.url);
@@ -555,17 +472,13 @@
       const label = document.createElement("span");
 
       label.textContent = "Favorite Recipe";
-      favoriteButton.setAttribute(
-        "aria-label",
-        `Favorite Recipe: ${favoriteItem.itemName}`,
-      );
+      favoriteButton.setAttribute("aria-label", `Favorite Recipe: ${favoriteItem.itemName}`);
 
       favoriteButton.appendChild(label);
 
       favoriteContainer.appendChild(favoriteButton);
     } else {
-      $("save-status").textContent =
-        "Favorites are unavailable for this recipe.";
+      $("save-status").textContent = "Favorites are unavailable for this recipe.";
     }
   }
 
@@ -575,20 +488,15 @@
         state.category = btn.dataset.category;
         document
           .querySelectorAll("[data-category]")
-          .forEach((b) =>
-            b.setAttribute(
-              "aria-pressed",
-              String(b.dataset.category === state.category),
-            ),
-          );
-      }),
+          .forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.category === state.category)));
+      })
     );
     document.querySelectorAll("[data-diet]").forEach((btn) =>
       btn.addEventListener("click", () => {
         const d = btn.dataset.diet;
         state.diets.has(d) ? state.diets.delete(d) : state.diets.add(d);
         btn.setAttribute("aria-pressed", String(state.diets.has(d)));
-      }),
+      })
     );
     $("recipe-search-form").addEventListener("submit", (event) => {
       event.preventDefault();
@@ -607,12 +515,8 @@
       $("recipe-sort").value = state.sort;
       document
         .querySelectorAll("[data-category]")
-        .forEach((b) =>
-          b.setAttribute("aria-pressed", String(b.dataset.category === "")),
-        );
-      document
-        .querySelectorAll("[data-diet]")
-        .forEach((b) => b.setAttribute("aria-pressed", "false"));
+        .forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.category === "")));
+      document.querySelectorAll("[data-diet]").forEach((b) => b.setAttribute("aria-pressed", "false"));
       setLoading(false);
       closeDetails();
       displayRecipes();
@@ -628,7 +532,7 @@
       btn.addEventListener("click", () => {
         state.tab = btn.dataset.tab;
         renderDetail();
-      }),
+      })
     );
   }
   // Open a saved recipe from My Favorites
@@ -651,18 +555,11 @@
       }
 
       // Retrieve the complete recipe from the API
-      const response = await apiGet(
-        `/recipes/${encodeURIComponent(favorite.externalItemId)}`,
-      );
+      const response = await apiGet(`/recipes/${encodeURIComponent(favorite.externalItemId)}`);
 
       const recipe = response?.data ?? response?.recipe ?? response;
 
-      if (
-        !recipe ||
-        typeof recipe !== "object" ||
-        Array.isArray(recipe) ||
-        recipeId(recipe) == null
-      ) {
+      if (!recipe || typeof recipe !== "object" || Array.isArray(recipe) || recipeId(recipe) == null) {
         throw new Error("Recipe details are unavailable.");
       }
 
@@ -681,10 +578,7 @@
 
       $("recipes-status").textContent = "Unable to open the saved recipe.";
 
-      window.BBOToast?.error(
-        "Unable to open favorite",
-        error.message || "Please try again.",
-      );
+      window.BBOToast?.error("Unable to open favorite", error.message || "Please try again.");
     }
   }
 
@@ -699,10 +593,7 @@
       await loadSavedRecipePreferences();
       await recipeFavorites.load();
     } catch (err) {
-      console.warn(
-        "Unable to initialize recipe preferences or favorites:",
-        err,
-      );
+      console.warn("Unable to initialize recipe preferences or favorites:", err);
     } finally {
       setLoading(false);
       $("clear-filters").disabled = false;
@@ -754,17 +645,13 @@
       });
 
       document.querySelectorAll("[data-diet]").forEach((button) => {
-        button.setAttribute(
-          "aria-pressed",
-          String(state.diets.has(button.dataset.diet)),
-        );
+        button.setAttribute("aria-pressed", String(state.diets.has(button.dataset.diet)));
       });
     } catch (error) {
       console.warn("Unable to load saved recipe preferences:", error);
     }
   }
 
-  if (document.readyState === "loading")
-    document.addEventListener("DOMContentLoaded", init);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
 })();

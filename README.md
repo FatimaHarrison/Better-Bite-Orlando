@@ -64,11 +64,11 @@ Better-Bite-Orlando/
 
 ## Development Environments
 
-| Environment | Frontend | Backend |
-|---|---|---|
-| Development | https://dev.betterbiteorlando.com | https://api-dev.betterbiteorlando.com |
-| Testing | https://test.betterbiteorlando.com | Separately configured test API |
-| Production | https://betterbiteorlando.com | Production deployment planned |
+| Environment | Frontend                           | Backend                               |
+| ----------- | ---------------------------------- | ------------------------------------- |
+| Development | https://dev.betterbiteorlando.com  | https://api-dev.betterbiteorlando.com |
+| Testing     | https://test.betterbiteorlando.com | Separately configured test API        |
+| Production  | https://betterbiteorlando.com      | Production deployment planned         |
 
 Environment-specific credentials and API keys are maintained outside Git.
 

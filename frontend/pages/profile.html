@@ -1,632 +1,457 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <title>My Account | Better Bite Orlando </title>
-
+    <title>My Account | Better Bite Orlando</title>
 
     <!-- Google Fonts -->
-    <link rel="preconnect"
-          href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
 
-    <link rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossorigin>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-        rel="stylesheet">
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
 
     <!-- Bootstrap Icons -->
-    <link
-        rel="stylesheet"
-        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.css" />
 
     <!-- Bootstrap and global theme -->
-    <link rel="stylesheet"
-          href="../css/bootstrap-custom.min.css">
+    <link rel="stylesheet" href="../css/bootstrap-custom.min.css" />
 
-    <link rel="stylesheet"
-          href="../css/theme.css">
+    <link rel="stylesheet" href="../css/theme.css" />
 
     <!-- Shared components -->
-    <link rel="stylesheet"
-          href="../css/navbar.css">
+    <link rel="stylesheet" href="../css/navbar.css" />
 
-    <link rel="stylesheet"
-          href="../css/footer.css">
+    <link rel="stylesheet" href="../css/footer.css" />
 
     <!-- My Account Styles -->
-    <link rel="stylesheet"
-          href="../css/profile.css">
-    <link rel="stylesheet" href="../css/form-controls.css">
-    <link rel="stylesheet" href="../css/status-message.css">
+    <link rel="stylesheet" href="../css/profile.css" />
+    <link rel="stylesheet" href="../css/form-controls.css" />
+    <link rel="stylesheet" href="../css/status-message.css" />
 
     <!-- Website Favicons -->
     <link rel="icon" href="../favicon/favicon.ico" sizes="any" />
-    <link rel="icon" type="image/png" sizes="16x16"
-          href="../favicon/favicon-16x16.png" />
-    <link rel="icon" type="image/png" sizes="32x32"
-          href="../favicon/favicon-32x32.png" />
-    <link rel="apple-touch-icon" sizes="180x180"
-          href="../favicon/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="../favicon/favicon-16x16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicon/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-touch-icon.png" />
     <link rel="manifest" href="../favicon/site.webmanifest" />
-</head>
+  </head>
 
-<body>
-
+  <body>
     <!-- Nav Bar -->
     <div id="site-navbar"></div>
 
     <!-- Main Account Page -->
-     <main class="account-page">
-
-        <!-- Hero Section -->
-        <section class="account-hero">
+    <main class="account-page">
+      <!-- Hero Section -->
+      <section class="account-hero">
         <div class="account-container">
+          <h1>My Account</h1>
 
-            <h1>My Account</h1>
-
-            <p>
-                Manage your personal information,
-                food preferences, and account security.
-            </p>
-
+          <p>Manage your personal information, food preferences, and account security.</p>
         </div>
-    </section>
+      </section>
 
-    <!-- Account Content-->
-    <div class="account-container account-content">
-
+      <!-- Account Content-->
+      <div class="account-container account-content">
         <section class="account-shell">
+          <div class="account-tabs">
+            <!-- Tab Selection -->
+            <input type="radio" name="account-section" id="tab-profile" class="account-tab-radio" checked />
 
-            <div class="account-tabs">
+            <input type="radio" name="account-section" id="tab-preferences" class="account-tab-radio" />
 
-                <!-- Tab Selection -->
-                 <input
-                    type="radio"
-                    name="account-section"
-                    id="tab-profile"
-                    class="account-tab-radio"
-                    checked>
-
-                <input
-                    type="radio"
-                    name="account-section"
-                    id="tab-preferences"
-                    class="account-tab-radio">
-
-                    <input
-                    type="radio"
-                    name="account-section"
-                    id="tab-security"
-                    class="account-tab-radio">
+            <input type="radio" name="account-section" id="tab-security" class="account-tab-radio" />
 
             <!-- navigation cards -->
-             <div class="account-tab-list">
+            <div class="account-tab-list">
+              <!-- my profile -->
+              <label for="tab-profile" class="account-tab account-tab--profile">
+                <span class="account-tab-icon">
+                  <i class="bi bi-person-circle"></i>
+                </span>
 
-                <!-- my profile -->
-                 <label
-                    for="tab-profile"
-                    class="account-tab account-tab--profile">
+                <span>
+                  <strong>My Profile</strong>
+                  <small>Personal Information </small>
+                </span>
 
-                    <span class="account-tab-icon">
-                        <i class="bi bi-person-circle"></i>
-                    </span>
+                <span class="account-tab-action" aria-hidden="true">
+                  Edit Profile <i class="bi bi-arrow-right"></i>
+                </span>
+              </label>
 
-                    <span>
-                        <strong>My Profile</strong>
-                        <small>Personal Information </small>
-                    </span>
+              <!-- preferences -->
 
-                    <span class="account-tab-action" aria-hidden="true">
-                        Edit Profile <i class="bi bi-arrow-right"></i>
-                    </span>
+              <label for="tab-preferences" class="account-tab account-tab--preferences">
+                <span class="account-tab-icon">
+                  <i class="bi bi-sliders2"></i>
+                </span>
 
-                </label>
+                <span>
+                  <strong>Preferences</strong>
+                  <small>Food and notifications </small>
+                </span>
 
-                <!-- preferences -->
+                <span class="account-tab-action" aria-hidden="true">
+                  Edit Preferences <i class="bi bi-arrow-right"></i>
+                </span>
+              </label>
 
-                <label
-                    for="tab-preferences"
-                    class="account-tab account-tab--preferences">
+              <!-- Security -->
 
-                    <span class="account-tab-icon">
-                        <i class="bi bi-sliders2"></i>
-                    </span>
+              <label for="tab-security" class="account-tab account-tab--security">
+                <span class="account-tab-icon">
+                  <i class="bi bi-shield-lock"></i>
+                </span>
 
-                    <span>
-                        <strong>Preferences</strong>
-                        <small>Food and notifications </small>
-                    </span>
+                <span>
+                  <strong>Security</strong>
+                  <small>Password and account </small>
+                </span>
 
-                    <span class="account-tab-action" aria-hidden="true">
-                        Edit Preferences <i class="bi bi-arrow-right"></i>
-                    </span>
+                <span class="account-tab-action" aria-hidden="true">
+                  Manage Security <i class="bi bi-arrow-right"></i>
+                </span>
+              </label>
+            </div>
 
-                </label>
-
-                <!-- Security -->
-
-                <label
-                    for="tab-security"
-                    class="account-tab account-tab--security">
-
-                    <span class="account-tab-icon">
-                        <i class="bi bi-shield-lock"></i>
-                    </span>
-
-                    <span>
-                        <strong>Security</strong>
-                        <small>Password and account </small>
-                    </span>
-
-                    <span class="account-tab-action" aria-hidden="true">
-                        Manage Security <i class="bi bi-arrow-right"></i>
-                    </span>
-
-                </label>
-
-             </div>
-
-             <!-- Content Panels -->
-             <div class="account-panels">
-
-            <!-- My Profile -->
-            <section
-                class="account-panel"
-                id="panel-profile">
-
-            <div class="account-panel-heading">
-
-                <div>
+            <!-- Content Panels -->
+            <div class="account-panels">
+              <!-- My Profile -->
+              <section class="account-panel" id="panel-profile">
+                <div class="account-panel-heading">
+                  <div>
                     <h2>My Profile</h2>
 
-                    <p>
-                        Keep your personal information up to date.
-                    </p>
-                </div>
+                    <p>Keep your personal information up to date.</p>
+                  </div>
 
-                <span class="account-panel-mark">
+                  <span class="account-panel-mark">
                     <i class="bi bi-person"></i>
-                </span>
-
-            </div>
-
-            <!-- Profile form -->
-             <form id="profile-form" class="account-form">
-
-                <!-- name -->
-                 <div class="account-field-row">
-
-                    <div class="account-field">
-
-                        <label for="profile-first-name">
-                            First Name
-                        </label>
-
-                        <input
-                            type="text"
-                            id="profile-first-name"
-                            name="firstName"
-                            placeholder="Enter your first name"
-                            autocomplete="given-name">
-
-                    </div>
-
-
-                    <div class="account-field">
-
-                        <label for="profile-last-name">
-                            Last Name
-                        </label>
-
-                        <input
-                            type="text"
-                            id="profile-last-name"
-                            name="lastName"
-                            placeholder="Enter your last name"
-                            autocomplete="family-name">
-
-                    </div>
-
-                 </div>
-
-
-                 <!-- Email -->
-                 <div class="account-field">
-
-                        <label for="profile-email">
-                            Email Address
-                        </label>
-
-                        <input
-                            type="email"
-                            id="profile-email"
-                            name="email"
-                            placeholder="Email loads after API integration..."
-                            autocomplete="email"
-                            readonly>
-
-                            <small>
-                                Your email will be loaded from your account.
-                            </small>
-
-                    </div>
-
-
-                <!-- ZIP Code -->
-                 <div class="account-field">
-
-                        <label for="profile-zip">
-                            ZIP Code
-                        </label>
-
-                        <input
-                            type="text"
-                            id="profile-zip"
-                            name="zipcode"
-                            placeholder="Enter your 5-digit ZIP code"
-                            autocomplete="postal-code"
-                            inputmode="numeric"
-                            pattern="[0-9]{5}"
-                            maxlength="5">
-
-                    </div>
-
-                    <!-- dietary preferences -->
-                    <fieldset class="account-field account-diet">
-
-                        <legend>Dietary Preferences</legend>
-                        <!-- General dietary preferences -->
-                        <div class="account-diet-section">
-
-                            <p class="account-diet-title">
-                                General Preferences
-                            </p>
-
-
-                        <div class="account-chip-list">
-
-                            <label class="account-chip">
-                                <input
-                                    type="checkbox"
-                                    name="diet"
-                                    value="vegetarian">
-
-                                <span>
-                                    <i class="bi bi-tree" aria-hidden="true"></i>
-                                    Vegetarian</span>
-                            </label>
-
-                            <label class="account-chip">
-                                <input
-                                    type="checkbox"
-                                    name="diet"
-                                    value="vegan">
-
-                                <span>
-                                    <i class="bi bi-flower1" aria-hidden="true"></i>
-                                    Vegan
-                                </span>
-                            </label>
-
-                            <label class="account-chip">
-                                <input
-                                    type="checkbox"
-                                    name="diet"
-                                    value="gluten-free">
-
-                                <span>
-                                    <i class="bi bi-shield-check" aria-hidden="true"></i>
-                                    Gluten-Free</span>
-                            </label>
-
-                            </div>
-                        </div>
-
-                        <!-- Restaurant dietary preferences -->
-                        <div class="account-diet-section">
-
-                            <p class="account-diet-title">
-                                Restaurant Preferences
-                            </p>
-
-                        <div class="account-chip-list">
-                            <label class="account-chip">
-                                <input
-                                    type="checkbox"
-                                    name="diet"
-                                    value="organic">
-
-                                <span>
-                                    <i class="bi bi-stars" aria-hidden="true"></i>
-                                    Organic</span>
-                            </label>
-                        </div>
-            </div>
-
-            <!-- recipe dietary preferences-->
-             <div class="account-diet-section">
-
-                <p class="account-diet-title">
-                    Recipe Preferences
-                </p>
-
-                <div class="account-chip-list">
-
-                    <label class="account-chip">
-                        <input
-                            type="checkbox"
-                            name="diet"
-                            value="low-carb">
-
-                            <span>
-                                <i class="bi bi-graph-down-arrow" aria-hidden="true"></i>
-                                Low Carb
-                            </span>
-                    </label>
-
-
-                    <label class="account-chip">
-                        <input
-                            type="checkbox"
-                            name="diet"
-                            value="high-protein">
-
-                            <span>
-                                <i class="bi bi-lightning-charge" aria-hidden="true"></i>
-                                High Protein
-                            </span>
-                    </label>
-
+                  </span>
                 </div>
-             </div>
 
-                    </fieldset>
+                <!-- Profile form -->
+                <form id="profile-form" class="account-form">
+                  <!-- name -->
+                  <div class="account-field-row">
+                    <div class="account-field">
+                      <label for="profile-first-name"> First Name </label>
 
-                    <!-- Save -->
-                     <button
-                        type="submit"
-                        id="profile-save-btn"
-                        class="account-button">
-                        Save Changes
-                </button>
+                      <input
+                        type="text"
+                        id="profile-first-name"
+                        name="firstName"
+                        placeholder="Enter your first name"
+                        autocomplete="given-name"
+                      />
+                    </div>
 
-                <p
-                    id="profile-save-status"
-                    class="account-demo-note"
-                    role="status"
-                    aria-live="polite">
-                </p>
+                    <div class="account-field">
+                      <label for="profile-last-name"> Last Name </label>
 
+                      <input
+                        type="text"
+                        id="profile-last-name"
+                        name="lastName"
+                        placeholder="Enter your last name"
+                        autocomplete="family-name"
+                      />
+                    </div>
+                  </div>
+
+                  <!-- Email -->
+                  <div class="account-field">
+                    <label for="profile-email"> Email Address </label>
+
+                    <input
+                      type="email"
+                      id="profile-email"
+                      name="email"
+                      placeholder="Email loads after API integration..."
+                      autocomplete="email"
+                      readonly
+                    />
+
+                    <small> Your email will be loaded from your account. </small>
+                  </div>
+
+                  <!-- ZIP Code -->
+                  <div class="account-field">
+                    <label for="profile-zip"> ZIP Code </label>
+
+                    <input
+                      type="text"
+                      id="profile-zip"
+                      name="zipcode"
+                      placeholder="Enter your 5-digit ZIP code"
+                      autocomplete="postal-code"
+                      inputmode="numeric"
+                      pattern="[0-9]{5}"
+                      maxlength="5"
+                    />
+                  </div>
+
+                  <!-- dietary preferences -->
+                  <fieldset class="account-field account-diet">
+                    <legend>Dietary Preferences</legend>
+                    <!-- General dietary preferences -->
+                    <div class="account-diet-section">
+                      <p class="account-diet-title">General Preferences</p>
+
+                      <div class="account-chip-list">
+                        <label class="account-chip">
+                          <input type="checkbox" name="diet" value="vegetarian" />
+
+                          <span>
+                            <i class="bi bi-tree" aria-hidden="true"></i>
+                            Vegetarian</span
+                          >
+                        </label>
+
+                        <label class="account-chip">
+                          <input type="checkbox" name="diet" value="vegan" />
+
+                          <span>
+                            <i class="bi bi-flower1" aria-hidden="true"></i>
+                            Vegan
+                          </span>
+                        </label>
+
+                        <label class="account-chip">
+                          <input type="checkbox" name="diet" value="gluten-free" />
+
+                          <span>
+                            <i class="bi bi-shield-check" aria-hidden="true"></i>
+                            Gluten-Free</span
+                          >
+                        </label>
+                      </div>
+                    </div>
+
+                    <!-- Restaurant dietary preferences -->
+                    <div class="account-diet-section">
+                      <p class="account-diet-title">Restaurant Preferences</p>
+
+                      <div class="account-chip-list">
+                        <label class="account-chip">
+                          <input type="checkbox" name="diet" value="organic" />
+
+                          <span>
+                            <i class="bi bi-stars" aria-hidden="true"></i>
+                            Organic</span
+                          >
+                        </label>
+                      </div>
+                    </div>
+
+                    <!-- recipe dietary preferences-->
+                    <div class="account-diet-section">
+                      <p class="account-diet-title">Recipe Preferences</p>
+
+                      <div class="account-chip-list">
+                        <label class="account-chip">
+                          <input type="checkbox" name="diet" value="low-carb" />
+
+                          <span>
+                            <i class="bi bi-graph-down-arrow" aria-hidden="true"></i>
+                            Low Carb
+                          </span>
+                        </label>
+
+                        <label class="account-chip">
+                          <input type="checkbox" name="diet" value="high-protein" />
+
+                          <span>
+                            <i class="bi bi-lightning-charge" aria-hidden="true"></i>
+                            High Protein
+                          </span>
+                        </label>
+                      </div>
+                    </div>
+                  </fieldset>
+
+                  <!-- Save -->
+                  <button type="submit" id="profile-save-btn" class="account-button">Save Changes</button>
+
+                  <p id="profile-save-status" class="account-demo-note" role="status" aria-live="polite"></p>
                 </form>
+              </section>
 
-        </section>
-
-
-
-        <section
-            class="account-panel"
-            id="panel-preferences">
-
-            <div class="account-panel-heading">
-
-                <div>
-
+              <section class="account-panel" id="panel-preferences">
+                <div class="account-panel-heading">
+                  <div>
                     <h2>Notification Preferences</h2>
 
-                    <p>
-                        Save your notification preferences for future updates.
-                    </p>
+                    <p>Save your notification preferences for future updates.</p>
+                  </div>
 
+                  <span class="account-panel-mark">
+                    <i class="bi bi-bell"></i>
+                  </span>
                 </div>
 
-                <span class="account-panel-mark">
-                    <i class="bi bi-bell"></i>
-                </span>
-
-            </div>
-
-
-            <div class="account-notification-list">
-
-                <!-- Email notification-->
-                 <label class="account-notification">
-
+                <div class="account-notification-list">
+                  <!-- Email notification-->
+                  <label class="account-notification">
                     <span class="account-notification-icon">
-                        <i class="bi bi-envelope"></i>
+                      <i class="bi bi-envelope"></i>
                     </span>
 
                     <span class="account-notification-copy">
-                        <strong>Email Notification</strong>
-                        <small>
-                                News, recipes, and community resources.
-                        </small>
+                      <strong>Email Notification</strong>
+                      <small> News, recipes, and community resources. </small>
                     </span>
 
-                    <input
-                        type="checkbox"
-                        id="notif-email"
-                        aria-label="Email notifications"
-                        >
+                    <input type="checkbox" id="notif-email" aria-label="Email notifications" />
+                  </label>
 
-                 </label>
-
-                 <!-- Recipe Recommendations -->
-                 <label class="account-notification">
-
+                  <!-- Recipe Recommendations -->
+                  <label class="account-notification">
                     <span class="account-notification-icon">
-                        <i class="bi bi-egg-fried"></i>
+                      <i class="bi bi-egg-fried"></i>
                     </span>
 
                     <span class="account-notification-copy">
-                        <strong>Recipe Recommendations</strong>
-                        <small>
-                                Get personalized recipe suggestions.
-                        </small>
+                      <strong>Recipe Recommendations</strong>
+                      <small> Get personalized recipe suggestions. </small>
                     </span>
 
-                    <input
-                        type="checkbox"
-                        id="notif-recipes"
-                        aria-label="Recipe recommendations"
-                        >
+                    <input type="checkbox" id="notif-recipes" aria-label="Recipe recommendations" />
+                  </label>
 
-                 </label>
-
-                 <!-- Local food events -->
-                <label class="account-notification">
-
+                  <!-- Local food events -->
+                  <label class="account-notification">
                     <span class="account-notification-icon">
-                        <i class="bi bi-calendar-event"></i>
+                      <i class="bi bi-calendar-event"></i>
                     </span>
 
                     <span class="account-notification-copy">
-                        <strong>Local Food Events</strong>
-                        <small>
-                                Farmers markets and community events.
-                        </small>
+                      <strong>Local Food Events</strong>
+                      <small> Farmers markets and community events. </small>
                     </span>
 
-                    <input
-                        type="checkbox"
-                        id="notif-events"
-                        aria-label="Local food events"
-                        >
+                    <input type="checkbox" id="notif-events" aria-label="Local food events" />
+                  </label>
 
-                 </label>
-
-                 <!-- New Resources-->
-                <label class="account-notification">
-
+                  <!-- New Resources-->
+                  <label class="account-notification">
                     <span class="account-notification-icon">
-                        <i class="bi bi-book"></i>
+                      <i class="bi bi-book"></i>
                     </span>
 
                     <span class="account-notification-copy">
-                        <strong>New Resources</strong>
-                        <small>
-                                Nutrition guides and food assistance.
-                        </small>
+                      <strong>New Resources</strong>
+                      <small> Nutrition guides and food assistance. </small>
                     </span>
 
-                    <input
-                        type="checkbox"
-                        id="notif-resources"
-                        aria-label="New resources">
+                    <input type="checkbox" id="notif-resources" aria-label="New resources" />
+                  </label>
+                </div>
 
-                 </label>
+                <!-- DEF-013: Preferences have no save control -->
 
-            </div>
+                <div class="notification-save-actions">
+                  <button type="button" id="notification-save-btn" class="account-button">
+                    <i class="bi bi-check2-circle" aria-hidden="true"></i>
+                    Save Preferences
+                  </button>
 
-            <!-- DEF-013: Preferences have no save control -->
+                  <!-- save confirmation message -->
+                  <p id="notification-save-status" class="account-demo-note" role="status" aria-live="polite"></p>
+                </div>
+              </section>
 
-            <div class="notification-save-actions">
+              <!-- Security -->
 
-                <button
-                    type="button"
-                    id="notification-save-btn"
-                    class="account-button"
-                >
-                <i class="bi bi-check2-circle" aria-hidden="true"></i>
-                Save Preferences
-            </button>
-
-            <!-- save confirmation message -->
-             <p
-                id="notification-save-status"
-                class="account-demo-note"
-                role="status"
-                aria-live="polite">
-            </p>
-
-        </div>
-        </section>
-
-        <!-- Security -->
-
-        <section
-            class="account-panel"
-            id="panel-security">
-
-            <div class="account-panel-heading">
-
-                <div>
+              <section class="account-panel" id="panel-security">
+                <div class="account-panel-heading">
+                  <div>
                     <h2>Account Security</h2>
 
-                    <p>
-                        Manage your password
-                        and account access.
-                    </p>
-                </div>
+                    <p>Manage your password and account access.</p>
+                  </div>
 
-                <span class="account-panel-mark">
+                  <span class="account-panel-mark">
                     <i class="bi bi-shield-lock"></i>
-                </span>
-
-            </div>
-
-
-            <!-- Password form -->
-            <p class="account-required-note">Fields marked with an asterisk (*) are required.</p>
-            <form id="password-form" class="account-form account-password-form">
-                <div class="account-field form-group">
-                    <label for="current-password">Current Password <span class="required" aria-hidden="true">*</span></label>
-                    <div class="input-container">
-                        <input type="password" id="current-password" name="currentPassword"
-                            placeholder="Enter current password" autocomplete="current-password" required>
-                    </div>
+                  </span>
                 </div>
-                <div class="account-field form-group">
-                    <label for="new-account-password">New Password <span class="required" aria-hidden="true">*</span></label>
+
+                <!-- Password form -->
+                <p class="account-required-note">Fields marked with an asterisk (*) are required.</p>
+                <form id="password-form" class="account-form account-password-form">
+                  <div class="account-field form-group">
+                    <label for="current-password"
+                      >Current Password <span class="required" aria-hidden="true">*</span></label
+                    >
                     <div class="input-container">
-                        <input type="password" id="new-account-password" name="newPassword"
-                            placeholder="Enter new password" autocomplete="new-password"
-                            aria-describedby="account-password-requirements" required minlength="12">
+                      <input
+                        type="password"
+                        id="current-password"
+                        name="currentPassword"
+                        placeholder="Enter current password"
+                        autocomplete="current-password"
+                        required
+                      />
+                    </div>
+                  </div>
+                  <div class="account-field form-group">
+                    <label for="new-account-password"
+                      >New Password <span class="required" aria-hidden="true">*</span></label
+                    >
+                    <div class="input-container">
+                      <input
+                        type="password"
+                        id="new-account-password"
+                        name="newPassword"
+                        placeholder="Enter new password"
+                        autocomplete="new-password"
+                        aria-describedby="account-password-requirements"
+                        required
+                        minlength="12"
+                      />
                     </div>
                     <div id="account-password-requirements"></div>
-                </div>
-                <div class="account-field form-group">
-                    <label for="confirm-account-password">Confirm New Password <span class="required" aria-hidden="true">*</span></label>
+                  </div>
+                  <div class="account-field form-group">
+                    <label for="confirm-account-password"
+                      >Confirm New Password <span class="required" aria-hidden="true">*</span></label
+                    >
                     <div class="input-container">
-                        <input type="password" id="confirm-account-password" name="confirmPassword"
-                            placeholder="Confirm new password" autocomplete="new-password" required>
+                      <input
+                        type="password"
+                        id="confirm-account-password"
+                        name="confirmPassword"
+                        placeholder="Confirm new password"
+                        autocomplete="new-password"
+                        required
+                      />
                     </div>
+                  </div>
+                  <div id="password-update-status" class="status-message" role="status" aria-live="polite"></div>
+                  <button type="submit" id="password-update-btn" class="account-button">Update Password</button>
+                </form>
+                <!-- Logout -->
+                <div class="account-logout">
+                  <button type="button" id="logout-btn" class="account-button">
+                    <i class="bi bi-box-arrow-right"></i>
+                    Log Out
+                  </button>
+
+                  <p id="logout-status" role="status" aria-live="polite"></p>
                 </div>
-                <div id="password-update-status" class="status-message" role="status" aria-live="polite"></div>
-                <button type="submit" id="password-update-btn" class="account-button">Update Password</button>
-            </form>
-<!-- Logout -->
-<div class="account-logout">
-    <button
-        type="button"
-        id="logout-btn"
-        class="account-button">
-        <i class="bi bi-box-arrow-right"></i>
-        Log Out
-    </button>
-
-    <p
-        id="logout-status"
-        role="status"
-        aria-live="polite"></p>
-</div>
-
-            </section>
-
-         </div>
-
-        </div>
-    </section>
-
-    </div>
-
-     </main>
+              </section>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
 
     <!-- Shared Footer -->
     <div id="footer-container"></div>
@@ -644,6 +469,5 @@
     <script src="../js/form-validation.js"></script>
     <script src="../js/password-field.js"></script>
     <script src="../js/profile.js"></script>
-
-</body>
+  </body>
 </html>

@@ -222,9 +222,7 @@
       image.loading = "lazy";
 
       image.addEventListener("error", () => {
-        imageContainer.replaceChildren(
-          createFavoritePlaceholder(item.itemType),
-        );
+        imageContainer.replaceChildren(createFavoritePlaceholder(item.itemType));
       });
 
       imageContainer.appendChild(image);
@@ -252,8 +250,7 @@
 
     categoryTag.className = "favorite-category";
 
-    categoryTag.textContent =
-      item.itemType.charAt(0).toUpperCase() + item.itemType.slice(1);
+    categoryTag.textContent = item.itemType.charAt(0).toUpperCase() + item.itemType.slice(1);
 
     titleRow.append(title, categoryTag);
 
@@ -291,13 +288,9 @@
 
     removeButton.className = "remove-favorite-btn";
 
-    removeButton.innerHTML =
-      '<i class="bi bi-heartbreak" aria-hidden="true"></i> Remove Favorite';
+    removeButton.innerHTML = '<i class="bi bi-heartbreak" aria-hidden="true"></i> Remove Favorite';
 
-    removeButton.setAttribute(
-      "aria-label",
-      `Remove ${item.itemName} from favorites`,
-    );
+    removeButton.setAttribute("aria-label", `Remove ${item.itemName} from favorites`);
 
     removeButton.addEventListener("click", () => {
       removeFavorite(item.id, removeButton);
@@ -327,8 +320,7 @@
 
     button.disabled = true;
 
-    button.innerHTML =
-      '<i class="bi bi-arrow-repeat" aria-hidden="true"></i> Removing...';
+    button.innerHTML = '<i class="bi bi-arrow-repeat" aria-hidden="true"></i> Removing...';
 
     try {
       await favoritesAPI.removeFavorite(id);

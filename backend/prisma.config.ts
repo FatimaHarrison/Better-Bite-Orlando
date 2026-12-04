@@ -1,9 +1,7 @@
 import "dotenv/config";
 import { defineConfig } from "prisma/config";
 
-const databaseUrl = new URL(
-  `mysql://${process.env.DB_HOST || "localhost"}`
-);
+const databaseUrl = new URL(`mysql://${process.env.DB_HOST || "localhost"}`);
 
 databaseUrl.port = process.env.DB_PORT || "3306";
 databaseUrl.username = encodeURIComponent(process.env.DB_USER || "");

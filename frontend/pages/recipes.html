@@ -10,14 +10,8 @@
     <title>Healthy Recipes | Better Bite Orlando</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
-    />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" />
     <link rel="stylesheet" href="../css/bootstrap-custom.min.css" />
     <link rel="stylesheet" href="../css/theme.css" />
     <link rel="stylesheet" href="../css/navbar.css" />
@@ -28,12 +22,9 @@
 
     <!-- Website Favicons -->
     <link rel="icon" href="../favicon/favicon.ico" sizes="any" />
-    <link rel="icon" type="image/png" sizes="16x16"
-          href="../favicon/favicon-16x16.png" />
-    <link rel="icon" type="image/png" sizes="32x32"
-          href="../favicon/favicon-32x32.png" />
-    <link rel="apple-touch-icon" sizes="180x180"
-          href="../favicon/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="../favicon/favicon-16x16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicon/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-touch-icon.png" />
     <link rel="manifest" href="../favicon/site.webmanifest" />
   </head>
   <body>
@@ -42,17 +33,10 @@
       <section class="recipes-hero" aria-labelledby="recipes-heading">
         <div class="container-xl">
           <h1 id="recipes-heading">Healthy Recipes</h1>
-          <p>
-            Discover easy, nutritious recipes to cook at home with simple
-            ingredients.
-          </p>
+          <p>Discover easy, nutritious recipes to cook at home with simple ingredients.</p>
         </div>
       </section>
-      <form
-        id="recipe-search-form"
-        class="recipes-filters container-xl"
-        aria-label="Recipe search"
-      >
+      <form id="recipe-search-form" class="recipes-filters container-xl" aria-label="Recipe search">
         <!-- Recipe Category -->
         <fieldset>
           <legend>Recipe Category</legend>
@@ -61,33 +45,11 @@
               <i class="bi bi-grid" aria-hidden="true"></i>
               All Recipes
             </button>
-            <button
-              type="button"
-              data-category="main course"
-              aria-pressed="false"
-            >
-              Main Courses
-            </button>
-            <button
-              type="button"
-              data-category="side dish"
-              aria-pressed="false"
-            >
-              Side Dishes
-            </button>
-            <button
-              type="button"
-              data-category="breakfast"
-              aria-pressed="false"
-            >
-              Breakfast
-            </button>
-            <button type="button" data-category="salad" aria-pressed="false">
-              Salads
-            </button>
-            <button type="button" data-category="soup" aria-pressed="false">
-              Soups
-            </button>
+            <button type="button" data-category="main course" aria-pressed="false">Main Courses</button>
+            <button type="button" data-category="side dish" aria-pressed="false">Side Dishes</button>
+            <button type="button" data-category="breakfast" aria-pressed="false">Breakfast</button>
+            <button type="button" data-category="salad" aria-pressed="false">Salads</button>
+            <button type="button" data-category="soup" aria-pressed="false">Soups</button>
           </div>
         </fieldset>
 
@@ -95,21 +57,11 @@
         <fieldset>
           <legend>Dietary Preferences</legend>
           <div class="recipe-filter-options" id="diet-filters">
-            <button type="button" data-diet="vegetarian" aria-pressed="false">
-              Vegetarian
-            </button>
-            <button type="button" data-diet="vegan" aria-pressed="false">
-              Vegan
-            </button>
-            <button type="button" data-diet="gluten free" aria-pressed="false">
-              Gluten-Free
-            </button>
-            <button type="button" data-diet="low carb" aria-pressed="false">
-              Low Carb
-            </button>
-            <button type="button" data-diet="high protein" aria-pressed="false">
-              High Protein
-            </button>
+            <button type="button" data-diet="vegetarian" aria-pressed="false">Vegetarian</button>
+            <button type="button" data-diet="vegan" aria-pressed="false">Vegan</button>
+            <button type="button" data-diet="gluten free" aria-pressed="false">Gluten-Free</button>
+            <button type="button" data-diet="low carb" aria-pressed="false">Low Carb</button>
+            <button type="button" data-diet="high protein" aria-pressed="false">High Protein</button>
           </div>
         </fieldset>
 
@@ -117,12 +69,7 @@
         <div class="recipe-search-fields">
           <div class="recipe-search-field">
             <label for="recipe-search">Search Recipes</label>
-            <input
-              id="recipe-search"
-              type="search"
-              placeholder="e.g., chicken, pasta, broccoli"
-              autocomplete="off"
-            />
+            <input id="recipe-search" type="search" placeholder="e.g., chicken, pasta, broccoli" autocomplete="off" />
           </div>
 
           <div class="recipe-search-field">
@@ -136,28 +83,20 @@
             </select>
           </div>
 
-          <button
-            type="submit"
-            id="search-recipes"
-            class="recipe-search-button"
-          >
+          <button type="submit" id="search-recipes" class="recipe-search-button">
             Search
             <i class="bi bi-search" aria-hidden="true"></i>
           </button>
         </div>
 
         <div class="recipe-filter-actions">
-          <button type="button" class="clear-filters" id="clear-filters">
-            Clear Filters
-          </button>
+          <button type="button" class="clear-filters" id="clear-filters">Clear Filters</button>
         </div>
       </form>
       <div class="container-xl recipes-workspace">
         <section class="recipes-results" aria-labelledby="results-heading">
           <div class="recipes-toolbar">
-            <h2 id="results-heading">
-              Results (<span id="result-count">0</span>)
-            </h2>
+            <h2 id="results-heading">Results (<span id="result-count">0</span>)</h2>
             <label class="recipes-sort" for="recipe-sort">
               Sort by
               <select id="recipe-sort">
@@ -168,26 +107,13 @@
             </label>
           </div>
           <p id="recipes-status" role="status" aria-live="polite">
-            Select your preferences or enter a keyword, then click Search to
-            discover recipes.
+            Select your preferences or enter a keyword, then click Search to discover recipes.
           </p>
           <div class="recipes-grid" id="recipes-grid"></div>
-          <button type="button" id="load-more" class="load-more" hidden>
-            Load more recipes
-          </button>
+          <button type="button" id="load-more" class="load-more" hidden>Load more recipes</button>
         </section>
-        <aside
-          class="recipe-details"
-          id="recipe-details"
-          aria-label="Selected recipe"
-          hidden
-        >
-          <button
-            type="button"
-            class="detail-close"
-            id="detail-close"
-            aria-label="Close recipe details"
-          >
+        <aside class="recipe-details" id="recipe-details" aria-label="Selected recipe" hidden>
+          <button type="button" class="detail-close" id="detail-close" aria-label="Close recipe details">
             <i class="bi bi-x-lg"></i>
           </button>
           <img id="detail-image" alt="" src="" loading="lazy" />
@@ -230,21 +156,11 @@
                 Nutrition
               </button>
             </div>
-            <div
-              id="detail-panel"
-              role="tabpanel"
-              aria-labelledby="tab-ingredients"
-            ></div>
+            <div id="detail-panel" role="tabpanel" aria-labelledby="tab-ingredients"></div>
             <div class="detail-actions">
               <div id="recipe-detail-favorite"></div>
-              <a
-                id="recipe-source"
-                href="#"
-                target="_blank"
-                rel="noopener noreferrer"
-                hidden
-                >Full instructions
-                <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i
+              <a id="recipe-source" href="#" target="_blank" rel="noopener noreferrer" hidden
+                >Full instructions <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i
               ></a>
             </div>
             <p id="save-status" role="status" aria-live="polite"></p>

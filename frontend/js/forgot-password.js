@@ -38,14 +38,11 @@ document.addEventListener("DOMContentLoaded", () => {
     messages.show(status, "info", "Processing your request...");
 
     try {
-      const response = await fetch(
-        `${window.BBO_CONFIG.API_BASE_URL}/auth/forgot-password`,
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ email }),
-        },
-      );
+      const response = await fetch(`${window.BBO_CONFIG.API_BASE_URL}/auth/forgot-password`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email }),
+      });
       const result = await response.json().catch(() => null);
       if (!response.ok || result?.status !== "success") {
         messages.show(
@@ -53,7 +50,7 @@ document.addEventListener("DOMContentLoaded", () => {
           response.status === 429 ? "warning" : "error",
           response.status === 429
             ? "Too many requests. Please wait before trying again."
-            : "Unable to process your request. Please try again.",
+            : "Unable to process your request. Please try again."
         );
         return;
       }

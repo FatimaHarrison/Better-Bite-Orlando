@@ -28,15 +28,15 @@ Design rulebook!
   --bs-body-font-family: var(--bbo-font);
 
   /* Accessible text colors - WCAG AA */
---bbo-text-muted: #555555;
---bbo-orange-text: #A9470C;
---bbo-primary-hover-accessible: #416B32;
+  --bbo-text-muted: #555555;
+  --bbo-orange-text: #a9470c;
+  --bbo-primary-hover-accessible: #416b32;
 }
 
 /* Bootstrap Button Customization */
 
 .btn-primary {
-  --bs-btn-color:var(--bbo-white);
+  --bs-btn-color: var(--bbo-white);
   --bs-btn-bg: var(--bbo-primary);
   --bs-btn-border-color: var(--bbo-primary);
 

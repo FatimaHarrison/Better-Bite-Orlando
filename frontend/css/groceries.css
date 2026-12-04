@@ -13,8 +13,7 @@
   padding: 40px 0 25px;
 
   background-image:
-    linear-gradient(rgba(244, 236, 229, 0.75), rgba(244, 236, 229, 0.75)),
-    url("../images/grocery-hero.jpg");
+    linear-gradient(rgba(244, 236, 229, 0.75), rgba(244, 236, 229, 0.75)), url("../images/grocery-hero.jpg");
 
   background-size: cover;
   background-position: center;
@@ -140,26 +139,25 @@
 
 /* Selected grocery category colors */
 
-
 .category-btn[data-category="groceries"].active {
-    background-color: #E1F1DC;
-    color: #356B35;
+  background-color: #e1f1dc;
+  color: #356b35;
 }
 
 .category-btn[data-category="farmers-markets"].active {
-    background-color: #FFF0DC;
-    color: #99550D;
+  background-color: #fff0dc;
+  color: #99550d;
 }
 
 .category-btn[data-category="food-pantries"].active {
-    background-color: #F0E7F8;
-    color: #7945A6;
+  background-color: #f0e7f8;
+  color: #7945a6;
 }
 
 /* Default All category */
 .category-btn[data-category="all"].active {
-    background-color: var(--bbo-primary);
-    color: var(--bbo-white);
+  background-color: var(--bbo-primary);
+  color: var(--bbo-white);
 }
 
 .category-btn:focus-visible {
@@ -169,8 +167,8 @@
 /* results section */
 
 .grocery-results {
-    padding-top: 25px;
-    margin-bottom: 35px;
+  padding-top: 25px;
+  margin-bottom: 35px;
 }
 
 .results-header {
@@ -302,64 +300,63 @@
 /* Individual grocery card */
 
 .grocery-result-card {
-    width: 100%;
-    display: block;
-    padding: 18px;
+  width: 100%;
+  display: block;
+  padding: 18px;
 
-    border: 1px solid #d9e3d6;
-    border-radius: 14px;
+  border: 1px solid #d9e3d6;
+  border-radius: 14px;
 
-    text-align: left;
-    cursor: pointer;
+  text-align: left;
+  cursor: pointer;
 
-    transition:
-        border-color 0.2s ease,
-        box-shadow 0.2s ease,
-        transform 0.2s ease;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
 }
-
 
 /* Grocery result category colors */
 
 /* Grocery Stores */
 .grocery-result-card.category-grocery {
-    background-color: #F1F8EF;
-    border-color: #D3E8CF;
+  background-color: #f1f8ef;
+  border-color: #d3e8cf;
 }
 
 /* Farmers Markets */
 .grocery-result-card.category-farmers {
-    background-color: #FFF7ED;
-    border-color: #F2DFC7;
+  background-color: #fff7ed;
+  border-color: #f2dfc7;
 }
 
 /* Food Pantries */
 .grocery-result-card.category-pantry {
-    background-color: #F8F2FC;
-    border-color: #E6D9F0;
+  background-color: #f8f2fc;
+  border-color: #e6d9f0;
 }
 
 /* Category-specific icons */
 .category-grocery .grocery-card-icon {
-    background-color: #DDEFD8;
-    color: #356B35;
+  background-color: #ddefd8;
+  color: #356b35;
 }
 
 .category-farmers .grocery-card-icon {
-    background-color: #FFE4C2;
-    color: #B96A19;
+  background-color: #ffe4c2;
+  color: #b96a19;
 }
 
 .category-pantry .grocery-card-icon {
-    background-color: #EADCF5;
-    color: #7945A6;
+  background-color: #eadcf5;
+  color: #7945a6;
 }
 
 /* Hover effect */
 .grocery-result-card:hover {
-    border-color: var(--bbo-primary);
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
-    transform: translateY(-2px);
+  border-color: var(--bbo-primary);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  transform: translateY(-2px);
 }
 
 /* Keyboard accessibility */
@@ -457,18 +454,18 @@
 /* Website unavailable message */
 
 .grocery-website-unavailable {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    width: 100%;
-    margin: 8px 0 0;
-    color: #666;
-    font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  margin: 8px 0 0;
+  color: #666;
+  font-size: 13px;
 }
 
 .grocery-website-unavailable i {
-    color: var(--bbo-primary);
-    font-size: 15px;
+  color: var(--bbo-primary);
+  font-size: 15px;
 }
 
 /* Responsive adjustments */
@@ -884,61 +881,60 @@
   color: white !important;
 }
 
-
 /* Food Pantry details modal */
 
 .grocery-modal-details.category-pantry .grocery-modal-image {
-    background-color: #EADCF5;
-    color: #7945A6;
+  background-color: #eadcf5;
+  color: #7945a6;
 }
 
 .grocery-modal-details.category-pantry .grocery-modal-badge {
-    background-color: #EADCF5;
-    color: #7945A6;
+  background-color: #eadcf5;
+  color: #7945a6;
 }
 
 .grocery-modal-details.category-pantry .grocery-modal-hours {
-    background-color: #F8F2FC;
+  background-color: #f8f2fc;
 }
 
 /* Farmers Market details modal */
 
 .grocery-modal-details.category-farmers .grocery-modal-image {
-    background-color: #FFE4C2;
-    color: #B96A19;
+  background-color: #ffe4c2;
+  color: #b96a19;
 }
 
 .grocery-modal-details.category-farmers .grocery-modal-badge {
-    background-color: #FFE4C2;
-    color: #99550D;
+  background-color: #ffe4c2;
+  color: #99550d;
 }
 
 .grocery-modal-details.category-farmers .grocery-modal-hours {
-    background-color: #FFF7ED;
+  background-color: #fff7ed;
 }
 
 /* Grocery card and favorite button layout */
 
 .grocery-result-row {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .grocery-result-row .grocery-result-card {
-    grid-area: 1 / 1;
-    min-width: 0;
+  grid-area: 1 / 1;
+  min-width: 0;
 }
 
 .grocery-result-row:has(> .favorite-button) .grocery-result-card {
-    padding-right: 65px;
+  padding-right: 65px;
 }
 
 .grocery-result-row > .favorite-button {
-    grid-area: 1 / 1;
-    justify-self: end;
-    align-self: center;
-    margin-right: 15px;
-    z-index: 1;
+  grid-area: 1 / 1;
+  justify-self: end;
+  align-self: center;
+  margin-right: 15px;
+  z-index: 1;
 }
 
 /* ========================================
@@ -946,53 +942,51 @@
 ======================================== */
 
 @media (max-width: 991.98px) {
+  /* Allow grocery results to scroll naturally */
+  #grocery-results-list {
+    max-height: none;
+    overflow-y: visible;
+    padding-right: 0;
+  }
 
-    /* Allow grocery results to scroll naturally */
-    #grocery-results-list {
-        max-height: none;
-        overflow-y: visible;
-        padding-right: 0;
-    }
+  /* Spacing between map and results */
+  .grocery-results .row {
+    row-gap: 24px;
+  }
 
-    /* Spacing between map and results */
-    .grocery-results .row {
-        row-gap: 24px;
-    }
-
-    /* Mobile map appearance */
-    .grocery-map {
-        width: 100%;
-        height: 350px;
-        border-radius: 14px;
-    }
+  /* Mobile map appearance */
+  .grocery-map {
+    width: 100%;
+    height: 350px;
+    border-radius: 14px;
+  }
 }
-
 
 /* ========================================
    MOBILE GROCERY LOAD MORE
 ======================================== */
 
 .grocery-page-status {
-    text-align: center;
-    margin-top: 20px;
-    margin-bottom: 10px;
-    font-size: 13px;
-    color: #666;
+  text-align: center;
+  margin-top: 20px;
+  margin-bottom: 10px;
+  font-size: 13px;
+  color: #666;
 }
 
 .grocery-load-more {
-    display: block;
-    margin: 12px auto 20px;
-    padding: 12px 30px;
-    border-radius: 10px;
-    font-size: 14px;
-    font-weight: 600;
+  display: block;
+  margin: 12px auto 20px;
+  padding: 12px 30px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
 }
 
 /* Keep hidden elements hidden */
 .grocery-load-more[hidden],
 .grocery-page-status[hidden] {
-    display: none;
+  display: none;
 }
 
 /* ========================================
@@ -1000,67 +994,67 @@
 ======================================== */
 
 .back-to-top {
-    position: fixed;
-    bottom: 25px;
-    right: 20px;
+  position: fixed;
+  bottom: 25px;
+  right: 20px;
 
-    width: 48px;
-    height: 48px;
+  width: 48px;
+  height: 48px;
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
-    /* Better Bite colors */
-    background-color: #315A29;
-    color: var(--bbo-white);
-    border: 2px solid #fbfafa;
+  /* Better Bite colors */
+  background-color: #315a29;
+  color: var(--bbo-white);
+  border: 2px solid #fbfafa;
 
-    border-radius: 50%;
-    font-size: 22px;
+  border-radius: 50%;
+  font-size: 22px;
 
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
 
-    cursor: pointer;
-    z-index: 1000;
+  cursor: pointer;
+  z-index: 1000;
 
-    /* Hidden by default */
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(12px);
+  /* Hidden by default */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
 
-    transition:
-        opacity 0.25s ease,
-        transform 0.25s ease,
-        visibility 0.25s ease,
-        background-color 0.25s ease;
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease,
+    visibility 0.25s ease,
+    background-color 0.25s ease;
 }
 
 /* Show when scrolling */
 .back-to-top.show {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0);
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
 }
 
 /* Hover effect */
 .back-to-top:hover {
-    background-color: #A9470C;
-    color: #FFFFFF;
-    border-color: #A9470C;
+  background-color: #a9470c;
+  color: #ffffff;
+  border-color: #a9470c;
 
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
 }
 
 /* Click effect */
 .back-to-top.show:active {
-    transform: translateY(0) scale(0.94);
+  transform: translateY(0) scale(0.94);
 }
 
 /* Keyboard accessibility */
 .back-to-top:focus-visible {
-    outline: 3px solid #E88A24;
-    outline-offset: 3px;
+  outline: 3px solid #e88a24;
+  outline-offset: 3px;
 }
 
 /* ========================================
@@ -1068,181 +1062,172 @@
 ======================================== */
 
 .grocery-modal-hours h4 {
-    font-size: 15px;
-    font-weight: 700;
-    color: var(--bbo-primary);
-    margin-bottom: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--bbo-primary);
+  margin-bottom: 12px;
 }
 
 .grocery-hours-list {
-    display: grid;
-    grid-template-columns: minmax(85px, max-content) 1fr;
-    gap: 9px 24px;
-    align-items: baseline;
-    margin: 0;
-    padding: 0;
-    font-size: 14px;
+  display: grid;
+  grid-template-columns: minmax(85px, max-content) 1fr;
+  gap: 9px 24px;
+  align-items: baseline;
+  margin: 0;
+  padding: 0;
+  font-size: 14px;
 }
 
 .grocery-hours-list dt {
-    font-weight: 600;
-    color: var(--bbo-text-dark);
+  font-weight: 600;
+  color: var(--bbo-text-dark);
 }
 
 .grocery-hours-list dd {
-    margin: 0;
-    color: #536052;
-    text-align: left;
-    overflow-wrap: anywhere;
+  margin: 0;
+  color: #536052;
+  text-align: left;
+  overflow-wrap: anywhere;
 }
 
 /* Match restaurant card hours */
 .grocery-card-hours {
-    font-size: 12px;
-    line-height: 1.5;
-    color: #657064;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #657064;
 }
 
 .grocery-modal-hours {
-    margin-bottom: 18px;
+  margin-bottom: 18px;
 }
 
 .grocery-directions-container {
-    margin-top: 0;
+  margin-top: 0;
 }
-
 
 /* Standardized transportation buttons */
 .grocery-directions-buttons a {
-    background-color: var(--bbo-primary);
-    border: 1px solid var(--bbo-primary);
-    color: white !important;
+  background-color: var(--bbo-primary);
+  border: 1px solid var(--bbo-primary);
+  color: white !important;
 
-    padding: 10px 16px;
-    border-radius: 8px;
-    font-size: 13px;
-    font-weight: 600;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
 }
 
 .grocery-directions-buttons a:hover {
-    background-color: #294d28;
-    border-color: #294d28;
-    color: white !important;
+  background-color: #294d28;
+  border-color: #294d28;
+  color: white !important;
 }
-
 
 /* Standardized details modal header */
 
 .grocery-details-modal .modal-header {
-    background-color: #f7fbf5;
-    border-bottom: 1px solid #d9e6d3;
-    padding: 18px 24px;
+  background-color: #f7fbf5;
+  border-bottom: 1px solid #d9e6d3;
+  padding: 18px 24px;
 }
 
 .grocery-details-modal .modal-title {
-    color: var(--bbo-primary);
-    font-size: 20px;
-    font-weight: 700;
+  color: var(--bbo-primary);
+  font-size: 20px;
+  font-weight: 700;
 }
 
 .grocery-modal-image {
-    height: 100px;
-    margin-bottom: 15px;
+  height: 100px;
+  margin-bottom: 15px;
 }
 
 .grocery-modal-image i {
-    font-size: 48px;
+  font-size: 48px;
 }
 
 .grocery-modal-heading {
-    justify-content: flex-start;
-    margin-bottom: 15px;
+  justify-content: flex-start;
+  margin-bottom: 15px;
 }
-
-
 
 /* Standardized direction buttons */
 
 .grocery-directions-buttons {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
 .grocery-directions-buttons a {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 
-    width: 88px;
-    height: 44px;
-    padding: 0;
-    gap: 6px;
+  width: 88px;
+  height: 44px;
+  padding: 0;
+  gap: 6px;
 
-    background-color: var(--bbo-primary);
-    border: 1px solid var(--bbo-primary);
-    color: white !important;
+  background-color: var(--bbo-primary);
+  border: 1px solid var(--bbo-primary);
+  color: white !important;
 
-    border-radius: 8px;
-    font-size: 13px;
-    font-weight: 600;
-    line-height: 1.5;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
 }
 
 .grocery-directions-buttons a i {
-    font-size: 14px;
+  font-size: 14px;
 }
 
 /* View full details inside grocery map popup */
 
 .grocery-popup-details {
-    margin-top: 12px;
-    padding: 8px 12px;
+  margin-top: 12px;
+  padding: 8px 12px;
 
-    border: 1px solid var(--bbo-primary);
-    border-radius: 7px;
+  border: 1px solid var(--bbo-primary);
+  border-radius: 7px;
 
-    background-color: white;
-    color: var(--bbo-primary);
+  background-color: white;
+  color: var(--bbo-primary);
 
-    font-family: var(--bbo-font);
-    font-size: 12px;
-    font-weight: 600;
+  font-family: var(--bbo-font);
+  font-size: 12px;
+  font-weight: 600;
 
-    cursor: pointer;
+  cursor: pointer;
 }
 
 .grocery-popup-details:hover {
-    background-color: #edf4e9;
+  background-color: #edf4e9;
 }
 
 .grocery-popup-details:focus-visible {
-    outline: 3px solid var(--bbo-primary);
-    outline-offset: 2px;
+  outline: 3px solid var(--bbo-primary);
+  outline-offset: 2px;
 }
-
-
 
 /* Mobile adjustments */
 @media (max-width: 575.98px) {
-    .back-to-top {
-        bottom: 35px;
-        right: 20px;
+  .back-to-top {
+    bottom: 35px;
+    right: 20px;
 
-        width: 46px;
-        height: 46px;
-    }
+    width: 46px;
+    height: 46px;
+  }
 }
 
 /* Reduced motion accessibility */
 @media (prefers-reduced-motion: reduce) {
-    .back-to-top {
-        transition: none;
-    }
+  .back-to-top {
+    transition: none;
+  }
 }
-
-
-
 
 /* Mobile responsiveness */
 

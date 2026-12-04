@@ -48,10 +48,11 @@
 .form-field-error {
   margin: 6px 0 0;
   color: #b42318;
-  font-size: .875rem;
+  font-size: 0.875rem;
   line-height: 1.5;
 }
-.form-field-error[hidden], .password-match:empty {
+.form-field-error[hidden],
+.password-match:empty {
   display: none;
 }
 .password-requirements {
@@ -61,7 +62,7 @@
   border-radius: 8px;
   background: #f6f9f2;
   color: var(--bbo-text-dark);
-  font-size: .875rem;
+  font-size: 0.875rem;
   line-height: 1.5;
 }
 .password-requirements ul {
@@ -75,6 +76,14 @@
   gap: 8px;
   margin-top: 5px;
 }
-.password-requirements li i { flex-shrink: 0; }
-.password-requirements .is-met, .password-match { color: #285a32; }
-.password-match { font-size: .875rem; margin: 6px 0 0; }
+.password-requirements li i {
+  flex-shrink: 0;
+}
+.password-requirements .is-met,
+.password-match {
+  color: #285a32;
+}
+.password-match {
+  font-size: 0.875rem;
+  margin: 6px 0 0;
+}

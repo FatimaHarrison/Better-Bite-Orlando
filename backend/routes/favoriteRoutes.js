@@ -1,10 +1,5 @@
 import express from "express";
-import {
-        getFavorites,
-        getFavoriteById,
-        createFavorite,
-        deleteFavorite,
-} from "../controllers/favoriteController.js";
+import { getFavorites, getFavoriteById, createFavorite, deleteFavorite } from "../controllers/favoriteController.js";
 import requireAuth from "../middleware/authMiddleware.js";
 
 const router = express.Router();

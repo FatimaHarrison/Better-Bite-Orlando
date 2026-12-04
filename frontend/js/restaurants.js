@@ -3,20 +3,14 @@
 // API
 const RESTAURANT_API_URL = `${window.BBO_CONFIG.API_BASE_URL}/places/restaurants`;
 
-const restaurantFavorites =
-  window.BBOFavoriteButtons.createController("restaurant");
-
+const restaurantFavorites = window.BBOFavoriteButtons.createController("restaurant");
 
 // Restaurant details panel
 const detailsContent = document.getElementById("detailsContent");
 
-const restaurantModalElement = document.getElementById(
-  "restaurantDetailsModal",
-);
+const restaurantModalElement = document.getElementById("restaurantDetailsModal");
 
-const restaurantModalLabel = document.getElementById(
-  "restaurantDetailsModalLabel",
-);
+const restaurantModalLabel = document.getElementById("restaurantDetailsModalLabel");
 
 // Track selected restaurant
 let selectedRestaurant = null;
@@ -45,9 +39,7 @@ function getRestaurantDirectionsUrl(restaurant, mode = "driving") {
     lon >= -180 &&
     lon <= 180;
 
-  const destination = hasCoordinates
-    ? `${lat},${lon}`
-    : `${restaurant.name || ""}, ${restaurant.address || ""}`;
+  const destination = hasCoordinates ? `${lat},${lon}` : `${restaurant.name || ""}, ${restaurant.address || ""}`;
 
   mapsUrl.searchParams.set("destination", destination);
   mapsUrl.searchParams.set("travelmode", mode);
@@ -62,8 +54,7 @@ function initializeRestaurantMap() {
   // OpenStreetMap tiles
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 19,
-    attribution:
-      '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
   }).addTo(restaurantMap);
 
   restaurantMarkers = L.featureGroup().addTo(restaurantMap);
@@ -190,12 +181,7 @@ function updateRestaurantMap(restaurants) {
 }
 
 // Retrieve healthy restaurant search results
-async function fetchRestaurants(
-  zip,
-  maxDistance = 10,
-  conditions = [],
-  cuisine = "",
-) {
+async function fetchRestaurants(zip, maxDistance = 10, conditions = [], cuisine = "") {
   const params = new URLSearchParams({
     location: zip,
     maxDistance: String(maxDistance),
@@ -249,14 +235,10 @@ const emptyMessage = document.getElementById("emptyMessage");
 
 const allRestaurantsBtn = document.getElementById("allRestaurantsBtn");
 
-const dietaryCheckboxes = document.querySelectorAll(
-  ".diet-options input[type='checkbox']",
-);
+const dietaryCheckboxes = document.querySelectorAll(".diet-options input[type='checkbox']");
 
 function syncDietarySelection() {
-  const hasSelectedDiet = Array.from(dietaryCheckboxes).some(
-    (checkbox) => checkbox.checked,
-  );
+  const hasSelectedDiet = Array.from(dietaryCheckboxes).some((checkbox) => checkbox.checked);
 
   const isAllSelected = !hasSelectedDiet;
 
@@ -295,11 +277,7 @@ function sortRestaurantResults(restaurants) {
     const getDistance = (restaurant) => {
       const distance = restaurant.distanceMiles;
 
-      return distance != null &&
-        distance !== "" &&
-        Number.isFinite(Number(distance))
-        ? Number(distance)
-        : Infinity;
+      return distance != null && distance !== "" && Number.isFinite(Number(distance)) ? Number(distance) : Infinity;
     };
 
     sorted.sort((a, b) => getDistance(a) - getDistance(b));
@@ -333,19 +311,14 @@ const RESTAURANT_DIETARY_LABELS = [
 ];
 
 function getRestaurantDietaryLabels(restaurant) {
-  const categories = Array.isArray(restaurant.dietaryOptions)
-    ? restaurant.dietaryOptions
-    : [];
+  const categories = Array.isArray(restaurant.dietaryOptions) ? restaurant.dietaryOptions : [];
 
   const listed = new Set(
-    categories
-      .filter((category) => typeof category === "string")
-      .map((category) => category.toLowerCase().trim()),
+    categories.filter((category) => typeof category === "string").map((category) => category.toLowerCase().trim())
   );
 
   return RESTAURANT_DIETARY_LABELS.filter(
-    ({ value }) =>
-      listed.has(value) || (value === "vegan" && listed.has("vegan.only")),
+    ({ value }) => listed.has(value) || (value === "vegan" && listed.has("vegan.only"))
   );
 }
 
@@ -398,22 +371,14 @@ function formatRestaurantTime(time) {
     return "12 AM";
   }
 
-  if (
-    !Number.isInteger(hour) ||
-    !Number.isInteger(minute) ||
-    hour < 0 ||
-    hour > 23 ||
-    minute < 0 ||
-    minute > 59
-  ) {
+  if (!Number.isInteger(hour) || !Number.isInteger(minute) || hour < 0 || hour > 23 || minute < 0 || minute > 59) {
     return time;
   }
 
   const period = hour >= 12 ? "PM" : "AM";
   const formattedHour = hour % 12 || 12;
 
-  const formattedMinute =
-    minute === 0 ? "" : `:${String(minute).padStart(2, "0")}`;
+  const formattedMinute = minute === 0 ? "" : `:${String(minute).padStart(2, "0")}`;
 
   return `${formattedHour}${formattedMinute} ${period}`;
 }
@@ -448,9 +413,7 @@ function formatRestaurantHours(openingHours) {
     .map((part) => part.trim())
     .filter(Boolean)
     .map((part) => {
-      const match = part.match(
-        /^(.+?)\s+(\d{1,2}:\d{2})\s*-\s*(\d{1,2}:\d{2})$/,
-      );
+      const match = part.match(/^(.+?)\s+(\d{1,2}:\d{2})\s*-\s*(\d{1,2}:\d{2})$/);
 
       // save format in case losing information
       if (!match) {
@@ -460,9 +423,7 @@ function formatRestaurantHours(openingHours) {
         };
       }
 
-      const days = match[1]
-        .replace(/\b(Mo|Tu|We|Th|Fr|Sa|Su)\b/g, (day) => dayNames[day])
-        .replace(/\s*-\s*/g, "–");
+      const days = match[1].replace(/\b(Mo|Tu|We|Th|Fr|Sa|Su)\b/g, (day) => dayNames[day]).replace(/\s*-\s*/g, "–");
 
       const start = formatRestaurantTime(match[2]);
       const end = formatRestaurantTime(match[3]);
@@ -474,15 +435,10 @@ function formatRestaurantHours(openingHours) {
     });
 }
 
-function buildNoRestaurantsMessage({
-  zip,
-  maxDistance,
-  selectedDiets,
-  selectedCuisine,
-}) {
-  const selectedLabels = RESTAURANT_DIETARY_LABELS.filter((item) =>
-    selectedDiets.includes(item.value),
-  ).map((item) => item.label);
+function buildNoRestaurantsMessage({ zip, maxDistance, selectedDiets, selectedCuisine }) {
+  const selectedLabels = RESTAURANT_DIETARY_LABELS.filter((item) => selectedDiets.includes(item.value)).map(
+    (item) => item.label
+  );
 
   const dietaryDescription = selectedLabels.length
     ? ` tagged for ${new Intl.ListFormat("en", {
@@ -522,8 +478,7 @@ function showRestaurantDetails(restaurant) {
   const address = formatRestaurantAddress(restaurant);
 
   const distance =
-    restaurant.distanceMiles != null &&
-    Number.isFinite(Number(restaurant.distanceMiles))
+    restaurant.distanceMiles != null && Number.isFinite(Number(restaurant.distanceMiles))
       ? `${Number(restaurant.distanceMiles).toFixed(1)} miles away`
       : "Distance unavailable";
 
@@ -648,17 +603,12 @@ function showRestaurantDetails(restaurant) {
       const rawWebsite = String(restaurant.website).trim();
 
       // Add HTTPS if the website has no protocol
-      const websiteUrl = /^https?:\/\//i.test(rawWebsite)
-        ? rawWebsite
-        : `https://${rawWebsite}`;
+      const websiteUrl = /^https?:\/\//i.test(rawWebsite) ? rawWebsite : `https://${rawWebsite}`;
 
       const url = new URL(websiteUrl);
 
       // Only allow valid HTTP and HTTPS websites
-      if (
-        ["https:", "http:"].includes(url.protocol) &&
-        url.hostname.includes(".")
-      ) {
+      if (["https:", "http:"].includes(url.protocol) && url.hostname.includes(".")) {
         const website = document.createElement("a");
 
         website.href = url.href;
@@ -686,12 +636,7 @@ function showRestaurantDetails(restaurant) {
     icon.className = "bi bi-info-circle";
     icon.setAttribute("aria-hidden", "true");
 
-    message.append(
-      icon,
-      document.createTextNode(
-        "Website information is not available for this location.",
-      ),
-    );
+    message.append(icon, document.createTextNode("Website information is not available for this location."));
 
     actions.appendChild(message);
   }
@@ -708,9 +653,7 @@ function showRestaurantDetails(restaurant) {
 
   detailsContent.appendChild(details);
 
-  const restaurantModal = bootstrap.Modal.getOrCreateInstance(
-    restaurantModalElement,
-  );
+  const restaurantModal = bootstrap.Modal.getOrCreateInstance(restaurantModalElement);
 
   restaurantModal.show();
 }
@@ -719,11 +662,7 @@ function showRestaurantDetails(restaurant) {
 
 // favorite records
 function getRestaurantFavoriteItem(restaurant) {
-
-  if (
-      restaurant.id == null ||
-      String(restaurant.id).trim() === ""
-  ) {
+  if (restaurant.id == null || String(restaurant.id).trim() === "") {
     return null;
   }
 
@@ -736,17 +675,13 @@ function getRestaurantFavoriteItem(restaurant) {
 
     itemName: restaurant.name || "Unnamed Location",
 
-    address: typeof restaurant.address === "string"
-      ? restaurant.address
-      : null,
+    address: typeof restaurant.address === "string" ? restaurant.address : null,
 
     latitude: restaurant.latitude ?? null,
 
     longitude: restaurant.longitude ?? null,
   };
 }
-
-
 
 // Display restaurant cards from API results
 function renderRestaurants(restaurants, searchContext) {
@@ -765,9 +700,7 @@ function renderRestaurants(restaurants, searchContext) {
   const dietaryNote = document.getElementById("restaurantDietaryNote");
 
   if (dietaryNote) {
-    dietaryNote.hidden = !restaurants.some(
-      (restaurant) => getRestaurantDietaryLabels(restaurant).length > 0,
-    );
+    dietaryNote.hidden = !restaurants.some((restaurant) => getRestaurantDietaryLabels(restaurant).length > 0);
   }
 
   restaurants.forEach((restaurant) => {
@@ -827,9 +760,7 @@ function renderRestaurants(restaurants, searchContext) {
 
     const hoursSummary = firstSchedule
       ? `${firstSchedule.days}: ${firstSchedule.time}` +
-        (formattedHours.length > 1
-          ? ` · +${formattedHours.length - 1} more`
-          : "")
+        (formattedHours.length > 1 ? ` · +${formattedHours.length - 1} more` : "")
       : "Hours unavailable";
 
     hours.append(clock, document.createTextNode(` ${hoursSummary}`));
@@ -877,107 +808,92 @@ function renderRestaurants(restaurants, searchContext) {
     const favoriteItem = getRestaurantFavoriteItem(restaurant);
 
     if (favoriteItem) {
+      const favoriteButton = restaurantFavorites.createButton(favoriteItem);
 
-      const favoriteButton =
-        restaurantFavorites.createButton(favoriteItem);
-
-        row.appendChild(favoriteButton);
+      row.appendChild(favoriteButton);
     }
 
     restaurantGrid.appendChild(row);
   });
 }
 
-
 // Open a saved restaurant from My Favorites
 async function loadRestaurantFromFavorite() {
+  const params = new URLSearchParams(window.location.search);
 
-    const params = new URLSearchParams(window.location.search);
+  const favoriteId = params.get("favoriteId");
 
-    const favoriteId = params.get("favoriteId");
+  if (!favoriteId) return;
 
-    if (!favoriteId) return;
+  searchBtn.disabled = true;
+  restaurantSort.disabled = true;
 
-    searchBtn.disabled = true;
-    restaurantSort.disabled = true;
+  restaurantGrid.textContent = "Loading saved restaurant...";
+  emptyMessage.hidden = true;
 
-    restaurantGrid.textContent = "Loading saved restaurant...";
-    emptyMessage.hidden = true;
+  try {
+    const favorite = await BBOFavorites.getFavoriteById(favoriteId);
 
-    try {
-
-        const favorite =
-            await BBOFavorites.getFavoriteById(favoriteId);
-
-        if (!favorite || favorite.itemType !== "restaurant") {
-            throw new Error("Invalid restaurant favorite.");
-        }
-
-        // Reconstruct the restaurant from saved database information
-        const restaurant = {
-            id: favorite.externalItemId,
-
-            name: favorite.itemName,
-
-            address: favorite.address,
-
-            latitude: favorite.latitude,
-
-            longitude: favorite.longitude,
-
-            distanceMiles: null,
-
-            openingHours: null,
-
-            website: null,
-
-            dietaryOptions: []
-        };
-
-        // Load saved favorite states
-        await restaurantFavorites.load();
-
-        // Store the selected restaurant
-        latestRestaurantResults = [restaurant];
-
-        selectedRestaurant = restaurant;
-
-        latestRestaurantSearchContext = null;
-
-        // Render the saved restaurant
-        renderRestaurants(latestRestaurantResults, null);
-
-        // Display the restaurant on the map
-        updateRestaurantMap(latestRestaurantResults);
-
-        // Automatically open restaurant details
-        showRestaurantDetails(restaurant);
-
-    } catch (error) {
-
-        if (error.status === 401) {
-
-            window.location.href = "login.html";
-            return;
-        }
-
-        console.error("Unable to open favorite:", error);
-
-        restaurantGrid.textContent =
-            "Unable to open the saved restaurant.";
-
-        resultCount.textContent = "0";
-
-        window.BBOToast?.error(
-            "Unable to open favorite",
-            error.message || "Please try again."
-        );
-
-    } finally {
-
-        searchBtn.disabled = false;
-        restaurantSort.disabled = false;
+    if (!favorite || favorite.itemType !== "restaurant") {
+      throw new Error("Invalid restaurant favorite.");
     }
+
+    // Reconstruct the restaurant from saved database information
+    const restaurant = {
+      id: favorite.externalItemId,
+
+      name: favorite.itemName,
+
+      address: favorite.address,
+
+      latitude: favorite.latitude,
+
+      longitude: favorite.longitude,
+
+      distanceMiles: null,
+
+      openingHours: null,
+
+      website: null,
+
+      dietaryOptions: [],
+    };
+
+    // Load saved favorite states
+    await restaurantFavorites.load();
+
+    // Store the selected restaurant
+    latestRestaurantResults = [restaurant];
+
+    selectedRestaurant = restaurant;
+
+    latestRestaurantSearchContext = null;
+
+    // Render the saved restaurant
+    renderRestaurants(latestRestaurantResults, null);
+
+    // Display the restaurant on the map
+    updateRestaurantMap(latestRestaurantResults);
+
+    // Automatically open restaurant details
+    showRestaurantDetails(restaurant);
+  } catch (error) {
+    if (error.status === 401) {
+      window.location.href = "login.html";
+      return;
+    }
+
+    console.error("Unable to open favorite:", error);
+
+    restaurantGrid.textContent = "Unable to open the saved restaurant.";
+
+    resultCount.textContent = "0";
+
+    window.BBOToast?.error("Unable to open favorite", error.message || "Please try again.");
+  } finally {
+    searchBtn.disabled = false;
+    restaurantSort.disabled = false;
+  }
 }
 
 // Search restaurants using the deployed backend
@@ -991,12 +907,12 @@ async function searchRestaurants() {
   const selectedCuisine = cuisineInput.value;
 
   // get selected dietary preferences
-  const selectedDiets = Array.from(
-    document.querySelectorAll(".diet-options input:checked"),
-  ).map((input) => input.value);
+  const selectedDiets = Array.from(document.querySelectorAll(".diet-options input:checked")).map(
+    (input) => input.value
+  );
 
   const unsupportedDiets = selectedDiets.filter(
-    (diet) => !["vegetarian", "vegan", "gluten_free", "organic"].includes(diet),
+    (diet) => !["vegetarian", "vegan", "gluten_free", "organic"].includes(diet)
   );
 
   if (unsupportedDiets.length > 0) {
@@ -1035,12 +951,7 @@ async function searchRestaurants() {
       dietaryNote.hidden = true;
     }
 
-    const restaurants = await fetchRestaurants(
-      zip,
-      maxDistance,
-      selectedDiets,
-      selectedCuisine,
-    );
+    const restaurants = await fetchRestaurants(zip, maxDistance, selectedDiets, selectedCuisine);
 
     latestRestaurantResults = restaurants;
 
@@ -1051,7 +962,7 @@ async function searchRestaurants() {
       selectedCuisine,
     };
 
-    if (latestRestaurantResults.length > 0 ) {
+    if (latestRestaurantResults.length > 0) {
       await restaurantFavorites.load();
     }
 
@@ -1060,7 +971,6 @@ async function searchRestaurants() {
     renderRestaurants(sortedRestaurants, latestRestaurantSearchContext);
 
     updateRestaurantMap(sortedRestaurants);
-
   } catch (error) {
     console.error("Restaurant search failed:", error);
 
@@ -1080,14 +990,11 @@ async function searchRestaurants() {
 // Retrieve the signed-in user's saved ZIP code and dietary preferences
 async function loadUserZipCode() {
   try {
-    const response = await fetch(
-      `${window.BBO_CONFIG.API_BASE_URL}/auth/profile`,
-      {
-        method: "GET",
-        credentials: "include",
-        cache: "no-store",
-      },
-    );
+    const response = await fetch(`${window.BBO_CONFIG.API_BASE_URL}/auth/profile`, {
+      method: "GET",
+      credentials: "include",
+      cache: "no-store",
+    });
 
     // Guest user or expired session
     if (!response.ok) {

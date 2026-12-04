@@ -1,14 +1,9 @@
 import prisma from "../lib/prisma.js";
 
 const VALID_ITEM_TYPES = ["grocery", "restaurant", "recipe"];
-const VALID_GROCERY_SUBTYPES = [
-  "grocery-store",
-  "farmers-market",
-  "food-pantry",
-];
+const VALID_GROCERY_SUBTYPES = ["grocery-store", "farmers-market", "food-pantry"];
 
-const isNonEmptyString = (value) =>
-  typeof value === "string" && value.trim().length > 0;
+const isNonEmptyString = (value) => typeof value === "string" && value.trim().length > 0;
 
 const cleanOptionalString = (value) => {
   if (value === undefined || value === null) {
@@ -18,8 +13,7 @@ const cleanOptionalString = (value) => {
   return value.trim() || null;
 };
 
-const isOptionalString = (value) =>
-  value === undefined || value === null || typeof value === "string";
+const isOptionalString = (value) => value === undefined || value === null || typeof value === "string";
 
 const isOptionalCoordinate = (value) =>
   value === undefined ||
@@ -93,11 +87,7 @@ export const getFavoriteById = async (req, res) => {
   try {
     const favoriteId = Number(req.params.id);
 
-    if (
-      !Number.isInteger(favoriteId) ||
-      favoriteId <= 0 ||
-      favoriteId > 2147483647
-    ) {
+    if (!Number.isInteger(favoriteId) || favoriteId <= 0 || favoriteId > 2147483647) {
       return res.status(400).json({
         status: "error",
         error: "Invalid favorite ID",
@@ -135,33 +125,17 @@ export const getFavoriteById = async (req, res) => {
 // POST /favorites
 export const createFavorite = async (req, res) => {
   try {
-    const {
-      itemType,
-      itemSubtype,
-      sourceProvider,
-      externalItemId,
-      itemName,
-      address,
-      latitude,
-      longitude,
-      imageUrl,
-    } = req.body ?? {};
+    const { itemType, itemSubtype, sourceProvider, externalItemId, itemName, address, latitude, longitude, imageUrl } =
+      req.body ?? {};
 
-    if (
-      !isOptionalString(itemSubtype) ||
-      !isOptionalString(address) ||
-      !isOptionalString(imageUrl)
-    ) {
+    if (!isOptionalString(itemSubtype) || !isOptionalString(address) || !isOptionalString(imageUrl)) {
       return res.status(400).json({
         status: "error",
         error: "Optional text fields must be strings",
       });
     }
 
-    if (
-      typeof externalItemId !== "string" &&
-      !Number.isSafeInteger(externalItemId)
-    ) {
+    if (typeof externalItemId !== "string" && !Number.isSafeInteger(externalItemId)) {
       return res.status(400).json({
         status: "error",
         error: "externalItemId must be a string or integer",
@@ -189,11 +163,7 @@ export const createFavorite = async (req, res) => {
       });
     }
 
-    if (
-      externalItemId === undefined ||
-      externalItemId === null ||
-      String(externalItemId).trim() === ""
-    ) {
+    if (externalItemId === undefined || externalItemId === null || String(externalItemId).trim() === "") {
       return res.status(400).json({
         status: "error",
         error: "externalItemId is required",
@@ -207,11 +177,7 @@ export const createFavorite = async (req, res) => {
       });
     }
 
-    if (
-      itemType === "grocery" &&
-      itemSubtype &&
-      !VALID_GROCERY_SUBTYPES.includes(itemSubtype)
-    ) {
+    if (itemType === "grocery" && itemSubtype && !VALID_GROCERY_SUBTYPES.includes(itemSubtype)) {
       return res.status(400).json({
         status: "error",
         error: "Invalid grocery subtype",
@@ -225,22 +191,12 @@ export const createFavorite = async (req, res) => {
       });
     }
 
-    const parsedLatitude =
-      latitude === undefined || latitude === null || latitude === ""
-        ? null
-        : Number(latitude);
+    const parsedLatitude = latitude === undefined || latitude === null || latitude === "" ? null : Number(latitude);
 
     const parsedLongitude =
-      longitude === undefined || longitude === null || longitude === ""
-        ? null
-        : Number(longitude);
+      longitude === undefined || longitude === null || longitude === "" ? null : Number(longitude);
 
-    if (
-      parsedLatitude !== null &&
-      (!Number.isFinite(parsedLatitude) ||
-        parsedLatitude < -90 ||
-        parsedLatitude > 90)
-    ) {
+    if (parsedLatitude !== null && (!Number.isFinite(parsedLatitude) || parsedLatitude < -90 || parsedLatitude > 90)) {
       return res.status(400).json({
         status: "error",
         error: "Invalid latitude",
@@ -249,9 +205,7 @@ export const createFavorite = async (req, res) => {
 
     if (
       parsedLongitude !== null &&
-      (!Number.isFinite(parsedLongitude) ||
-        parsedLongitude < -180 ||
-        parsedLongitude > 180)
+      (!Number.isFinite(parsedLongitude) || parsedLongitude < -180 || parsedLongitude > 180)
     ) {
       return res.status(400).json({
         status: "error",
@@ -328,8 +282,7 @@ export const createFavorite = async (req, res) => {
       data: {
         user_id: req.userId,
         item_type: itemType,
-        item_subtype:
-          itemType === "grocery" ? cleanOptionalString(itemSubtype) : null,
+        item_subtype: itemType === "grocery" ? cleanOptionalString(itemSubtype) : null,
         source_provider: provider,
         external_item_id: externalId,
         item_name: name,
@@ -368,11 +321,7 @@ export const deleteFavorite = async (req, res) => {
   try {
     const favoriteId = Number(req.params.id);
 
-    if (
-      !Number.isInteger(favoriteId) ||
-      favoriteId <= 0 ||
-      favoriteId > 2147483647
-    ) {
+    if (!Number.isInteger(favoriteId) || favoriteId <= 0 || favoriteId > 2147483647) {
       return res.status(400).json({
         status: "error",
         error: "Invalid favorite ID",

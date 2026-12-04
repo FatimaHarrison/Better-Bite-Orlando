@@ -1,8 +1,9 @@
 /* Better Bite Orlando - reusable inline form validation */
 (() => {
   function create(form, rules = {}) {
-    const fields = Array.from(form.querySelectorAll("input, select, textarea"))
-      .filter((field) => field.id && field.willValidate);
+    const fields = Array.from(form.querySelectorAll("input, select, textarea")).filter(
+      (field) => field.id && field.willValidate
+    );
     const errors = new Map();
     let submitted = false;
 
