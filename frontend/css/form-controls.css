@@ -1,13 +1,13 @@
 /* Better Bite Orlando - shared form feedback and password controls */
-.auth-split-page .input-container.password-control {
+:is(.auth-split-page, .account-password-form) .input-container.password-control {
   position: relative;
   display: flex;
   gap: 0;
 }
-.auth-split-page .input-container.password-control input {
+:is(.auth-split-page, .account-password-form) .input-container.password-control input {
   padding-right: 54px;
 }
-.auth-split-page .password-toggle {
+:is(.auth-split-page, .account-password-form) .password-toggle {
   position: absolute;
   right: 3px;
   top: 50%;
@@ -24,7 +24,7 @@
   z-index: 1;
   padding: 0;
 }
-.auth-split-page .password-toggle svg {
+:is(.auth-split-page, .account-password-form) .password-toggle svg {
   display: block;
   width: 22px;
   height: 22px;
@@ -35,10 +35,10 @@
   outline: 2px solid var(--bbo-primary);
   outline-offset: -2px;
 }
-.auth-split-page .input-container input[aria-invalid="true"] {
+:is(.auth-split-page, .account-password-form) .input-container input[aria-invalid="true"] {
   border-color: #b42318;
 }
-.auth-split-page .input-container input[aria-invalid="true"]:focus {
+:is(.auth-split-page, .account-password-form) .input-container input[aria-invalid="true"]:focus {
   outline-color: #b42318;
 }
 .auth-split-page .register-consent input[aria-invalid="true"] {

@@ -304,115 +304,74 @@ const passwordForm = document.getElementById("password-form");
 const passwordUpdateBtn = document.getElementById("password-update-btn");
 const passwordUpdateStatus = document.getElementById("password-update-status");
 
+const currentField = document.getElementById("current-password");
+const newField = document.getElementById("new-account-password");
+const confirmField = document.getElementById("confirm-account-password");
+const passwordControls = window.BBOPasswordField;
+const messages = window.BBOStatusMessage;
+const validator = window.BBOFormValidation.create(passwordForm, {
+  "current-password": (field) => field.value ? "" : "Please enter your current password.",
+  "new-account-password": (field) => passwordControls.validationError(field.value) ||
+    (field.value === currentField.value ? "Please choose a different password from your current one." : ""),
+  "confirm-account-password": (field) => !field.value ? "Please confirm your new password." :
+    (field.value !== newField.value ? "Passwords do not match." : ""),
+});
+passwordControls.initVisibility(passwordForm);
+passwordControls.initRequirements(newField, document.getElementById("account-password-requirements"));
+passwordControls.initConfirmation(newField, confirmField, validator);
+
+for (const event of ["input", "change"]) {
+  newField.addEventListener(event, () => validator.validateField(newField));
+  currentField.addEventListener(event, () => {
+    if (newField.value || newField.hasAttribute("aria-invalid")) validator.validateField(newField);
+  });
+  passwordForm.addEventListener(event, () => {
+    if (!passwordUpdateBtn.disabled) messages.clear(passwordUpdateStatus);
+  });
+}
+
 passwordForm.addEventListener("submit", async (event) => {
-
   event.preventDefault();
-
-  // retrieve pass field
-  const currentPassword = document.getElementById(
-    "current-password"
-  ).value;
-
-  const newPassword = document.getElementById(
-    "new-account-password"
-  ).value;
-
-  const confirmPassword = document.getElementById(
-    "confirm-account-password"
-  ).value;
-
-// clear previous status messages
-passwordUpdateStatus.textContent = "";
-
-// validate required fields
-if (!currentPassword || !newPassword || !confirmPassword) {
-  passwordUpdateStatus.textContent =
-    "Please complete all password fields.";
-return;
-}
-
-// verify new pass match
-if (newPassword !== confirmPassword ) {
-  passwordUpdateStatus.textContent =
-    "New passwords do not match.";
-  return;
-}
-
-// validate minimum pass length
-if (newPassword.length < 12) {
-  passwordUpdateStatus.textContent =
-    "Your password must contain at least 12 characters.";
-  return;
-}
-
-// prevent using same pass
-if (newPassword === currentPassword) {
-  passwordUpdateStatus.textContent =
-    "Please choose a different password from your current one.";
+  if (passwordUpdateBtn.disabled) return;
+  messages.clear(passwordUpdateStatus);
+  if (!validator.validate()) {
+    messages.show(passwordUpdateStatus, "error", "Please correct the highlighted fields.");
+    validator.focusFirst();
     return;
-}
+  }
 
-// prevent multiple submissions
-passwordUpdateBtn.disabled = true;
-passwordUpdateStatus.textContent = "Updating your password...";
+  const currentPassword = currentField.value;
+  const newPassword = newField.value;
+  const confirmPassword = confirmField.value;
+  passwordUpdateBtn.disabled = true;
+  messages.show(passwordUpdateStatus, "info", "Updating your password...");
 
-try{
-  const response = await fetch(
-    `${window.BBO_CONFIG.API_BASE_URL}/auth/password`,
-    {
+  try {
+    const response = await fetch(`${window.BBO_CONFIG.API_BASE_URL}/auth/password`, {
       method: "PATCH",
-      headers: {
-        "Content-Type": "application/json",
-      },
+      headers: { "Content-Type": "application/json" },
       credentials: "include",
-      body: JSON.stringify({
-        currentPassword,
-        newPassword,
-        confirmPassword,
-      }),
-    }
-  );
-
-  // redirect user with expired session
-  if (response.status === 401) {
-    window.location.replace("login.html");
+      body: JSON.stringify({ currentPassword, newPassword, confirmPassword }),
+    });
+    if (response.status === 401) {
+      window.location.replace("login.html");
       return;
-  }
-
-  const result = await response.json();
-
-  // display the error returned by backend
-  if (!response.ok) {
-    passwordUpdateStatus.textContent =
-      result.error || "Unable to update your password.";
-    return;
-  }
-
-  // clear pass fields after successful update
-  passwordForm.reset();
-
-  passwordUpdateStatus.textContent =
-    result.message || "Your password was updated successfully!";
-
+    }
+    const result = await response.json();
+    if (!response.ok) {
+      messages.show(passwordUpdateStatus, response.status === 429 ? "warning" : "error",
+        result.error || "Unable to update your password.");
+      return;
+    }
+    passwordForm.reset();
+    messages.show(passwordUpdateStatus, "success", result.message || "Your password was updated successfully!");
   } catch (error) {
     console.error("Password update request failed:", error);
-
-    passwordUpdateStatus.textContent =
-      "Unable to update your password. Please try again.";
-
+    messages.show(passwordUpdateStatus, "error", "Unable to update your password. Please try again.");
   } finally {
     passwordUpdateBtn.disabled = false;
   }
-
-
-
 });
-
-
-
-
-
-
 
 logoutBtn?.addEventListener("click", async () => {
   logoutBtn.disabled = true;

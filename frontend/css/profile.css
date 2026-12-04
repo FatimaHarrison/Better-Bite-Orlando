@@ -47,9 +47,9 @@ body {
 .account-hero h1 {
   margin-bottom: 10px;
 
-  color: #171717;
-  font-size: clamp(30px, 4vw, 42px);
-  font-weight: 800;
+  color: var(--bbo-primary);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
 }
 
 .account-hero p {
@@ -105,13 +105,16 @@ body {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
-  margin-bottom: 28px;
+  max-width: 860px;
+  margin: 0 auto 28px;
 }
 
 .account-tab {
-  display: flex;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: 1fr auto;
   align-items: center;
-  gap: 16px;
+  gap: 12px;
 
   min-width: 0;
   min-height: 106px;
@@ -129,6 +132,31 @@ body {
 
 .account-tab:hover {
   transform: translateY(-2px);
+}
+
+/* Visual action inside each label; the whole card selects its radio input. */
+.account-tab-action {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  color: #fff;
+  font-size: .875rem;
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.4;
+}
+
+.account-tab--profile .account-tab-action { background: #315c36; }
+.account-tab--preferences .account-tab-action { background: #a2531e; }
+.account-tab--security .account-tab-action { background: #78349c; }
+
+.account-tab:hover .account-tab-action {
+  filter: brightness(.92);
 }
 
 /* Tab colors */
@@ -811,18 +839,14 @@ body {
   }
 
   .account-tab-list {
-    gap: 7px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
   }
 
   .account-tab {
-    flex-direction: column;
-    text-align: center;
-    padding: 12px 6px;
-    min-height: 100px;
-  }
-
-  .account-tab small {
-    display: none;
+    text-align: left;
+    padding: 12px;
+    min-height: 0;
   }
 
   .account-panel {
@@ -845,3 +869,25 @@ body {
     font-size: 17px;
   }
 }
+
+/* Shared password controls in the existing Security panel. */
+#panel-security .account-required-note {
+  margin: 0 0 20px;
+  font-size: .875rem;
+  color: var(--bbo-text-muted);
+}
+#panel-security .required { color: #b42318; }
+#panel-security .account-password-form .account-field label { font-size: 1rem; }
+#panel-security .account-password-form .account-field input {
+  font-size: 1rem;
+  border-color: #8a9586;
+  border-radius: 8px;
+  min-height: 48px;
+}
+#panel-security .account-password-form input[aria-invalid="true"] { border-color: #b42318; }
+#panel-security .account-password-form input[aria-invalid="true"]:focus-visible { outline-color: #b42318; }
+#panel-security .account-password-form .password-toggle { color: #78349c; }
+#panel-security .account-password-form .password-toggle:focus-visible { outline-color: #78349c; }
+#panel-security .account-password-form .password-requirements { margin-top: 5px; }
+#panel-security .account-password-form .status-message { margin: 0; }
+#panel-security #password-update-btn { font-size: 1rem; min-height: 48px; border-radius: 8px; }
