@@ -1,0 +1,18 @@
+# Node dependencies
+node_modules/
+
+# macOS
+.DS_Store
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# Build and test output
+dist/
+build/
+coverage/
