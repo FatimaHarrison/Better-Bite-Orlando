@@ -9,7 +9,8 @@ import * as SplashScreen from "expo-splash-screen";
 
 import { useColorScheme } from "react-native";
 
-import { AnimatedSplashOverlay } from "@/components/animated-icon";
+import { BBOStartupSplash } from "@/components/BBOStartupSplash";
+import { View } from "react-native";
 
 import { AuthProvider } from "@/context/AuthContext";
 
@@ -33,8 +34,9 @@ export default function RootLayout() {
                 }
             >
 
-                <AnimatedSplashOverlay />
+                
 
+                <View style={{ flex: 1 }}>
                 <Stack>
 
                     {/* Main application tabs */}
@@ -47,6 +49,8 @@ export default function RootLayout() {
                     />
 
                 </Stack>
+                <BBOStartupSplash />
+                </View>
 
             </ThemeProvider>
 
