@@ -5,6 +5,7 @@ import crypto from "node:crypto";
 import nodemailer from "nodemailer";
 import jwt from "jsonwebtoken";
 import { getAuthCookieOptions } from "../utils/authCookieOptions.js";
+import { validatePassword } from "../utils/passwordValidation.js";
 
 const registerUser = async (req, res) => {
   try {
@@ -30,13 +31,16 @@ const registerUser = async (req, res) => {
     if (
       firstName.trim().length > 50 ||
       lastName.trim().length > 50 ||
-      email.trim().length > 100 ||
-      password.length < 12 ||
-      Buffer.byteLength(password, "utf8") > 72
+      email.trim().length > 100
     ) {
       return res.status(400).json({
         error: "Registration field length is invalid",
       });
+    }
+
+    const passwordError = validatePassword(password);
+    if (passwordError) {
+      return res.status(400).json({ error: passwordError });
     }
 
     const normalizedEmail = email.trim().toLowerCase();
@@ -393,11 +397,9 @@ const resetPassword = async (req, res) => {
     });
   }
 
-  // bcrypt limitation
-  if (password.length < 12 || Buffer.byteLength(password, "utf8") > 72) {
-    return res.status(400).json({
-      error: "Password must be at least 12 characters and at most 72 bytes",
-    });
+  const passwordError = validatePassword(password);
+  if (passwordError) {
+    return res.status(400).json({ error: passwordError });
   }
 
   try {
@@ -811,18 +813,11 @@ const changePassword = async (req, res) => {
       });
     }
 
-    if (newPassword.length < 12) {
-      return res.status(400).json({
-        error: "Your password must contain at least 12 characters.",
-      });
+    const passwordError = validatePassword(newPassword);
+    if (passwordError) {
+      return res.status(400).json({ error: passwordError });
     }
 
-    // check max password length
-    if (Buffer.byteLength(newPassword, "utf-8") > 72) {
-      return res.status(400).json({
-        error: "Your password is too long. Please choose a shorter password.",
-      });
-    }
     // Step 4: Verify the current password using bcrypt
 
     //retrieve the authenticated users' pass hash

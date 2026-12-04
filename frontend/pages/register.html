@@ -33,6 +33,7 @@
     <link rel="stylesheet" href="../css/register.css" />
     <link rel="stylesheet" href="../css/auth-layout.css" />
     <link rel="stylesheet" href="../css/status-message.css" />
+    <link rel="stylesheet" href="../css/form-controls.css" />
   </head>
 
   <body class="auth-shell">
@@ -175,6 +176,7 @@
                     <input
                       type="password"
                       id="register-password"
+                      aria-describedby="password-requirements"
                       name="password"
                       placeholder="Enter your password"
                       autocomplete="new-password"
@@ -183,8 +185,8 @@
                       required
                     />
                   </div>
-                  <p class="password-hint">
-                    Use 12-72 characters with uppercase, lowercase, and a symbol.
+                  <p class="password-hint" id="password-requirements">
+                    Password requirements: at least 12 characters, uppercase, lowercase, and a symbol.
                   </p>
                 </div>
                 <!-- confirm  password -->
@@ -288,6 +290,8 @@
 
     <!-- Page JS-->
     <script src="../js/status-message.js"></script>
+    <script src="../js/form-validation.js"></script>
+    <script src="../js/password-field.js"></script>
     <script src="../js/register.js"></script>
   </body>
 </html>

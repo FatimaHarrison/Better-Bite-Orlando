@@ -4,8 +4,20 @@ const loginForm = document.getElementById("login-form");
 const loginStatus = document.getElementById("login-status");
 
 if (loginForm) {
+  window.BBOPasswordField.initVisibility(loginForm);
+  const validator = window.BBOFormValidation.create(loginForm, {
+    email: (field) => field.value.trim() ? "" : "Please enter your email address.",
+    password: (field) => field.value ? "" : "Please enter your password.",
+  });
   loginForm.addEventListener("submit", async (event) => {
     event.preventDefault();
+    if (loginForm.querySelector('button[type="submit"]').disabled) return;
+    window.BBOStatusMessage.clear(loginStatus);
+    if (!validator.validate()) {
+      window.BBOStatusMessage.show(loginStatus, "error", "Please correct the highlighted fields.");
+      validator.focusFirst();
+      return;
+    }
 
     const email = document.getElementById("email").value.trim();
     const password = document.getElementById("password").value;
