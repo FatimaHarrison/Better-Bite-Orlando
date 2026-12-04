@@ -1,212 +1,102 @@
 /* Better Bite Orlando | Reset password */
-
 document.addEventListener("DOMContentLoaded", () => {
   const form = document.getElementById("reset-password-form");
   const password = document.getElementById("new-password");
   const confirm = document.getElementById("confirm-password");
-
-  const matchMessage = document.getElementById("password-match");
-  const resetStatus = document.getElementById("reset-status");
-
-  if (!form || !password || !confirm) return;
-
-  //password validation rules
-  const rules = [
-    {
-      id: "rule-length",
-      test: (value) =>
-        value.length >= 12 && new TextEncoder().encode(value).length <= 72,
-    },
-    {
-      id: "rule-uppercase",
-      test: (value) => /[A-Z]/.test(value),
-    },
-    {
-      id: "rule-lowercase",
-      test: (value) => /[a-z]/.test(value),
-    },
-    {
-      id: "rule-symbol",
-      test: (value) => /[^A-Za-z0-9]/.test(value),
-    },
-  ];
-
-  // update checklist as the user types
-  function validatePassword() {
-    const value = password.value;
-
-    rules.forEach((rule) => {
-      const element = document.getElementById(rule.id);
-      const valid = value.length > 0 && rule.test(value);
-
-      element.classList.toggle("met", valid);
-
-      const icon = element.querySelector("i");
-
-      icon.className = valid ? "bi bi-check-circle-fill" : "bi bi-circle";
-    });
-
-    validateConfirmation();
-  }
-
-  // check both password match
-  function validateConfirmation() {
-    if (!confirm.value) {
-      matchMessage.textContent = "";
-      matchMessage.dataset.state = "";
-      return;
-    }
-
-    const matches = password.value === confirm.value;
-
-    matchMessage.textContent = matches
-      ? "Password match"
-      : "Password do not match";
-
-    matchMessage.dataset.state = matches ? "valid" : "invalid";
-  }
-
-  // show /hide password
-  document.querySelectorAll("[data-password-toggle]").forEach((button) => {
-    button.addEventListener("click", () => {
-      const input = document.getElementById(button.dataset.passwordToggle);
-
-      const isHidden = input.type === "password";
-
-      input.type = isHidden ? "text" : "password";
-
-      button.setAttribute("aria-pressed", String(isHidden));
-
-      button.setAttribute(
-        "aria-label",
-        isHidden ? "Hide password" : "Show password",
-      );
-
-      button.querySelector("i").className = isHidden
-        ? "bi bi-eye-slash"
-        : "bi bi-eye";
-    });
-  });
-
-  // live validation
-  password.addEventListener("input", () => {
-    resetStatus.textContent = "";
-    validatePassword();
-  });
-
-  confirm.addEventListener("input", () => {
-    resetStatus.textContent = "";
-    validateConfirmation();
-  });
-
-  // switch to password reset confirmation screen
-  function showResetSuccess(isPreview = false) {
-    const step1 = document.getElementById("reset-step-1");
-    const step2 = document.getElementById("reset-step-2");
-    const previewNotice = document.getElementById("reset-preview-notice");
-
-    // hide form and show confimration
-    step1.hidden = true;
-    step2.hidden = false;
-
-    // cleary identify frontend only demo
-    previewNotice.hidden = !isPreview;
-
-    // update the left section
-    document.querySelector(".reset-intro h1").textContent = "You are all set!";
-
-    document.querySelector(".reset-intro p").textContent = isPreview
-      ? "This is a preview of the password reset confirmation"
-      : "Your password has been successfully reset. You can sign in to your account.";
-  }
-
-  // Read the reset token from the email link
+  const status = document.getElementById("reset-status");
+  const step1 = document.getElementById("reset-step-1");
+  const step2 = document.getElementById("reset-step-2");
+  const invalid = document.getElementById("reset-invalid");
+  const title = document.getElementById("reset-title");
+  const description = document.getElementById("reset-description");
+  const submit = form.querySelector('button[type="submit"]');
+  const messages = window.BBOStatusMessage;
+  const controls = window.BBOPasswordField;
   const token = new URLSearchParams(window.location.search).get("token");
+  let finished = false;
 
-  const submitButton = form.querySelector('button[type="submit"]');
-
-  // check if a valid-looking token exists
-
-  if (!token || !/^[a-f0-9]{64}$/.test(token)) {
-    resetStatus.textContent =
-      "Invalid or missing reset link. Please request a new password reset email.";
-
-    resetStatus.dataset.state = "error";
-    submitButton.disabled = true;
+  function showInvalid() {
+    finished = true;
+    form.reset();
+    messages.clear(status);
+    step1.hidden = true;
+    step2.hidden = true;
+    invalid.hidden = false;
+    title.textContent = "Reset Link Unavailable";
+    description.textContent = "Request a new link to securely access your account.";
+    messages.show(document.getElementById("reset-invalid-status"), "error",
+      "This password reset link is no longer valid. Please request a new link to continue.",
+      "Invalid or expired reset link");
+    window.history.replaceState(null, "", window.location.pathname);
+    document.getElementById("reset-invalid-title").focus();
   }
 
-  // form submission
+  // Token format can be checked locally; validity is determined by the API.
+  if (!token || !/^[a-f0-9]{64}$/.test(token)) {
+    showInvalid();
+    return;
+  }
+
+  const validator = window.BBOFormValidation.create(form, {
+    "new-password": (field) => controls.validationError(field.value),
+    "confirm-password": (field) => !field.value
+      ? "Please confirm your password."
+      : field.value !== password.value ? "Passwords do not match." : "",
+  });
+  controls.initVisibility(form);
+  controls.initRequirements(password, document.getElementById("reset-requirements"));
+  controls.initConfirmation(password, confirm, validator);
+  for (const event of ["input", "change"]) {
+    password.addEventListener(event, () => validator.validateField(password));
+    form.addEventListener(event, () => messages.clear(status));
+  }
+  step1.hidden = false;
+
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
-
-    const value = password.value;
-
-    // validate password requirements
-    const allValid = rules.every((rule) => rule.test(value));
-
-    if (!allValid) {
-      resetStatus.textContent = "Please meet all password requirements.";
-
-      resetStatus.dataset.state = "error";
+    if (finished || submit.disabled) return;
+    if (!validator.validate()) {
+      messages.show(status, "error", "Please correct the highlighted fields.");
+      validator.focusFirst();
       return;
     }
-
-    // check password confirmation
-    if (value !== confirm.value) {
-      resetStatus.textContent = "The password must match.";
-
-      resetStatus.dataset.state = "error";
-      return;
-    }
-
-    // disable button during request
-    submitButton.disabled = true;
-    resetStatus.textContent = "Updating your password...";
-
+    submit.disabled = true;
+    messages.show(status, "info", "Updating your password...");
     try {
-      //send new password and token to backend
-      const response = await fetch(
-        `${window.BBO_CONFIG.API_BASE_URL}/auth/password-reset`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            token,
-            password: value,
-          }),
-        },
-      );
-
-      const result = await response.json();
-
-      // handle backend errors
+      const response = await fetch(`${window.BBO_CONFIG.API_BASE_URL}/auth/password-reset`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ token, password: password.value }),
+      });
+      const result = await response.json().catch((error) => {
+        if (response.ok) throw error;
+        return null;
+      });
       if (!response.ok) {
-        resetStatus.textContent =
-          result.error || "Unable to reset your password.";
-
-        resetStatus.dataset.state = "error";
+        if (response.status === 400 && result?.error === "Reset token is invalid or has expired") {
+          showInvalid();
+          return;
+        }
+        messages.show(status, response.status === 429 ? "warning" : "error",
+          response.status === 429 ? "Too many attempts. Please wait before trying again."
+            : result?.error || "Unable to reset your password.");
         return;
       }
-
-      // password successfully updated
+      if (result?.status !== "success") throw new Error("Unexpected reset response");
+      finished = true;
       form.reset();
-
-      // remove the token from the browser address bar
+      messages.clear(status);
       window.history.replaceState(null, "", window.location.pathname);
-
-      // display the real success confirmation
-      showResetSuccess(false);
+      step1.hidden = true;
+      step2.hidden = false;
+      title.textContent = "You're All Set!";
+      description.textContent = "Your account is ready to use with your new password.";
+      document.getElementById("reset-success-title").focus();
     } catch (error) {
       console.error("Password reset request failed:", error);
-
-      resetStatus.textContent =
-        "Unable to connect to the server. Please try again.";
-
-      resetStatus.dataset.state = "error";
+      messages.show(status, "error", "Unable to reset your password. Please try again.");
     } finally {
-      submitButton.disabled = false;
+      submit.disabled = finished;
     }
   });
 });

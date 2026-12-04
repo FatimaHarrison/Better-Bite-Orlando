@@ -43,6 +43,8 @@
     <!-- My Account Styles -->
     <link rel="stylesheet"
           href="../css/profile.css">
+    <link rel="stylesheet" href="../css/form-controls.css">
+    <link rel="stylesheet" href="../css/status-message.css">
 </head>
 
 <body>
@@ -111,6 +113,10 @@
                         <small>Personal Information </small>
                     </span>
 
+                    <span class="account-tab-action" aria-hidden="true">
+                        Edit Profile <i class="bi bi-arrow-right"></i>
+                    </span>
+
                 </label>
 
                 <!-- preferences -->
@@ -128,6 +134,10 @@
                         <small>Food and notifications </small>
                     </span>
 
+                    <span class="account-tab-action" aria-hidden="true">
+                        Edit Preferences <i class="bi bi-arrow-right"></i>
+                    </span>
+
                 </label>
 
                 <!-- Security -->
@@ -143,6 +153,10 @@
                     <span>
                         <strong>Security</strong>
                         <small>Password and account </small>
+                    </span>
+
+                    <span class="account-tab-action" aria-hidden="true">
+                        Manage Security <i class="bi bi-arrow-right"></i>
                     </span>
 
                 </label>
@@ -549,66 +563,33 @@
 
 
             <!-- Password form -->
-             <form id="password-form" class="account-form">
-
-                <div class="account-field">
-
-                    <label for="current-password">
-                        Current Password
-                    </label>
-
-                    <input
-                        type="password"
-                        id="current-password"
-                        placeholder="Enter current password"
-                        autocomplete="current-password"
-                        required>
-
+            <p class="account-required-note">Fields marked with an asterisk (*) are required.</p>
+            <form id="password-form" class="account-form account-password-form">
+                <div class="account-field form-group">
+                    <label for="current-password">Current Password <span class="required" aria-hidden="true">*</span></label>
+                    <div class="input-container">
+                        <input type="password" id="current-password" name="currentPassword"
+                            placeholder="Enter current password" autocomplete="current-password" required>
+                    </div>
                 </div>
-
-                <div class="account-field">
-
-                    <label for="new-account-password">
-                        New Password
-                    </label>
-
-                    <input
-                        type="password"
-                        id="new-account-password"
-                        placeholder="Enter new password"
-                        autocomplete="new-password"
-                        required>
-
+                <div class="account-field form-group">
+                    <label for="new-account-password">New Password <span class="required" aria-hidden="true">*</span></label>
+                    <div class="input-container">
+                        <input type="password" id="new-account-password" name="newPassword"
+                            placeholder="Enter new password" autocomplete="new-password"
+                            aria-describedby="account-password-requirements" required minlength="12">
+                    </div>
+                    <div id="account-password-requirements"></div>
                 </div>
-
-                <div class="account-field">
-
-                    <label for="confirm-account-password">
-                        Confirm New password
-                    </label>
-
-                    <input
-                        type="password"
-                        id="confirm-account-password"
-                        placeholder="Confirm new password"
-                        autocomplete="new-password"
-                        required>
-
+                <div class="account-field form-group">
+                    <label for="confirm-account-password">Confirm New Password <span class="required" aria-hidden="true">*</span></label>
+                    <div class="input-container">
+                        <input type="password" id="confirm-account-password" name="confirmPassword"
+                            placeholder="Confirm new password" autocomplete="new-password" required>
+                    </div>
                 </div>
-
-                <button
-                    type="submit"
-                    id="password-update-btn"
-                    class="account-button">
-                    Update Password
-                </button>
-
-                <p
-                    id="password-update-status"
-                    role="status"
-                    aria-live="polite">
-                </p>
-
+                <div id="password-update-status" class="status-message" role="status" aria-live="polite"></div>
+                <button type="submit" id="password-update-btn" class="account-button">Update Password</button>
             </form>
 <!-- Logout -->
 <div class="account-logout">
@@ -649,6 +630,9 @@
     <script src="../js/footer.js"></script>
 
     <!-- Page JS-->
+    <script src="../js/status-message.js"></script>
+    <script src="../js/form-validation.js"></script>
+    <script src="../js/password-field.js"></script>
     <script src="../js/profile.js"></script>
 
 </body>
