@@ -1,10 +1,11 @@
+import BBOLoader from "@/components/BBOLoader";
+import BotanicalBackground from "@/components/BotanicalBackground";
 import {
     View,
     Text,
     TextInput,
     Pressable,
     ScrollView,
-    ActivityIndicator,
     Keyboard,
 } from "react-native";
 
@@ -603,6 +604,8 @@ const handleToggleFavorite = async (recipe: Recipe) => {
             edges={["left", "right"]}
         >
 
+            <BotanicalBackground variant="subtle" />
+
             <ScrollView
                 contentContainerStyle={shared.content}
                 keyboardShouldPersistTaps="handled"
@@ -1157,10 +1160,7 @@ const handleToggleFavorite = async (recipe: Recipe) => {
 
                     <View style={filters.loadingContainer}>
 
-                        <ActivityIndicator
-                            size="large"
-                            color="#70369C"
-                        />
+                        <BBOLoader size="large" />
 
                         <Text style={shared.emptyText}>
                             Finding healthy recipes...

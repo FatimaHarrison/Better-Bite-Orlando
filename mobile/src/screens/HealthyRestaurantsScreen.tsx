@@ -1,3 +1,5 @@
+import BBOLoader from "@/components/BBOLoader";
+import BotanicalBackground from "@/components/BotanicalBackground";
 import {
 
     View,
@@ -5,7 +7,6 @@ import {
     TextInput,
     Pressable,
     ScrollView,
-    ActivityIndicator,
     Keyboard,
 
 } from "react-native";
@@ -742,6 +743,8 @@ const handleVisitWebsite = async (
 
         >
 
+            <BotanicalBackground variant="subtle" />
+
             <ScrollView
 
                 contentContainerStyle={shared.content}
@@ -1202,13 +1205,7 @@ const handleVisitWebsite = async (
 
                     <View style={styles.loadingContainer}>
 
-                        <ActivityIndicator
-
-                            size="large"
-
-                            color="#3D622C"
-
-                        />
+                        <BBOLoader size="large" />
 
                         <Text style={shared.emptyText}>
 

@@ -1,3 +1,5 @@
+import BBOLoader from "@/components/BBOLoader";
+import BotanicalBackground from "@/components/BotanicalBackground";
 import { useState, useCallback, useRef } from "react";
 import {
     View,
@@ -283,6 +285,7 @@ export default function FavoritesScreen() {
 
     return (
         <SafeAreaView style={styles.container}>
+            <BotanicalBackground variant="subtle" />
             <ScrollView
                 contentContainerStyle={styles.content}
                 showsVerticalScrollIndicator={false}
@@ -330,7 +333,7 @@ export default function FavoritesScreen() {
 
                 {isAuthLoading || (isAuthenticated && isLoading) ? (
                     <View style={styles.emptyCard}>
-                        <ActivityIndicator size="large" color="#3D622C" />
+                        <BBOLoader size="large" />
                         <Text style={styles.emptyDescription}>Loading your favorites...</Text>
                     </View>
                 ) : !isAuthenticated ? (

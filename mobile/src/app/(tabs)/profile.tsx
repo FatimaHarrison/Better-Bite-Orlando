@@ -1,9 +1,10 @@
+import BBOLoader from "@/components/BBOLoader";
+import BotanicalBackground from "@/components/BotanicalBackground";
 import {
     View,
     Text,
     Pressable,
     ScrollView,
-    ActivityIndicator,
     Alert,
 } from "react-native";
 
@@ -161,10 +162,7 @@ const handleOpenSection = (
 
             <SafeAreaView style={styles.loadingContainer}>
 
-                <ActivityIndicator
-                    size="large"
-                    color="#3D622C"
-                />
+                <BBOLoader size="large" />
 
                 <Text>Checking your session...</Text>
 
@@ -181,6 +179,8 @@ const handleOpenSection = (
             style={styles.container}
             edges={["top", "left", "right"]}
         >
+
+            <BotanicalBackground variant="subtle" />
 
             <ScrollView
                 contentContainerStyle={styles.content}

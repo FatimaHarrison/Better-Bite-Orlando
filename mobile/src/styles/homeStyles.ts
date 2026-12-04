@@ -2,307 +2,47 @@ import { StyleSheet } from "react-native";
 import { colors } from "../theme/colors";
 
 export const styles = StyleSheet.create({
-
-  header: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-    paddingVertical: 10,
-    marginBottom: 10,
-  },
-
-  brandLogo: {
-    width: 180,
-    height: 65,
-  },
-
-  // Location badge
-
-locationBadge: {
-  flexDirection: "row",
-  alignItems: "center",
-  justifyContent: "center",
-
-  backgroundColor: colors.surface,
-
-  paddingVertical: 12,
-  paddingHorizontal: 14,
-
-  borderRadius: 30,
-
-  shadowColor: "#000",
-  shadowOffset: {
-    width: 0,
-    height: 2,
-  },
-  shadowOpacity: 0.08,
-  shadowRadius: 5,
-  elevation: 3,
-},
-
-locationIcon: {
-  fontSize: 18,
-  marginRight: 4,
-},
-
-locationText: {
-  fontSize: 13,
-  fontWeight: "700",
-  color: colors.primary,
-},
-
-  headerTag: {
-    fontSize: 12,
-    fontWeight: "700",
-    color: "#3D622C",
-    backgroundColor: "#F4ECE5",
-    paddingVertical: 10,
-    paddingHorizontal: 14,
-    borderRadius: 24,
-  },
-
-
-  container: {
-    flex: 1,
-    backgroundColor: colors.background,
-
-  },
-
-  content: {
-    padding: 20,
-    paddingTop: 10,
-    paddingBottom: 15,
-    zIndex: 1,
-  },
-
-
-  logo: {
-    fontSize: 21,
-    fontWeight: "bold",
-    color: "#3D622C",
-  },
-
-
-  // Hero section 
-
-  hero: {
-    height: 220,
-    borderRadius: 18,
-    overflow: "hidden",
-    marginTop: 8,
-    marginBottom: 12,
-    backgroundColor:  "transparent",
-  },
-
-  heroBackground: {
-    flex: 1,
-    width: "100%",
-  },
-  // Orlando skyline illustration
-skylineImage: {
-  position: "absolute",
-  width: "100%",
-  height: 160,
-  bottom: 45,
-  alignSelf: "center",
-},
-
-  heroImage: {
-    ...StyleSheet.absoluteFill,
-    width: "100%",
-    height: "100%",
-  },
-
-  heroOverlay: {
-    flex: 1,
-    backgroundColor: "transparent",
-    padding: 12,
-    justifyContent: "space-between",
-  },
-
-  heroContent: {
-    padding: 25,
-    minHeight: 240,
-    justifyContent: "center",
-  },
-
-
-  heroTitle: {
-    fontSize: 30,
-    textAlign: "center",
-    fontWeight: "bold",
-    color: "#3D622C",
-    lineHeight: 36,
-    marginBottom: 8,
-  },
-
-  heroDescription: {
-    fontSize: 16,
-    color: "#0f190a",
-    textAlign: "center",
-    lineHeight: 22,
-  },
-
-  heroBottomText: {
-  fontSize: 17,
-  fontWeight: "700",
-  color: "#3D622C",
-  backgroundColor: "rgba(244, 250, 240, 0.9)",
-  padding: 12,
-  borderRadius: 12,
-  textAlign: "center",
-},
-
-  sectionTitle: {
-    fontSize: 18,
-    fontWeight: "bold",
-    color: "#3D622C",
-    marginBottom: 12,
-  },
-
-  // Container for the three food categories
-cardsRow: {
-  flexDirection: "row",
-  justifyContent: "space-between",
-  alignItems: "stretch",
-  gap: 8,
-  marginBottom: 12,
-},
-
-card: {
-  flex: 1,
-  minWidth: 0,
-  flexDirection: "column",
-  alignItems: "center",
-  justifyContent: "flex-start",
-
-  borderRadius: 18,
-
-  paddingVertical: 12,
-  paddingHorizontal: 8,
-  minHeight: 155,
-},
-
-  // Green for Groceries 
-  groceryCard: {
-    backgroundColor: colors.successLight,
-    borderLeftWidth: 5,
-    borderLeftColor: colors.success,
-  },
-
-  // Orange for Restaurants
-  restaurantCard: {
-    backgroundColor: colors.warningLight,
-    borderLeftWidth: 5,
-    borderLeftColor: colors.warning,
-  },
-
-  // Purple for Recipes
-  recipeCard: {
-    backgroundColor: colors.accentLight,
-    borderLeftWidth: 5,
-    borderLeftColor: colors.accent,
-  },
-
-
-cardIcon: {
-  width: 54,
-  height: 54,
-  marginBottom: 10,
-  alignSelf: "center",
-},
-
-  cardContent: {
-    width: "100%",
-    alignItems: "center",
-  },
-
-  cardTitle: {
-    fontSize: 13,
-    fontWeight: "700",
-    color: "#3D622C",
-    textAlign: "center",
-    lineHeight: 17,
-  },
-
-  cardDescription: {
-    fontSize: 12,
-    color: "#555555",
-    textAlign: "center",
-    lineHeight: 15,
-    marginTop: 8,
-  },
-
-  cardLink: {
-    fontSize: 11,
-    fontWeight: "700",
-    color: "#3D622C",
-    textAlign: "center",
-    marginTop: 8,
-  },
-
-  arrow: {
-    fontSize: 28,
-    color: "#3D622C",
-  },
-
-  // Quick Start Guide
-
-quickStartCard: {
-  flexDirection: "row",
-  alignItems: "center",
-  backgroundColor: colors.surface,
-  borderRadius: 18,
-  padding: 12,
-  marginBottom: 10,
-  borderWidth: 1,
-  borderColor: colors.border,
-},
-
-quickStartIconContainer: {
-  width: 48,
-  height: 48,
-  borderRadius: 14,
-  backgroundColor: "#E2F0DD",
-  justifyContent: "center",
-  alignItems: "center",
-  marginRight: 12,
-},
-
-quickStartIcon: {
-  fontSize: 25,
-},
-
-quickStartContent: {
-  flex: 1,
-},
-
-quickStartTitle: {
-  fontSize: 16,
-  fontWeight: "700",
-  color: colors.primary,
-  marginBottom: 4,
-},
-
-quickStartDescription: {
-  fontSize: 12,
-  color: "#555555",
-  lineHeight: 18,
-},
-
-quickStartArrow: {
-  fontSize: 22,
-  fontWeight: "700",
-  color: "#3D622C",
-  marginLeft: 10,
-},
-
- footerText: {
-  textAlign: "center",
-  marginTop: 8,
-  fontSize: 12,
-  fontWeight: "600",
-  color: "#3D622C",
-},
-
+    container: { flex: 1, backgroundColor: "#FAF6F1" },
+    content: { paddingHorizontal: 16, paddingTop: 4, paddingBottom: 16, width: "100%", maxWidth: 760, alignSelf: "center" },
+    header: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8, marginBottom: 4 },
+    headerCompact: { flexWrap: "wrap" },
+    brandLogo: { width: 172, height: 58, maxWidth: "100%", flexShrink: 1 },
+    locationBadge: { flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 5, borderWidth: 1, borderColor: "#D5E0CF", backgroundColor: "#F4F5EB", borderRadius: 24, minHeight: 44, paddingVertical: 9, paddingHorizontal: 10, flexShrink: 0 },
+    locationText: { fontSize: 13, fontWeight: "800", color: "#315A29" },
+    hero: { alignItems: "center", marginBottom: 9, gap: 3 },
+    heroKicker: { color: colors.primary, fontSize: 10, fontWeight: "800", letterSpacing: 0.9, textAlign: "center" },
+    heroTitle: { fontSize: 25, lineHeight: 31, color: "#315A29", fontWeight: "800", textAlign: "center" },
+    heroDescription: { fontSize: 13, lineHeight: 18, color: "#34433A", textAlign: "center", maxWidth: 480 },
+    discoverySection: { position: "relative", overflow: "hidden", backgroundColor: "#DCECF5", borderRadius: 20, padding: 10, marginBottom: 10 },
+    discoveryBackdrop: { position: "absolute", top: 0, right: 0, bottom: 0, left: 0, overflow: "hidden", zIndex: 0 },
+    skylineBackground: { position: "absolute", top: 0, left: 0, width: "100%", height: "100%", opacity: 0.60 },
+    skylineTint: { position: "absolute", top: 0, right: 0, bottom: 0, left: 0, backgroundColor: "rgba(210,233,247,0.42)" },
+    sectionTitle: { zIndex: 1, fontSize: 19, lineHeight: 25, fontWeight: "800", color: "#274A30", marginBottom: 8 },
+    cardsRow: { gap: 8, zIndex: 1 },
+    card: { position: "relative", overflow: "hidden", borderRadius: 17, minHeight: 118, borderWidth: 1, borderColor: "rgba(49,90,41,0.10)" },
+    cardContent: { width: "65%", minWidth: 0, paddingVertical: 9, paddingLeft: 10, paddingRight: 5, gap: 5, zIndex: 1 },
+    cardContentStacked: { width: "100%", paddingRight: 12 },
+    cardHeading: { flexDirection: "row", alignItems: "center", gap: 7 },
+    cardIconContainer: { width: 30, height: 30, borderRadius: 15, alignItems: "center", justifyContent: "center", flexShrink: 0 },
+    cardTitle: { flex: 1, minWidth: 0, fontSize: 16, lineHeight: 20, fontWeight: "800", color: "#284F30" },
+    cardDescription: { fontSize: 12, lineHeight: 16, color: "#34433A" },
+    cardAction: { alignSelf: "flex-start", maxWidth: "100%", flexDirection: "row", alignItems: "center", justifyContent: "center", paddingVertical: 6, paddingHorizontal: 10, gap: 5, borderRadius: 24 },
+    cardActionText: { fontSize: 11, fontWeight: "700", color: "#FFFFFF", flexShrink: 1 },
+    cardArt: { position: "absolute", top: 0, bottom: 0, right: 0, width: "40%", overflow: "hidden" },
+    cardArtStacked: { height: 125, width: "100%", overflow: "hidden" },
+    cardArtImage: { width: "100%", height: "100%" },
+    artFade: { position: "absolute", left: 0, top: 0, bottom: 0, height: "100%", width: 35 },
+    quickStartCard: { flexDirection: "row", alignItems: "center", gap: 9, borderRadius: 16, padding: 9, backgroundColor: "#F4F5EB", borderColor: "#D5E0CF", borderWidth: 1 },
+    quickStartIconContainer: { width: 38, height: 38, borderRadius: 19, backgroundColor: "#DDE9D4", alignItems: "center", justifyContent: "center" },
+    quickStartContent: { flex: 1, minWidth: 0, gap: 3 },
+    quickStartTitle: { fontSize: 16, fontWeight: "800", color: colors.primary },
+    quickStartDescription: { fontSize: 12, lineHeight: 16, color: "#34433A" },
+    guestActions: { gap: 9, marginTop: 14 },
+    guestText: { fontSize: 13, lineHeight: 19, textAlign: "center", color: "#46594D" },
+    guestButtons: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
+    primaryButton: { flexGrow: 1, flexBasis: 105, minHeight: 44, borderRadius: 22, backgroundColor: colors.primary, alignItems: "center", justifyContent: "center", padding: 10 },
+    primaryButtonText: { color: "#FFFFFF", fontSize: 14, fontWeight: "700" },
+    secondaryButton: { flexGrow: 1, flexBasis: 125, minHeight: 44, borderRadius: 22, backgroundColor: "#FFFFFF", borderColor: colors.primary, borderWidth: 1, alignItems: "center", justifyContent: "center", padding: 10 },
+    secondaryButtonText: { color: colors.primary, fontSize: 14, fontWeight: "700", textAlign: "center" },
+    pressed: { opacity: 0.78 },
 });

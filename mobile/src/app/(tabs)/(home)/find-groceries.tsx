@@ -1,3 +1,5 @@
+import BBOLoader from "@/components/BBOLoader";
+import BotanicalBackground from "@/components/BotanicalBackground";
 import { useState, useEffect, useCallback } from "react";
 
 import {
@@ -6,7 +8,6 @@ import {
     TextInput,
     Pressable,
     ScrollView,
-    ActivityIndicator,
     Alert,
     Linking,
 } from "react-native";
@@ -522,6 +523,10 @@ const handleVisitWebsite = async (
 
 
 
+            <BotanicalBackground variant="subtle" />
+
+
+
             <ScrollView
                 contentContainerStyle={styles.content}
                 keyboardShouldPersistTaps="handled"
@@ -672,10 +677,7 @@ const handleVisitWebsite = async (
 
                     <View style={styles.emptyCard}>
 
-                        <ActivityIndicator
-                            size="large"
-                            color="#3D622C"
-                        />
+                        <BBOLoader size="large" />
 
                         <Text style={styles.emptyText}>
                             Finding nearby locations...
