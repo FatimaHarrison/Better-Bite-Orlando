@@ -1,4 +1,3 @@
-legal.css
 /* ==================================================
    Better Bite Orlando
    Shared Privacy Policy and Terms and Conditions CSS
@@ -213,6 +212,11 @@ legal.css
   min-width: 0;
 }
 
+/* Contact remains discoverable without being a numbered legal section. */
+.legal-page .legal-toc .legal-toc-contact {
+  list-style: none;
+}
+
 .legal-page .legal-toc a {
   display: inline-block;
   padding: 3px 0;
@@ -406,7 +410,10 @@ legal.css
 .legal-page .legal-bottom {
   border-top: 1px solid var(--legal-border);
   padding-top: 24px;
-  text-align: right;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
 .legal-page .legal-back-top {
@@ -597,126 +604,4 @@ legal.css
   .legal-page .legal-bottom {
     display: none;
   }
-}
-
-/* ==========================================
-   USER GUIDE SCREENSHOTS
-========================================== */
-
-.guide-page .guide-image {
-  box-sizing: border-box;
-  width: 100%;
-  max-width: 1000px;
-  margin: 24px auto;
-  padding: 16px;
-  background-color: var(--bbo-white);
-  border: 1px solid #dce3d9;
-  border-radius: 12px;
-  text-align: center;
-}
-
-.guide-page .guide-image img {
-  display: block;
-  width: 100%;
-  max-width: 100%;
-  height: auto;
-  margin: 0 auto;
-  border-radius: 6px;
-}
-
-/* Small screenshots: Login and Password */
-
-.guide-page .guide-image-sm {
-  max-width: 400px;
-}
-
-/* Medium screenshots: Registration */
-
-.guide-page .guide-image-md {
-  max-width: 450px;
-}
-
-/* Large screenshots: Website features */
-
-.guide-page .guide-image-lg {
-  max-width: 1000px;
-}
-
-/* Screenshot captions */
-
-.guide-page .guide-image figcaption {
-  margin-top: 12px;
-  font-size: 0.875rem;
-  color: #536052;
-  text-align: center;
-}
-
-/* User Guide section spacing */
-
-.guide-page .guide-card {
-  padding: clamp(16px, 3vw, 32px);
-  margin-bottom: 24px;
-}
-
-.guide-page .guide-card h3 {
-  margin-top: 24px;
-  margin-bottom: 12px;
-}
-
-/* Mobile adjustments */
-
-@media (max-width: 576px) {
-  .guide-page .guide-image {
-    padding: 8px;
-    margin: 16px auto;
-  }
-}
-
-/* User Guide troubleshooting table */
-
-.guide-page .guide-table-wrap {
-  width: 100%;
-  overflow-x: auto;
-  margin: 20px 0;
-  border: 1px solid #d9e3d5;
-  border-radius: 8px;
-}
-
-.guide-page .guide-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin: 0;
-}
-
-.guide-page .guide-table th,
-.guide-page .guide-table td {
-  padding: 14px 18px;
-  border: 1px solid #d9e3d5;
-  text-align: left;
-  vertical-align: top;
-}
-
-/* Table header */
-
-.guide-page .guide-table th {
-  background-color: #e5f2df;
-  color: var(--bbo-primary);
-  font-weight: 700;
-}
-
-/* Alternating row colors */
-
-.guide-page .guide-table tbody tr:nth-child(odd) {
-  background-color: #ffffff;
-}
-
-.guide-page .guide-table tbody tr:nth-child(even) {
-  background-color: #f7faf5;
-}
-
-/* Problem column */
-
-.guide-page .guide-table td:first-child {
-  width: 35%;
-  font-weight: 600;
 }
