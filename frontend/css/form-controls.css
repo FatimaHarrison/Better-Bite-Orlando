@@ -1,0 +1,80 @@
+/* Better Bite Orlando - shared form feedback and password controls */
+.auth-split-page .input-container.password-control {
+  position: relative;
+  display: flex;
+  gap: 0;
+}
+.auth-split-page .input-container.password-control input {
+  padding-right: 54px;
+}
+.auth-split-page .password-toggle {
+  position: absolute;
+  right: 3px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--bbo-primary);
+  cursor: pointer;
+  z-index: 1;
+  padding: 0;
+}
+.auth-split-page .password-toggle svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+  color: inherit;
+  pointer-events: none;
+}
+.password-toggle:focus-visible {
+  outline: 2px solid var(--bbo-primary);
+  outline-offset: -2px;
+}
+.auth-split-page .input-container input[aria-invalid="true"] {
+  border-color: #b42318;
+}
+.auth-split-page .input-container input[aria-invalid="true"]:focus {
+  outline-color: #b42318;
+}
+.auth-split-page .register-consent input[aria-invalid="true"] {
+  outline: 2px solid #b42318;
+  outline-offset: 2px;
+}
+.form-field-error {
+  margin: 6px 0 0;
+  color: #b42318;
+  font-size: .875rem;
+  line-height: 1.5;
+}
+.form-field-error[hidden], .password-match:empty {
+  display: none;
+}
+.password-requirements {
+  margin-top: 12px;
+  padding: 14px 16px;
+  border: 1px solid #d9e6d3;
+  border-radius: 8px;
+  background: #f6f9f2;
+  color: var(--bbo-text-dark);
+  font-size: .875rem;
+  line-height: 1.5;
+}
+.password-requirements ul {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+}
+.password-requirements li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 5px;
+}
+.password-requirements li i { flex-shrink: 0; }
+.password-requirements .is-met, .password-match { color: #285a32; }
+.password-match { font-size: .875rem; margin: 6px 0 0; }
