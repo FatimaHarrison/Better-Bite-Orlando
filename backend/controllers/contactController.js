@@ -1,36 +1,6 @@
-import nodemailer from "nodemailer";
-
-let transporter = null;
-
-const getTransporter = () => {
-	if (!transporter) {
-		const host = process.env.SMTP_HOST;
-		const port = Number(process.env.SMTP_PORT);
-		const user = process.env.SMTP_USER;
-		const pass = process.env.SMTP_PASSWORD;
-
-		if (!user || !pass) {
-			throw new Error("SMTP configuration is missing");
-		}
-
-		transporter = nodemailer.createTransport({
-			host,
-			port,
-			secure: false,
-			auth: { user, pass },
-		});
-	}
-	return transporter;
-};
-
-// HTML entity encoder to prevent HTML injection / XSS
-const escapeHtml = (str = "") =>
-	String(str)
-		.replace(/&/g, "&amp;")
-		.replace(/</g, "&lt;")
-		.replace(/>/g, "&gt;")
-		.replace(/"/g, "&quot;")
-		.replace(/'/g, "&#39;");
+import { sendEmail } from "../services/emailService.js";
+import { escapeHtml } from "../templates/email/layout.js";
+import { contactReplyEmail } from "../templates/email/contactReply.js";
 
 // Email header sanitizer to prevent CRLF / header injection attacks
 const sanitizeHeader = (str = "") =>
@@ -113,13 +83,11 @@ const contactUs = async (req, res) => {
 				.json({ error: "Contact service is temporarily unavailable." });
 		}
 
-		const mailer = getTransporter();
-
 		// Sends message to internal team (Plain text + safely escaped HTML)
 		const teamMailOptions = {
-			from: `"${cleanName} (via Contact Form)" <${fromAddress}>`,
+			from: { name: `${cleanName} (via Contact Form)`, address: fromAddress },
 			to: teamAddress,
-			replyTo: `"${cleanName}" <${cleanEmail}>`,
+			replyTo: { name: cleanName, address: cleanEmail },
 			subject: `[Contact Form] ${cleanSubject}`,
 			text: `From: ${cleanName} (${cleanEmail})\nSubject: ${cleanSubject}\n\nMessage:\n${trimmedMessage}`,
 			html: `
@@ -136,30 +104,13 @@ const contactUs = async (req, res) => {
 			from: `"Better Bite Orlando" <${fromAddress}>`,
 			to: cleanEmail,
 			replyTo: teamAddress,
-			subject: `Thank you for reaching out: ${cleanSubject}`,
-			text: ``,
-			html: `
-                <p>Hello ${escapeHtml(cleanName)},</p><br />
-                <p>Thank you for contacting Better Bite Orlando.</p><br /> 
-	            <p>We've received your message and appreciate you taking the time to reach out. Our team 
-                will review your inquiry.</p><br /> 
-                <p><strong>Subject:</strong> ${escapeHtml(cleanSubject)}</p><br /> 
-                <p style="color: #666; font-size: 0.9em;"><em>This is an automated acknowledgement. 
-                Please do not include sensitive personal information in follow-up messages.</em></p><br />
-
-        
-                <p>Best regards,</p>
-	
-                <p>The Better Bite Orlando Team</p>
-
-	            <p>info@betterbiteorlando.com</p>
-      `,
+			...contactReplyEmail(cleanName, cleanSubject),
 		};
 
 		// Execute email sends concurrently
 		await Promise.all([
-			mailer.sendMail(teamMailOptions),
-			mailer.sendMail(autoReplyOptions),
+			sendEmail(teamMailOptions),
+			sendEmail(autoReplyOptions),
 		]);
 
 		return res.status(200).json({
