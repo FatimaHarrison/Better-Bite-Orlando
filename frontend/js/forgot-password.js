@@ -1,97 +1,79 @@
-/* Better Bite Orlando | forgot password */
-
+/* Better Bite Orlando - password recovery */
 document.addEventListener("DOMContentLoaded", () => {
-  // forgot password form
-  const forgotForm = document.getElementById("forgot-password-form");
+  const form = document.getElementById("forgot-password-form");
   const emailInput = document.getElementById("forgot-email");
   const status = document.getElementById("forgot-status");
-
-  // steps
   const step1 = document.getElementById("forgot-step-1");
   const step2 = document.getElementById("forgot-step-2");
+  const submitButton = form?.querySelector('button[type="submit"]');
+  if (!form || !emailInput || !status || !step1 || !step2 || !submitButton) return;
 
-  // left section
-  const leftTitle = document.getElementById("forgot-left-title");
-  const leftDescription = document.getElementById("forgot-left-description");
+  const messages = window.BBOStatusMessage;
+  const validation = window.BBOFormValidation.create(form, {
+    "forgot-email": (field) => {
+      const email = field.value.trim();
+      if (!email) return "Please enter your email address.";
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        return "Please enter a valid email address.";
+      }
+      return "";
+    },
+  });
+  let submitting = false;
 
-  // email confirmation
-  const sentEmailAddress = document.getElementById("sent-email-address");
-
-  // submit button
-  const submitButton = forgotForm?.querySelector('button[type="submit"]');
-
-  if (!forgotForm || !step1 || !step2 || !status || !submitButton) {
-    return;
-  }
-
-  // Handle from submission
-  forgotForm.addEventListener("submit", async (event) => {
+  form.addEventListener("submit", async (event) => {
     event.preventDefault();
-
-    // obtain email
-    const email = emailInput.value.trim();
-    emailInput.value = email;
-
-    // validate email
-    if (!emailInput.checkValidity()) {
-      emailInput.reportValidity();
+    if (submitting) return;
+    messages.clear(status);
+    emailInput.value = emailInput.value.trim();
+    if (!validation.validate()) {
+      messages.show(status, "error", "Please correct the highlighted fields.");
+      validation.focusFirst();
       return;
     }
-
-    // Disable button while processing
+    const email = emailInput.value;
+    submitting = true;
     submitButton.disabled = true;
-    status.textContent = "Processing your request...";
+    form.setAttribute("aria-busy", "true");
+    messages.show(status, "info", "Processing your request...");
 
     try {
-      // send request to backend
       const response = await fetch(
         `${window.BBO_CONFIG.API_BASE_URL}/auth/forgot-password`,
         {
           method: "POST",
-          headers: {
-                        "Content-Type": "application/json"
-          },
-                    body: JSON.stringify({ email })
-                    }
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email }),
+        },
       );
-
-      const result = await response.json();
-
-      //handle backend errors
-      if (!response.ok) {
-        status.textContent = result.error || "Unable to process your request.";
+      const result = await response.json().catch(() => null);
+      if (!response.ok || result?.status !== "success") {
+        messages.show(
+          status,
+          response.status === 429 ? "warning" : "error",
+          response.status === 429
+            ? "Too many requests. Please wait before trying again."
+            : "Unable to process your request. Please try again.",
+        );
         return;
       }
-
-      //frontend only confirmation purpose test
-
-      //hide step 1
+      // Use identical confirmation wording for registered and unknown addresses.
+      document.getElementById("sent-email-address").textContent = email;
+      document.getElementById("recovery-title").textContent = "Check Your Email";
+      document.getElementById("recovery-description").textContent =
+        "Follow the instructions to get back into your account.";
+      document.title = "Check Your Email | Better Bite Orlando";
+      messages.clear(status);
       step1.hidden = true;
-
-      // show step 2
       step2.hidden = false;
-
-      // update left section
-      leftTitle.textContent = "Check Your Email";
-
-      leftDescription.textContent =
-        "If an accont exists for this email, a password reset link will be sent.";
-
-      // display email address
-      sentEmailAddress.textContent = email;
-
-      // remove front only preview notice
-      const demoNotice = document.querySelector(".demo-notice");
-
-      if (demoNotice) {
-        demoNotice.hidden = true;
-      }
+      document.getElementById("recovery-success-title").focus();
     } catch (error) {
       console.error("Password recovery request failed:", error);
-      status.textContent = "Unable to process your request. Please try again.";
+      messages.show(status, "error", "Unable to process your request. Please try again.");
     } finally {
-      // enable submit button
+      submitting = false;
       submitButton.disabled = false;
+      form.removeAttribute("aria-busy");
     }
   });
 });
