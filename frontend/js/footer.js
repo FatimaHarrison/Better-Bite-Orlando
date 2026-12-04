@@ -54,10 +54,7 @@ async function loadFooter() {
     const logo = container.querySelector("#footer-logo");
 
     if (logo) {
-      logo.src = new URL(
-        "logos/better-bit-orlando-logo-horizontal.png",
-        frontendUrl,
-      ).href;
+      logo.src = new URL("logos/better-bit-orlando-logo-horizontal.png", frontendUrl).href;
     }
     // set the home link to the correct index.html path
     const homeLink = container.querySelector("#footer-home-link");

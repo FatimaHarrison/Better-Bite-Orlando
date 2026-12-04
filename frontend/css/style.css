@@ -152,12 +152,7 @@ main {
   border-radius: 50% 0 0 0;
   opacity: 0.98;
 
-  mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    rgba(0, 0, 0, 0.3) 15%,
-    black 45%
-  );
+  mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.3) 15%, black 45%);
 }
 
 .card-content {
@@ -787,12 +782,7 @@ main {
   border-radius: 50% 0 0 0;
   opacity: 0.98;
 
-  mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    rgba(0, 0, 0, 0.3) 15%,
-    black 50%
-  );
+  mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.3) 15%, black 50%);
 }
 
 /* ==========================================

@@ -1,338 +1,225 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
 
-<head>
-    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-
-    <meta
-        name="description"
-        content="Discover nutritious and affordable restaurants in Orlando."
-    >
+    <meta name="description" content="Discover nutritious and affordable restaurants in Orlando." />
 
     <title>Healthy Restaurants | Better Bite Orlando</title>
 
     <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-        rel="stylesheet"
-    >
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
 
     <!-- Bootstrap Icons -->
-    <link
-        rel="stylesheet"
-        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
-    >
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" />
 
     <!-- Bootstrap Custom Theme -->
-    <link
-        rel="stylesheet"
-        href="../css/bootstrap-custom.min.css"
-    >
+    <link rel="stylesheet" href="../css/bootstrap-custom.min.css" />
 
     <!-- Global Theme -->
-    <link rel="stylesheet" href="../css/theme.css">
+    <link rel="stylesheet" href="../css/theme.css" />
 
     <!-- Shared Components -->
-    <link rel="stylesheet" href="../css/navbar.css">
-    <link rel="stylesheet" href="../css/footer.css">
+    <link rel="stylesheet" href="../css/navbar.css" />
+    <link rel="stylesheet" href="../css/footer.css" />
 
     <!-- Restaurant Page -->
-    <link rel="stylesheet" href="../css/restaurants.css">
-    <link rel="stylesheet" href="../css/favorite-button.css">
-    <link rel="stylesheet" href="../css/toast.css">
+    <link rel="stylesheet" href="../css/restaurants.css" />
+    <link rel="stylesheet" href="../css/favorite-button.css" />
+    <link rel="stylesheet" href="../css/toast.css" />
 
     <!-- Leaflet Map CSS -->
-<link
-    rel="stylesheet"
-    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 
-</head>
+    <!-- Website Favicons -->
+    <link rel="icon" href="../favicon/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="16x16" href="../favicon/favicon-16x16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicon/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-touch-icon.png" />
+    <link rel="manifest" href="../favicon/site.webmanifest" />
+  </head>
 
-
-<body>
-
-     <!-- Shared Navigation -->
+  <body>
+    <!-- Shared Navigation -->
     <div id="site-navbar"></div>
 
     <main>
+      <!-- HERO SECTION -->
+      <section class="hero">
+        <div class="hero-content">
+          <h1>Healthy Restaurants in Orlando</h1>
 
-        <!-- HERO SECTION -->
-        <section class="hero">
+          <p>Find nutritious and affordable meals at local restaurants.</p>
+        </div>
+      </section>
 
-            <div class="hero-content">
-                <h1>Healthy Restaurants in Orlando</h1>
+      <!-- FILTER PANEL -->
+      <section class="filter-panel">
+        <div class="filter-group distance-group">
+          <label for="distance"> Search Radius </label>
 
-                <p>
-                    Find nutritious and affordable meals at local restaurants.
-                </p>
-            </div>
+          <select id="distance">
+            <option value="1">1 mile</option>
+            <option value="3">3 miles</option>
+            <option value="5">5 miles</option>
+            <option value="10">10 miles</option>
+            <option value="15" selected>15 miles</option>
+            <option value="20">20 miles</option>
+          </select>
+        </div>
 
-        </section>
+        <div class="filter-group dietary-group">
+          <label>Dietary Preference</label>
 
-
-        <!-- FILTER PANEL -->
-        <section class="filter-panel">
-
-            <div class="filter-group distance-group">
-
-                <label for="distance">
-                    Search Radius
-                </label>
-
-                <select id="distance">
-                    <option value="1">1 mile</option>
-                    <option value="3">3 miles</option>
-                    <option value="5">5 miles</option>
-                    <option value="10" >10 miles</option>
-                    <option value="15" selected >15 miles</option>
-                    <option value="20">20 miles</option>
-                </select>
-
-            </div>
-
-
-            <div class="filter-group dietary-group">
-
-                <label>Dietary Preference</label>
-
-                <div class="diet-options">
-
-                    <!-- All -->
-                    <button
-                        type="button"
-                        id="allRestaurantsBtn"
-                        class="dietary-option dietary-all active"
-                        aria-pressed="true"
-                        >
-                        <i class="bi bi-grid" aria-hidden="true"></i>
-                        All Restaurants
-                    </button>
-
-                    <label class="dietary-option dietary-vegetarian">
-                        <input type="checkbox" value="vegetarian">
-                        <i class="bi bi-tree" aria-hidden="true"></i>
-                        Vegetarian
-                    </label>
-
-                    <label class="dietary-option dietary-vegan">
-                        <input type="checkbox" value="vegan">
-                        <i class="bi bi-flower1" aria-hidden="true"></i>
-                        Vegan
-                    </label>
-
-                    <label class="dietary-option dietary-gluten-free">
-                        <input type="checkbox" value="gluten_free">
-                        <i class="bi bi-shield-check" aria-hidden="true"></i>
-                        Gluten-Free
-                    </label>
-
-                    <label class="dietary-option dietary-organic">
-                        <input type="checkbox" value="organic">
-                        <i class="bi bi-stars" aria-hidden="true"></i>
-                        Organic
-                    </label>
-
-                </div>
-
-            </div>
-
-
-            <div class="filter-group location-group">
-
-                <label for="location">ZIP Code</label>
-
-                    <div class="input-group restaurant-zip-input">
-
-                    <span class="input-group-text" aria-hidden="true">
-                        <i class="bi bi-geo-alt"></i>
-                    </span>
-
-                    <input
-                        id="location"
-                        class="form-control"
-                        type="text"
-                        placeholder="Enter ZIP code"
-                        inputmode="numeric"
-                        pattern="[0-9]{5}"
-                        maxlength="5"
-                    >
-
-                </div>
-
-            </div>
-
-
-
-
-            <div class="filter-group cuisine-group">
-
-                <label for="cuisine">Cuisine</label>
-
-                <select id="cuisine">
-                    <option value="">All Cuisines</option>
-                    <option value="Mexican">Mexican</option>
-                    <option value="Italian">Italian</option>
-                    <option value="American">American</option>
-                    <option value="Asian">Asian</option>
-                </select>
-
-            </div>
-
-
-            <button
-                 id="searchBtn"
-                 type="button"
-                 class="search-button"
-            >
-                Search
-                <i class="bi bi-search ms-2" aria-hidden="true"></i>
+          <div class="diet-options">
+            <!-- All -->
+            <button type="button" id="allRestaurantsBtn" class="dietary-option dietary-all active" aria-pressed="true">
+              <i class="bi bi-grid" aria-hidden="true"></i>
+              All Restaurants
             </button>
 
-        </section>
+            <label class="dietary-option dietary-vegetarian">
+              <input type="checkbox" value="vegetarian" />
+              <i class="bi bi-tree" aria-hidden="true"></i>
+              Vegetarian
+            </label>
 
+            <label class="dietary-option dietary-vegan">
+              <input type="checkbox" value="vegan" />
+              <i class="bi bi-flower1" aria-hidden="true"></i>
+              Vegan
+            </label>
 
-        <!-- RESTAURANT CONTENT -->
-        <section class="restaurant-layout" id="restaurants">
+            <label class="dietary-option dietary-gluten-free">
+              <input type="checkbox" value="gluten_free" />
+              <i class="bi bi-shield-check" aria-hidden="true"></i>
+              Gluten-Free
+            </label>
 
-
-            <!-- LEFT RESTAURANT GRID -->
-            <div class="restaurant-column">
-
-
-
-                <div class="results-heading">
-
-                    <h2>
-                        Results (<span id="resultCount">0</span>)
-                    </h2>
-
-                    <div class="results-sort">
-
-                        <label for="restaurant-sort">
-                            Sort by
-                        </label>
-
-                        <select
-                            id="restaurant-sort"
-                            class="form-select"
-                            >
-                            <option value="distance">Distance</option>
-                            <option value="name">Name</option>
-                        </select>
-
-                    </div>
-                </div>
-
-
-
-                <p id="restaurantDietaryNote"
-                   class="restaurant-dietary-note"
-                   hidden>
-                    Dietary tags come from place listings and are not independently verified.
-                    Confirm ingredients and allergen cross-contact directly with the restaurant.
-                </p>
-
-
-                <div id="restaurantGrid" class="restaurant-grid">
-
-                    <!-- RESTAURANTS GENERATED BY JAVASCRIPT -->
-
-                </div>
-
-
-                <p id="emptyMessage" class="empty-message" hidden>
-                    No restaurants found. Try changing your filters.
-                </p>
-
-            </div>
-
-
-            <!-- RIGHT DETAILS PANEL -->
-            <aside class="restaurant-map-column">
-
-                 <div
-                    id="restaurant-map"
-                    role="region"
-                    aria-label="Map showing nearby restaurants"
-                ></div>
-
-
-            </aside>
-
-
-        </section>
-
-
-        <!-- Restaurant Details modal -->
-        <div
-            class="modal fade"
-            id="restaurantDetailsModal"
-            tabindex="-1"
-            aria-labelledby="restaurantDetailsModalLabel"
-            aria-hidden="true"
-        >
-        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
-
-            <div class="modal-content restaurant-details-modal">
-
-                <!-- modal header -->
-                 <div class="modal-header">
-
-                    <h2
-                        class="modal-title fs-5"
-                        id="restaurantDetailsModalLabel"
-                    >
-                        Restaurant Details
-                    </h2>
-
-                    <button
-                        type="button"
-                        class="btn-close"
-                        data-bs-dismiss="modal"
-                        aria-label="Close"
-                        ></button>
-
-
-                 </div>
-
-                 <!-- modal body-->
-                  <div
-                    class="modal-body"
-                    id="detailsContent"
-                    >
-                 <!-- restaurant information genered by js-->
-                </div>
-
-            </div>
-
+            <label class="dietary-option dietary-organic">
+              <input type="checkbox" value="organic" />
+              <i class="bi bi-stars" aria-hidden="true"></i>
+              Organic
+            </label>
+          </div>
         </div>
-     </div>
-        <!-- FAVORITES SECTION -->
-        <section class="favorites-section" id="favorites">
 
-            <h2>Your Favorite Restaurants</h2>
+        <div class="filter-group location-group">
+          <label for="location">ZIP Code</label>
 
-            <div id="favoriteList" class="favorite-list">
+          <div class="input-group restaurant-zip-input">
+            <span class="input-group-text" aria-hidden="true">
+              <i class="bi bi-geo-alt"></i>
+            </span>
 
-                <p>You haven't saved any favorites yet.</p>
+            <input
+              id="location"
+              class="form-control"
+              type="text"
+              placeholder="Enter ZIP code"
+              inputmode="numeric"
+              pattern="[0-9]{5}"
+              maxlength="5"
+            />
+          </div>
+        </div>
 
+        <div class="filter-group cuisine-group">
+          <label for="cuisine">Cuisine</label>
+
+          <select id="cuisine">
+            <option value="">All Cuisines</option>
+            <option value="Mexican">Mexican</option>
+            <option value="Italian">Italian</option>
+            <option value="American">American</option>
+            <option value="Asian">Asian</option>
+          </select>
+        </div>
+
+        <button id="searchBtn" type="button" class="search-button">
+          Search
+          <i class="bi bi-search ms-2" aria-hidden="true"></i>
+        </button>
+      </section>
+
+      <!-- RESTAURANT CONTENT -->
+      <section class="restaurant-layout" id="restaurants">
+        <!-- LEFT RESTAURANT GRID -->
+        <div class="restaurant-column">
+          <div class="results-heading">
+            <h2>Results (<span id="resultCount">0</span>)</h2>
+
+            <div class="results-sort">
+              <label for="restaurant-sort"> Sort by </label>
+
+              <select id="restaurant-sort" class="form-select">
+                <option value="distance">Distance</option>
+                <option value="name">Name</option>
+              </select>
+            </div>
+          </div>
+
+          <p id="restaurantDietaryNote" class="restaurant-dietary-note" hidden>
+            Dietary tags come from place listings and are not independently verified. Confirm ingredients and allergen
+            cross-contact directly with the restaurant.
+          </p>
+
+          <div id="restaurantGrid" class="restaurant-grid">
+            <!-- RESTAURANTS GENERATED BY JAVASCRIPT -->
+          </div>
+
+          <p id="emptyMessage" class="empty-message" hidden>No restaurants found. Try changing your filters.</p>
+        </div>
+
+        <!-- RIGHT DETAILS PANEL -->
+        <aside class="restaurant-map-column">
+          <div id="restaurant-map" role="region" aria-label="Map showing nearby restaurants"></div>
+        </aside>
+      </section>
+
+      <!-- Restaurant Details modal -->
+      <div
+        class="modal fade"
+        id="restaurantDetailsModal"
+        tabindex="-1"
+        aria-labelledby="restaurantDetailsModalLabel"
+        aria-hidden="true"
+      >
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+          <div class="modal-content restaurant-details-modal">
+            <!-- modal header -->
+            <div class="modal-header">
+              <h2 class="modal-title fs-5" id="restaurantDetailsModalLabel">Restaurant Details</h2>
+
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
 
-        </section>
+            <!-- modal body-->
+            <div class="modal-body" id="detailsContent">
+              <!-- restaurant information genered by js-->
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- FAVORITES SECTION -->
+      <section class="favorites-section" id="favorites">
+        <h2>Your Favorite Restaurants</h2>
 
-
+        <div id="favoriteList" class="favorite-list">
+          <p>You haven't saved any favorites yet.</p>
+        </div>
+      </section>
     </main>
 
-     <!-- Shared Footer -->
+    <!-- Shared Footer -->
     <div id="footer-container"></div>
 
     <!-- Boostrat JS -->
@@ -347,15 +234,14 @@
     <script src="../js/navbar.js"></script>
     <script src="../js/footer.js"></script>
 
-<!-- Leaflet Map JavaScript -->
-<script
-    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
-    crossorigin=""
-></script>
+    <!-- Leaflet Map JavaScript -->
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
 
-<!-- Healthy Restaurants Functionality -->
-<script src="../js/restaurants.js"></script>
-
-</body>
+    <!-- Healthy Restaurants Functionality -->
+    <script src="../js/restaurants.js"></script>
+  </body>
 </html>

@@ -30,11 +30,7 @@ const registerUser = async (req, res) => {
       });
     }
 
-    if (
-      firstName.trim().length > 50 ||
-      lastName.trim().length > 50 ||
-      email.trim().length > 100
-    ) {
+    if (firstName.trim().length > 50 || lastName.trim().length > 50 || email.trim().length > 100) {
       return res.status(400).json({
         error: "Registration field length is invalid",
       });
@@ -110,11 +106,7 @@ const loginUser = async (req, res) => {
   try {
     const { email, password } = req.body || {};
 
-    if (
-      typeof email !== "string" ||
-      !email.trim() ||
-      typeof password !== "string"
-    ) {
+    if (typeof email !== "string" || !email.trim() || typeof password !== "string") {
       return res.status(400).json({
         error: "Email and password are required",
       });
@@ -239,11 +231,7 @@ const forgotPassword = async (req, res) => {
 const resetPassword = async (req, res) => {
   const { token, password } = req.body || {};
 
-  if (
-    typeof token !== "string" ||
-    !/^[a-f0-9]{64}$/.test(token) ||
-    typeof password !== "string"
-  ) {
+  if (typeof token !== "string" || !/^[a-f0-9]{64}$/.test(token) || typeof password !== "string") {
     return res.status(400).json({
       error: "A valid reset token and new password are required",
     });
@@ -381,8 +369,7 @@ const getCurrentUser = async (req, res) => {
           notificationPreferences: {
             emailNotifications: savedPreferences?.email_notifications ?? true,
 
-            recipeRecommendations:
-              savedPreferences?.recipe_recommendations ?? true,
+            recipeRecommendations: savedPreferences?.recipe_recommendations ?? true,
 
             localFoodEvents: savedPreferences?.local_food_events ?? false,
 
@@ -447,11 +434,7 @@ const updateProfile = async (req, res) => {
 
     const { firstName, lastName, zipcode, dietaryPreferences } = req.body || {};
 
-    if (
-      typeof firstName !== "string" ||
-      typeof lastName !== "string" ||
-      typeof zipcode !== "string"
-    ) {
+    if (typeof firstName !== "string" || typeof lastName !== "string" || typeof zipcode !== "string") {
       return res.status(400).json({
         error: "Invalid profile information",
       });
@@ -478,14 +461,9 @@ const updateProfile = async (req, res) => {
       (dietaryPreferences === null ||
         typeof dietaryPreferences !== "object" ||
         Array.isArray(dietaryPreferences) ||
-        [
-          "vegetarian",
-          "vegan",
-          "glutenFree",
-          "organic",
-          "lowCarb",
-          "highProtein",
-        ].some((key) => typeof dietaryPreferences[key] !== "boolean"))
+        ["vegetarian", "vegan", "glutenFree", "organic", "lowCarb", "highProtein"].some(
+          (key) => typeof dietaryPreferences[key] !== "boolean"
+        ))
     ) {
       return res.status(400).json({
         error: "Invalid dietary preferences",
@@ -529,7 +507,7 @@ const updateProfile = async (req, res) => {
         }
 
         return user;
-      }),
+      })
     );
 
     return res.status(200).json({
@@ -569,21 +547,14 @@ const saveNotificationPreferences = async (req, res) => {
     const notificationPreferences = req.body?.notificationPreferences;
 
     //3. validate settings
-    const requiredSettings = [
-      "emailNotifications",
-      "recipeRecommendations",
-      "localFoodEvents",
-      "newResources",
-    ];
+    const requiredSettings = ["emailNotifications", "recipeRecommendations", "localFoodEvents", "newResources"];
 
     if (
       !notificationPreferences ||
       typeof notificationPreferences !== "object" ||
       Array.isArray(notificationPreferences) ||
       Object.keys(notificationPreferences).length !== requiredSettings.length ||
-      requiredSettings.some(
-        (key) => typeof notificationPreferences[key] !== "boolean",
-      )
+      requiredSettings.some((key) => typeof notificationPreferences[key] !== "boolean")
     ) {
       return res.status(400).json({
         error: "Invalid notification preferences",
@@ -616,9 +587,7 @@ const saveNotificationPreferences = async (req, res) => {
       new_resources: notificationPreferences.newResources,
     };
 
-    await retryPreferenceWrite(() =>
-      upsertUserPreferences(prisma, userId, notificationData),
-    );
+    await retryPreferenceWrite(() => upsertUserPreferences(prisma, userId, notificationData));
 
     // 5. return success
 
@@ -691,10 +660,7 @@ const changePassword = async (req, res) => {
     }
 
     // compare the entered pass with the stored hash
-    const isCurrentPasswordValid = await bcrypt.compare(
-      currentPassword,
-      user.passwordHash,
-    );
+    const isCurrentPasswordValid = await bcrypt.compare(currentPassword, user.passwordHash);
 
     if (!isCurrentPasswordValid) {
       return res.status(400).json({

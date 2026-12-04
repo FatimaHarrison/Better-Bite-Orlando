@@ -24,9 +24,12 @@ document.addEventListener("DOMContentLoaded", () => {
     invalid.hidden = false;
     title.textContent = "Reset Link Unavailable";
     description.textContent = "Request a new link to securely access your account.";
-    messages.show(document.getElementById("reset-invalid-status"), "error",
+    messages.show(
+      document.getElementById("reset-invalid-status"),
+      "error",
       "This password reset link is no longer valid. Please request a new link to continue.",
-      "Invalid or expired reset link");
+      "Invalid or expired reset link"
+    );
     window.history.replaceState(null, "", window.location.pathname);
     document.getElementById("reset-invalid-title").focus();
   }
@@ -39,9 +42,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const validator = window.BBOFormValidation.create(form, {
     "new-password": (field) => controls.validationError(field.value),
-    "confirm-password": (field) => !field.value
-      ? "Please confirm your password."
-      : field.value !== password.value ? "Passwords do not match." : "",
+    "confirm-password": (field) =>
+      !field.value ? "Please confirm your password." : field.value !== password.value ? "Passwords do not match." : "",
   });
   controls.initVisibility(form);
   controls.initRequirements(password, document.getElementById("reset-requirements"));
@@ -77,9 +79,13 @@ document.addEventListener("DOMContentLoaded", () => {
           showInvalid();
           return;
         }
-        messages.show(status, response.status === 429 ? "warning" : "error",
-          response.status === 429 ? "Too many attempts. Please wait before trying again."
-            : result?.error || "Unable to reset your password.");
+        messages.show(
+          status,
+          response.status === 429 ? "warning" : "error",
+          response.status === 429
+            ? "Too many attempts. Please wait before trying again."
+            : result?.error || "Unable to reset your password."
+        );
         return;
       }
       if (result?.status !== "success") throw new Error("Unexpected reset response");

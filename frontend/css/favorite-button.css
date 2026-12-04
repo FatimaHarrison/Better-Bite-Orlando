@@ -2,52 +2,52 @@
 
 /* Default favorite button */
 .favorite-button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 
-    width: 40px;
-    height: 40px;
-    flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
 
-    background-color: var(--bbo-white);
-    color: var(--bbo-primary);
+  background-color: var(--bbo-white);
+  color: var(--bbo-primary);
 
-    border: 1px solid #d3ded3;
-    border-radius: 50%;
+  border: 1px solid #d3ded3;
+  border-radius: 50%;
 
-    font-size: 20px;
-    cursor: pointer;
+  font-size: 20px;
+  cursor: pointer;
 
-    transition:
-        background-color 0.2s ease,
-        color 0.2s ease,
-        transform 0.2s ease;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
 }
 
 /* Hover effect */
 .favorite-button:hover {
-    background-color: var(--bbo-favorite-background, #fff1f1);
-    color: var(--bbo-favorite-active, #b42318);
-    transform: scale(1.08);
+  background-color: var(--bbo-favorite-background, #fff1f1);
+  color: var(--bbo-favorite-active, #b42318);
+  transform: scale(1.08);
 }
 
 /* Saved favorite */
 .favorite-button[aria-pressed="true"] {
-    background-color: var(--bbo-favorite-background, #fff1f1);
-    color: var(--bbo-favorite-active, #b42318);
-    border-color: var(--bbo-favorite-active, #b42318);
+  background-color: var(--bbo-favorite-background, #fff1f1);
+  color: var(--bbo-favorite-active, #b42318);
+  border-color: var(--bbo-favorite-active, #b42318);
 }
 
 /* Keyboard accessibility */
 .favorite-button:focus-visible {
-    outline: 3px solid var(--bbo-primary);
-    outline-offset: 3px;
+  outline: 3px solid var(--bbo-primary);
+  outline-offset: 3px;
 }
 
 /* API request in progress */
 .favorite-button:disabled {
-    opacity: 0.6;
-    cursor: wait;
-    transform: none;
+  opacity: 0.6;
+  cursor: wait;
+  transform: none;
 }

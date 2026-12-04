@@ -6,8 +6,8 @@ const loginStatus = document.getElementById("login-status");
 if (loginForm) {
   window.BBOPasswordField.initVisibility(loginForm);
   const validator = window.BBOFormValidation.create(loginForm, {
-    email: (field) => field.value.trim() ? "" : "Please enter your email address.",
-    password: (field) => field.value ? "" : "Please enter your password.",
+    email: (field) => (field.value.trim() ? "" : "Please enter your email address."),
+    password: (field) => (field.value ? "" : "Please enter your password."),
   });
   loginForm.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -28,20 +28,17 @@ if (loginForm) {
     window.BBOStatusMessage.show(loginStatus, "info", "Signing in...");
 
     try {
-      const response = await fetch(
-        `${window.BBO_CONFIG.API_BASE_URL}/auth/login`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          credentials: "include",
-          body: JSON.stringify({
-            email,
-            password,
-          }),
+      const response = await fetch(`${window.BBO_CONFIG.API_BASE_URL}/auth/login`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
         },
-      );
+        credentials: "include",
+        body: JSON.stringify({
+          email,
+          password,
+        }),
+      });
 
       const result = await response.json().catch((error) => {
         if (response.ok) throw error;
@@ -54,15 +51,17 @@ if (loginForm) {
           response.status === 429 ? "warning" : "error",
           response.status === 429
             ? "Too many attempts. Please wait before trying again."
-            : response.status === 401 ? "Invalid email or password." : result?.error || "Unable to sign in.",
+            : response.status === 401
+              ? "Invalid email or password."
+              : result?.error || "Unable to sign in."
         );
         return;
       }
 
       window.BBOStatusMessage.show(loginStatus, "success", "Login successful!");
 
-        // redirect uset to My Account
-        window.location.href = 'profile.html';
+      // redirect uset to My Account
+      window.location.href = "profile.html";
 
       // Redirect and authenticated navigation
       // will be implemented after session testing.

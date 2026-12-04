@@ -21,10 +21,7 @@
     />
 
     <!-- Bootstrap Icons -->
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
-    />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" />
 
     <!-- Shared Site CSS -->
     <link rel="stylesheet" href="../css/bootstrap-custom.min.css" />
@@ -35,6 +32,13 @@
     <!-- Contact Page CSS -->
     <link rel="stylesheet" href="../css/contact.css" />
     <link rel="stylesheet" href="../css/status-message.css" />
+
+    <!-- Website Favicons -->
+    <link rel="icon" href="../favicon/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="16x16" href="../favicon/favicon-16x16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicon/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-touch-icon.png" />
+    <link rel="manifest" href="../favicon/site.webmanifest" />
   </head>
 
   <body>
@@ -47,22 +51,14 @@
         <!-- PAGE INTRODUCTION -->
         <h1>Contact Us</h1>
 
-        <p class="contact-intro">
-          Have a question, suggestion, or need assistance? We'd love to hear
-          from you.
-        </p>
+        <p class="contact-intro">Have a question, suggestion, or need assistance? We'd love to hear from you.</p>
 
         <div class="contact-card">
           <!-- CONTACT FORM SECTION -->
-          <section
-            class="contact-form-section"
-            aria-labelledby="contact-form-heading"
-          >
+          <section class="contact-form-section" aria-labelledby="contact-form-heading">
             <h2 id="contact-form-heading">Send us a message</h2>
 
-            <p class="contact-required-note">
-              Fields marked with an asterisk (*) are required.
-            </p>
+            <p class="contact-required-note">Fields marked with an asterisk (*) are required.</p>
 
             <form id="form-group" novalidate>
               <!-- FULL NAME -->
@@ -114,19 +110,12 @@
                   <span class="required" aria-hidden="true">*</span>
                 </label>
 
-                <select
-                  id="subject"
-                  name="subject"
-                  aria-describedby="subject-error"
-                  required
-                >
+                <select id="subject" name="subject" aria-describedby="subject-error" required>
                   <option value="">Select a Subject</option>
 
                   <option value="General Question">General Question</option>
 
-                  <option value="Feedback or Suggestion">
-                    Feedback or Suggestion
-                  </option>
+                  <option value="Feedback or Suggestion">Feedback or Suggestion</option>
 
                   <option value="Report a Problem">Report a Problem</option>
 
@@ -155,9 +144,7 @@
                   required
                 ></textarea>
 
-                <small id="message-character-count" class="character-count">
-                  0 / 1000
-                </small>
+                <small id="message-character-count" class="character-count"> 0 / 1000 </small>
 
                 <small id="message-error" class="error-message"></small>
               </div>
@@ -170,18 +157,10 @@
                 aria-live="polite"
                 tabindex="-1"
                 hidden
-              >
-              </div>
+              ></div>
 
               <!-- ERROR MESSAGE -->
-              <div
-                id="errorMessage"
-                class="status-message"
-                role="alert"
-                tabindex="-1"
-                hidden
-              >
-              </div>
+              <div id="errorMessage" class="status-message" role="alert" tabindex="-1" hidden></div>
 
               <!-- SUBMIT BUTTON -->
               <button type="submit" class="contact-btn">
@@ -193,10 +172,7 @@
           </section>
 
           <!-- CONTACT INFORMATION SECTION -->
-          <aside
-            class="contact-info"
-            aria-label="Better Bite Orlando contact information"
-          >
+          <aside class="contact-info" aria-label="Better Bite Orlando contact information">
             <!-- EMAIL -->
             <div class="info-block">
               <h3>
@@ -205,9 +181,7 @@
               </h3>
 
               <p>
-                <a href="mailto:info@betterbiteorlando.com">
-                  info@betterbiteorlando.com
-                </a>
+                <a href="mailto:info@betterbiteorlando.com"> info@betterbiteorlando.com </a>
               </p>
             </div>
 
@@ -228,10 +202,7 @@
                 Our Mission
               </h3>
 
-              <p>
-                Helping Orlando families find healthy food, restaurants,
-                recipes, and nutrition resources.
-              </p>
+              <p>Helping Orlando families find healthy food, restaurants, recipes, and nutrition resources.</p>
 
               <img
                 src="../images/contact-orlando.jpg"

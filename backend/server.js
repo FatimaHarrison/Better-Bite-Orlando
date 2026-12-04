@@ -31,7 +31,7 @@ app.use(
     origin: allowedOrigins,
     credentials: true,
     methods: ["GET", "HEAD", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-  }),
+  })
 );
 
 // Protect state-changing requests from unauthorized origins
@@ -42,10 +42,7 @@ app.use((req, res, next) => {
 
   const origin = req.get("Origin");
 
-  if (
-    process.env.COOKIE_SAME_SITE === "none" &&
-    !allowedOrigins.includes(origin)
-  ) {
+  if (process.env.COOKIE_SAME_SITE === "none" && !allowedOrigins.includes(origin)) {
     return res.status(403).json({
       status: "error",
       error: "Request origin is not allowed",

@@ -6,13 +6,13 @@ const router = express.Router();
 
 // Endpoint-specific rate limiter: 5 requests per 15 minutes per IP
 const contactLimiter = rateLimit({
-	windowMs: 15 * 60 * 1000,
-	max: 5,
-	standardHeaders: true,
-	legacyHeaders: false,
-	message: {
-		error: "Too many contact requests from this IP address. Please try again after 15 minutes.",
-	},
+  windowMs: 15 * 60 * 1000,
+  max: 5,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: {
+    error: "Too many contact requests from this IP address. Please try again after 15 minutes.",
+  },
 });
 
 // POST /contact

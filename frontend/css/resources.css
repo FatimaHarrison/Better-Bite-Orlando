@@ -21,13 +21,7 @@ body {
 .resources-hero {
   overflow: hidden;
 
-  background:
-   linear-gradient(
-        110deg,
-        #F4F1E8 0%,
-        #EDF5EE 55%,
-        #DCEBD7 100%
-    );
+  background: linear-gradient(110deg, #f4f1e8 0%, #edf5ee 55%, #dcebd7 100%);
 }
 
 .resources-hero-layout {
@@ -198,19 +192,19 @@ body {
 /* Learn & Discover - Green */
 .panel-green .panel-heading > i,
 .panel-green .item-icon {
-    color: #356B35;
+  color: #356b35;
 }
 
 /* Help & Support - Orange */
 .panel-orange .panel-heading > i,
 .panel-orange .item-icon {
-    color: var(--bbo-orange-text);
+  color: var(--bbo-orange-text);
 }
 
 /* About & Legal - Purple */
 .panel-purple .panel-heading > i,
 .panel-purple .item-icon {
-    color: #7945A6;
+  color: #7945a6;
 }
 
 .panel-heading h2 {
@@ -260,15 +254,15 @@ body {
 }
 
 .item-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
-    flex-shrink: 0;
-    width: 48px;
+  flex-shrink: 0;
+  width: 48px;
 
-    text-align: center;
-    font-size: 28px;
+  text-align: center;
+  font-size: 28px;
 }
 
 .item-text {
@@ -321,9 +315,6 @@ a.resource-item:focus-visible {
   font-weight: 500;
   color: var(--bbo-text-muted);
 }
-
-
-
 
 /* Tablet */
 

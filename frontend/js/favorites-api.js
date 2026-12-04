@@ -1,92 +1,76 @@
 /* BBO Shared favorites API */
 
 window.BBOFavorites = (() => {
+  const API_URL = `${window.BBO_CONFIG.API_BASE_URL}/favorites`;
 
-    const API_URL = `${window.BBO_CONFIG.API_BASE_URL}/favorites`;
+  // Shared API request handler
+  async function request(endpoint = "", options = {}) {
+    const response = await fetch(`${API_URL}${endpoint}`, {
+      ...options,
+      credentials: "include",
+      headers: {
+        "Content-Type": "application/json",
+        ...options.headers,
+      },
+    });
 
-    // Shared API request handler
-    async function request(endpoint = "", options = {}) {
+    const result = await response.json();
 
-        const response = await fetch(`${API_URL}${endpoint}`, {
-            ...options,
-            credentials: "include",
-            headers: {
-                "Content-Type": "application/json",
-                ...options.headers
-            }
-        });
+    if (!response.ok) {
+      const error = new Error(result.error || "Favorites request failed");
 
-        const result = await response.json();
+      error.status = response.status;
 
-        if(!response.ok) {
-            const error = new Error(
-                result.error || "Favorites request failed"
-            );
-
-            error.status = response.status;
-
-            throw error;
-        }
-
-        return result;
+      throw error;
     }
 
-    // retrieve all fav or filter by type
-    async function getFavorites(type = "") {
+    return result;
+  }
 
-        const query = type
-        ? `?type=${encodeURIComponent(type)}`
-        : "";
+  // retrieve all fav or filter by type
+  async function getFavorites(type = "") {
+    const query = type ? `?type=${encodeURIComponent(type)}` : "";
 
-        const result = await request(query);
+    const result = await request(query);
 
-        return result.data;
-    }
+    return result.data;
+  }
 
-    // retrieve a specific fav.
+  // retrieve a specific fav.
 
-    async function getFavoriteById(id) {
+  async function getFavoriteById(id) {
+    const result = await request(`/${encodeURIComponent(id)}`);
 
-        const result = await request(`/${encodeURIComponent(id)}`);
+    return result.data;
+  }
 
-        return result.data;
-    }
+  // save fav
+  async function addFavorite(item) {
+    const result = await request("", {
+      method: "POST",
+      body: JSON.stringify(item),
+    });
 
-    // save fav
-    async function addFavorite(item) {
+    return result.data;
+  }
 
-        const result = await request("", {
-            method: "POST",
-            body: JSON.stringify(item)
-        });
+  // remove a fav.
+  async function removeFavorite(id) {
+    return await request(`/${encodeURIComponent(id)}`, {
+      method: "DELETE",
+    });
+  }
 
-        return result.data;
-    }
+  // create consistent identified for matching favs.
+  function getFavoriteKey(item) {
+    return JSON.stringify([item.itemType, item.sourceProvider, String(item.externalItemId)]);
+  }
 
-    // remove a fav.
-    async function removeFavorite(id) {
-
-        return await request(`/${encodeURIComponent(id)}`, {
-            method: "DELETE"
-        });
-    }
-
-    // create consistent identified for matching favs.
-    function getFavoriteKey(item) {
-
-        return JSON.stringify([
-            item.itemType,
-            item.sourceProvider,
-            String(item.externalItemId)
-        ]);
-    }
-
-    return {
-        getFavorites,
-        getFavoriteById,
-        addFavorite,
-        removeFavorite,
-        getFavoriteKey
-    };
-
+  return {
+    getFavorites,
+    getFavoriteById,
+    addFavorite,
+    removeFavorite,
+    getFavoriteKey,
+  };
 })();

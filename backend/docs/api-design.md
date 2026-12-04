@@ -673,9 +673,7 @@ search results against these three fields.
 ```javascript
 const favorite = favorites.find(
   (saved) =>
-    saved.itemType === itemType &&
-    saved.sourceProvider === sourceProvider &&
-    saved.externalItemId === String(item.id),
+    saved.itemType === itemType && saved.sourceProvider === sourceProvider && saved.externalItemId === String(item.id)
 );
 
 const isFavorite = Boolean(favorite);

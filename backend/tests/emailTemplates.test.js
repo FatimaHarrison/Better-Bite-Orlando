@@ -51,8 +51,18 @@ test("all HTML special characters are escaped", () => {
 
 test("subscription footer requires real configured values", () => {
   assert.throws(() => renderFooter({}));
-  assert.throws(() => renderFooter({ preferencesUrl: "javascript:alert(1)", unsubscribeUrl: "https://example.com/unsubscribe", mailingAddress: "Example address" }));
-  const footer = renderFooter({ preferencesUrl: "https://example.com/preferences", unsubscribeUrl: "https://example.com/unsubscribe", mailingAddress: "Example address" });
+  assert.throws(() =>
+    renderFooter({
+      preferencesUrl: "javascript:alert(1)",
+      unsubscribeUrl: "https://example.com/unsubscribe",
+      mailingAddress: "Example address",
+    })
+  );
+  const footer = renderFooter({
+    preferencesUrl: "https://example.com/preferences",
+    unsubscribeUrl: "https://example.com/unsubscribe",
+    mailingAddress: "Example address",
+  });
   assert.match(footer.html, /Unsubscribe/);
   assert.match(footer.text, /Example address/);
 });

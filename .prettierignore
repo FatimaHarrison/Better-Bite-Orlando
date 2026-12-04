@@ -1,0 +1,39 @@
+# Dependencies
+**/node_modules/
+
+# Generated code and build artifacts
+**/generated/
+**/dist/
+**/build/
+**/coverage/
+
+# Third-party and minified files
+**/vendor/
+**/*.min.css
+**/*.min.js
+**/*.map
+
+# Package lock files
+**/package-lock.json
+
+# Database schemas and migrations
+**/*.prisma
+**/*.sql
+**/migrations/
+
+# Binary and media assets
+**/*.png
+**/*.jpg
+**/*.jpeg
+**/*.gif
+**/*.ico
+**/*.webp
+**/*.docx
+
+# Environment and backup files
+**/.env
+**/.env.*
+**/*.bak
+**/*.old
+**/*.before-*
+**/*.pre-override

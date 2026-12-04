@@ -83,7 +83,7 @@ function showSuccess() {
     successMessage,
     "success",
     "Your message has been submitted successfully.",
-    "Thank you for contacting Better Bite Orlando.",
+    "Thank you for contacting Better Bite Orlando."
   );
   successMessage.focus();
 }
@@ -185,32 +185,21 @@ form.addEventListener("submit", async (event) => {
     const data = await response.json().catch(() => null);
 
     if (response.status === 429) {
-      showError(
-        "Too many messages have been submitted. " +
-          "Please wait a few minutes and try again.",
-        "warning",
-      );
+      showError("Too many messages have been submitted. " + "Please wait a few minutes and try again.", "warning");
 
       errorMessage.focus();
       return;
     }
 
     if (!response.ok) {
-      showError(
-        data?.message ||
-          data?.error ||
-          "Unable to submit your request. Please try again.",
-      );
+      showError(data?.message || data?.error || "Unable to submit your request. Please try again.");
 
       errorMessage.focus();
       return;
     }
 
     if (data?.success !== true) {
-      showError(
-        "We could not confirm your submission. " +
-          "Please contact us by email if needed.",
-      );
+      showError("We could not confirm your submission. " + "Please contact us by email if needed.");
 
       errorMessage.focus();
       return;
@@ -222,10 +211,7 @@ form.addEventListener("submit", async (event) => {
   } catch (error) {
     console.error("Contact form submission failed:", error);
 
-    showError(
-      "Unable to connect to our service. " +
-        "Please check your connection and try again.",
-    );
+    showError("Unable to connect to our service. " + "Please check your connection and try again.");
 
     errorMessage.focus();
   } finally {

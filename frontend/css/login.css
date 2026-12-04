@@ -30,8 +30,7 @@ body {
   gap: 45px;
 
   background-image:
-    linear-gradient(rgba(235, 245, 255, 0.65), rgba(235, 245, 255, 0.65)),
-    url("../images/homepage-img.jpg");
+    linear-gradient(rgba(235, 245, 255, 0.65), rgba(235, 245, 255, 0.65)), url("../images/homepage-img.jpg");
 
   background-size: cover;
   background-position: center;
