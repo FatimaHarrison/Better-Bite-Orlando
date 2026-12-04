@@ -34,6 +34,7 @@
 
     <!-- Shared Legal Page CSS -->
     <link rel="stylesheet" href="../css/legal.css" />
+    <link rel="stylesheet" href="../css/support-card.css" />
   </head>
 
   <body>
@@ -57,7 +58,7 @@
           </p>
         </header>
 
-        <article class="legal-card" aria-label="Terms aof Service">
+        <article class="legal-card" aria-label="Terms and Conditions">
           <!-- Introduction -->
           <div class="legal-introduction">
             <p>
@@ -310,9 +311,9 @@
             </ul>
 
             <p>
-              Better Bite Orlando does not prepare or handle food and cannot
-              independently verify ingredients, food preparation practices, or
-              the absence of allergens.
+              Better Bite Orlando relies on information provided by third-party
+              sources and cannot independently verify ingredients, food
+              preparation practices, or the absence of allergens.
             </p>
 
             <div class="legal-notice">
@@ -748,53 +749,63 @@
               reasonable control.
             </p>
           </section>
-
-          <!-- 16. Contact Information -->
-          <section class="legal-section" aria-labelledby="contact">
-            <h2 id="contact">16. Contact Us</h2>
-
-            <!-- Preserve the previous contact anchor -->
-            <span id="contus" aria-hidden="true"></span>
-
-            <div class="legal-contact">
-              <h3>Questions About Our Terms?</h3>
-
-              <p>
-                If you have questions about these Terms and Conditions or your
-                use of our Services, please contact Better Bite Orlando.
-              </p>
-
-              <p>
-                You may submit an inquiry through our
-                <a href="contact.html">Contact Us page</a>
-                or email us directly.
-              </p>
-
-              <p class="legal-contact-detail">
-                <i class="bi bi-envelope" aria-hidden="true"></i>
-
-                <a href="mailto:info@betterbiteorlando.com">
-                  info@betterbiteorlando.com
-                </a>
-              </p>
-
-              <p class="legal-contact-detail">
-                <i class="bi bi-geo-alt" aria-hidden="true"></i>
-
-                Orlando, Florida
-              </p>
-            </div>
-          </section>
-
-          <!-- Back to Top -->
-          <div class="legal-bottom">
-            <a href="#legal-top" class="legal-back-top">
-              <i class="bi bi-arrow-up" aria-hidden="true"></i>
-
-              Back to Top
-            </a>
-          </div>
         </article>
+
+        <!-- Contact Support -->
+        <section
+          class="support-card"
+          id="contact"
+          aria-labelledby="contact-heading"
+        >
+          <span
+            id="contus"
+            class="support-card-anchor"
+            aria-hidden="true"
+          ></span>
+          <div class="support-card-icon">
+            <i class="bi bi-file-earmark-text" aria-hidden="true"></i>
+          </div>
+          <div class="support-card-content">
+            <h2 id="contact-heading">Questions About Our Terms?</h2>
+            <p>
+              If you have questions about these Terms and Conditions or your use
+              of our Services, please contact Better Bite Orlando.
+            </p>
+            <p>
+              You may submit an inquiry through our
+              <a href="contact.html">Contact Us page</a>
+              or email us directly.
+            </p>
+          </div>
+          <a class="support-card-button" href="contact.html">
+            Contact Us <i class="bi bi-arrow-right" aria-hidden="true"></i>
+          </a>
+          <div class="support-card-details">
+            <span>
+              <i class="bi bi-envelope" aria-hidden="true"></i>
+              <a href="mailto:info@betterbiteorlando.com"
+                >info@betterbiteorlando.com</a
+              >
+            </span>
+            <span>
+              <i class="bi bi-geo-alt" aria-hidden="true"></i>
+              Orlando, Florida
+            </span>
+          </div>
+        </section>
+
+        <!-- Back to Top -->
+        <nav class="legal-bottom" aria-label="Page navigation">
+          <a href="resources.html" class="legal-back-top">
+            <i class="bi bi-arrow-left" aria-hidden="true"></i>
+            Back to Resources
+          </a>
+          <a href="#legal-top" class="legal-back-top">
+            <i class="bi bi-arrow-up" aria-hidden="true"></i>
+
+            Back to Top
+          </a>
+        </nav>
       </div>
     </main>
 

@@ -8,7 +8,7 @@
       name="description"
       content="Learn how to use Better Bite Orlando and find answers to frequently asked questions."
     />
-    <title>User Guide &amp; FAQ | Better Bite Orlando</title>
+    <title>User Guide | Better Bite Orlando</title>
 
     <!-- Shared fonts and icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -30,287 +30,465 @@
 
     <!-- User Guide styles -->
     <link rel="stylesheet" href="../css/legal.css" />
+    <link rel="stylesheet" href="../css/help.css" />
+    <link rel="stylesheet" href="../css/support-card.css" />
   </head>
   <body>
     <!-- Shared navigation -->
     <div id="site-navbar"></div>
 
-    <main class="guide-page">
-      <div class="container-xl guide-layout">
-        <header class="guide-hero">
+    <main class="legal-page guide-page" id="guide-top">
+      <div class="legal-container guide-layout">
+        <header class="legal-header guide-hero">
           <p class="guide-eyebrow">
             <i class="bi bi-journal-text" aria-hidden="true"></i> Help &amp;
             Support
           </p>
           <h1>User Guide</h1>
-          <p class="guide-subtitle">
+          <p class="legal-intro guide-subtitle">
             Learn how to use Better Bite Orlando, explore its features, and find
             answers to common questions.
           </p>
-          <p class="guide-meta">
+          <p class="legal-updated guide-meta">
             Version 1.0 <span aria-hidden="true">&bull;</span> Last Updated:
-            November 8, 2026
+            December 4, 2026
           </p>
         </header>
 
-        <!-- Table of Contents -->
-        <nav
-          class="guide-card guide-toc"
-          aria-label="User guide table of contents"
-        >
-          <h2>Table of Contents</h2>
-          <ol class="toc">
-            <li><a href="#intro">Introduction</a></li>
-            <li><a href="#login">Account Login &amp; Registration</a></li>
-            <li><a href="#forgot">Forgot Password</a></li>
-            <li><a href="#homepage">Homepage Features</a></li>
-            <li><a href="#navigation">Main Navigation</a></li>
-            <li><a href="#footer-nav">Footer Navigation</a></li>
-            <li><a href="#troubleshooting">Troubleshooting</a></li>
-            <li><a href="#faq">Frequently Asked Questions</a></li>
-          </ol>
-        </nav>
+        <article class="legal-card" aria-label="User Guide">
+          <!-- Table of Contents -->
+          <nav
+            class="legal-toc guide-toc"
+            aria-label="User guide table of contents"
+          >
+            <h2>
+              <i class="bi bi-list-ul" aria-hidden="true"></i> Table of Contents
+            </h2>
+            <ol class="toc">
+              <li><a href="#intro">Introduction</a></li>
+              <li><a href="#login">Account Login &amp; Registration</a></li>
+              <li><a href="#forgot">Forgot Password</a></li>
+              <li><a href="#homepage">Homepage Features</a></li>
+              <li><a href="#navigation">Main Navigation</a></li>
+              <li><a href="#account">My Account</a></li>
+              <li><a href="#favorites">My Favorites</a></li>
+              <li><a href="#footer-nav">Footer Navigation</a></li>
+              <li><a href="#troubleshooting">Troubleshooting</a></li>
+              <li><a href="#faq">Frequently Asked Questions</a></li>
+            </ol>
+          </nav>
 
-        <!-- 1. Introduction -->
-        <section class="guide-card" id="intro">
-          <h2>1. Introduction</h2>
-          <p>
-            At Better Bite Orlando, we strive to help individuals and families
-            make healthier lifestyle choices in Central Florida. This guide
-            helps you navigate the website and make the most of its food
-            discovery, recipe, and community resource features.
-          </p>
-          <p>
-            Whether you are searching for healthy food options, exploring
-            community resources, or managing your account, these steps will help
-            you get started.
-          </p>
-        </section>
+          <!-- 1. Introduction -->
+          <section class="legal-section guide-card" id="intro">
+            <h2>1. Introduction</h2>
+            <p>
+              At Better Bite Orlando, we strive to help individuals and families
+              make healthier lifestyle choices in Central Florida. This guide
+              helps you navigate the website and make the most of its food
+              discovery, recipe, and community resource features.
+            </p>
+            <p>
+              Whether you are searching for healthy food options, exploring
+              community resources, or managing your account, these steps will
+              help you get started.
+            </p>
+          </section>
 
-        <!-- 2. Account Login & Registration -->
-        <section class="guide-card" id="login">
-          <h2>2. Account Login &amp; Registration</h2>
+          <!-- 2. Account Login & Registration -->
+          <section class="legal-section guide-card" id="login">
+            <h2>2. Account Login &amp; Registration</h2>
 
-          <h3>Existing User Login</h3>
-          <ol>
-            <li>Open the Better Bite Orlando website.</li>
-            <li>Select <strong>Sign In</strong>.</li>
-            <li>Enter your email address and password.</li>
-            <li>Select <strong>Sign In</strong> to access your account.</li>
-          </ol>
-          <figure class="guide-image guide-image-sm">
-            <img
-              src="../images/login.png"
-              alt="Better Bite Orlando sign-in screen"
-              loading="lazy"
-            />
-            <figcaption>Sign-in Screen</figcaption>
-          </figure>
-          <h3>New User Registration</h3>
-          <ol>
-            <li>Select <strong>Sign Up</strong>.</li>
-            <li>
-              Enter the requested account information, including your username
-              and email address.
-            </li>
-            <li>Create a password and provide your ZIP code if prompted.</li>
-            <li>Review and accept the Terms and Conditions.</li>
-            <li>Select <strong>Create Account</strong>.</li>
-          </ol>
-          <figure class="guide-image guide-image-md">
-            <img
-              src="../images/register.png"
-              alt="Better Bite Orlando Account Registration Screen"
-              loading="lazy"
-            />
-            <figcaption>Account Registration</figcaption>
-          </figure>
-        </section>
+            <h3>Existing User Login</h3>
+            <ol>
+              <li>Open the Better Bite Orlando website.</li>
+              <li>Select <strong>Sign In</strong>.</li>
+              <li>Enter your email address and password.</li>
+              <li>Select <strong>Sign In</strong> to access your account.</li>
+            </ol>
+            <figure class="guide-image guide-image-sm">
+              <img
+                src="../images/login.png"
+                alt="Better Bite Orlando sign-in screen"
+                loading="lazy"
+              />
+              <figcaption>Sign-in Screen</figcaption>
+            </figure>
+            <h3>New User Registration</h3>
+            <ol>
+              <li>Select <strong>Create Account</strong>.</li>
+              <li>
+                Enter your first name, last name, email address, and ZIP code.
+              </li>
+              <li>
+                Create and confirm a password with at least 12 characters,
+                including an uppercase letter, a lowercase letter, and a symbol.
+              </li>
+              <li>
+                Review and accept the Terms and Conditions and confirm you are
+                at least 18 years old.
+              </li>
+              <li>Select <strong>Create Account</strong>.</li>
+            </ol>
+            <figure class="guide-image guide-image-md">
+              <img
+                src="../images/register.png"
+                alt="Better Bite Orlando Account Registration Screen"
+                loading="lazy"
+              />
+              <figcaption>Account Registration</figcaption>
+            </figure>
+          </section>
 
-        <!-- 3. Forgot Password -->
-        <section class="guide-card" id="forgot">
-          <h2>3. Forgot Password</h2>
-          <ol>
-            <li>
-              Select <strong>Forgot Password</strong> on the sign-in page.
-            </li>
-            <li>Enter your registered email address.</li>
-            <li>Submit the request.</li>
-            <li>Follow the password reset instructions sent to your email.</li>
-          </ol>
-          <p class="guide-notice">
-            <i class="bi bi-clock" aria-hidden="true"></i> Password reset links
-            expire after 15 minutes.
-          </p>
-          <figure class="guide-image guide-image-sm">
-            <img
-              src="../images/password.png"
-              alt="Better Bite Orlando password recovery screen"
-              loading="lazy"
-            />
-            <figcaption>Forgot Password Screen</figcaption>
-          </figure>
-          <figure class="guide-image guide-image-sm">
-            <img
-              src="../images/reset-password.png"
-              alt="Better Bite Orlando Reset Password Screen"
-              loading="lazy"
-            />
-            <figcaption>Reset Password Screen</figcaption>
-          </figure>
-        </section>
+          <!-- 3. Forgot Password -->
+          <section class="legal-section guide-card" id="forgot">
+            <h2>3. Forgot Password</h2>
+            <ol>
+              <li>
+                Select <strong>Forgot Password</strong> on the sign-in page.
+              </li>
+              <li>Enter your registered email address.</li>
+              <li>Submit the request.</li>
+              <li>Check your email and select Reset My Password.</li>
+              <li>
+                Create and confirm a new password, then sign in with your new
+                password.
+              </li>
+            </ol>
+            <p class="guide-notice">
+              <i class="bi bi-clock" aria-hidden="true"></i> Password reset
+              links expire after 15 minutes and can only be used once.
+            </p>
+            <figure class="guide-image guide-image-sm">
+              <img
+                src="../images/password.png"
+                alt="Better Bite Orlando password recovery screen"
+                loading="lazy"
+              />
+              <figcaption>Forgot Password Screen</figcaption>
+            </figure>
+            <figure class="guide-image guide-image-sm">
+              <img
+                src="../images/check-email.png"
+                alt="Better Bite Orlando check your email confirmation screen"
+                loading="lazy"
+              />
+              <figcaption>Check Your Email</figcaption>
+            </figure>
+            <figure class="guide-image guide-image-sm">
+              <img
+                src="../images/reset-password.png"
+                alt="Better Bite Orlando Reset Password Screen"
+                loading="lazy"
+              />
+              <figcaption>Reset Password Screen</figcaption>
+            </figure>
+          </section>
 
-        <!-- 4. Homepage Features -->
-        <section class="guide-card" id="homepage">
-          <h2>4. Homepage Features</h2>
-          <p>
-            The homepage provides access to Better Bite Orlando food and
-            nutrition resources, including:
-          </p>
-          <ul>
-            <li>Grocery stores and food resources</li>
-            <li>Healthy restaurant options</li>
-            <li>Recipes and meal inspiration</li>
-            <li>Community nutrition and wellness information</li>
-          </ul>
-          <figure class="guide-image guide-image-lg">
-            <img
-              src="../images/homefeature.png"
-              alt="Better Bite Orlando homepage features"
-              loading="lazy"
-            />
-            <figcaption>Homepage Features</figcaption>
-          </figure>
-        </section>
+          <!-- 4. Homepage Features -->
+          <section class="legal-section guide-card" id="homepage">
+            <h2>4. Homepage Features</h2>
+            <p>
+              The homepage provides access to Better Bite Orlando food and
+              nutrition resources, including:
+            </p>
+            <ul>
+              <li>Grocery stores and food resources</li>
+              <li>Healthy restaurant options</li>
+              <li>Recipes and meal inspiration</li>
+              <li>Community nutrition and wellness information</li>
+            </ul>
+            <figure class="guide-image guide-image-lg">
+              <img
+                src="../images/homefeature.png"
+                alt="Better Bite Orlando homepage features"
+                loading="lazy"
+              />
+              <figcaption>Homepage Features</figcaption>
+            </figure>
+          </section>
 
-        <!-- 5. Main Navigation -->
-        <section class="guide-card" id="navigation">
-          <h2>5. Main Navigation</h2>
-          <p>
-            The navigation bar appears at the top of the website and provides
-            access to its main features.
-          </p>
-          <ul>
-            <li><strong>Home:</strong> Return to the homepage.</li>
-            <li>
-              <strong>Groceries:</strong> Find grocery stores and local food
-              resources.
-            </li>
-            <li>
-              <strong>Healthy Restaurants:</strong> Explore local dining
-              options.
-            </li>
-            <li><strong>Recipes:</strong> Discover meal ideas.</li>
-            <li>
-              <strong>Favorites:</strong> View saved items when available to
-              your account.
-            </li>
-            <li>
-              <strong>Resources:</strong> Access nutrition information and
-              support pages.
-            </li>
-            <li>
-              <strong>Account icon:</strong> Sign in or open your account page.
-            </li>
-          </ul>
-          <figure class="guide-image guide-image-lg">
-            <img
-              src="../images/homepagenav.png"
-              alt="Better Bite Orlando top navigation bar"
-              loading="lazy"
-            />
-            <figcaption>Main Navigation</figcaption>
-          </figure>
-          <p>
-            The <strong>Resource Center</strong> provides access to nutrition
-            education, research articles, healthy eating guidance, and community
-            resources to help you make informed food choices and develop
-            healthier lifestyle habits.
-          </p>
-          <figure class="guide-image guide-image-lg">
-            <img
-              src="../images/resource.png"
-              alt="Better Bite Orlando Resource Center"
-              loading="lazy"
-            />
-            <figcaption>Resource Center</figcaption>
-          </figure>
-        </section>
+          <!-- 5. Main Navigation -->
+          <section class="legal-section guide-card" id="navigation">
+            <h2>5. Main Navigation</h2>
+            <p>
+              The navigation bar appears at the top of the website and provides
+              access to its main features.
+            </p>
+            <ul>
+              <li><strong>Home:</strong> Return to the homepage.</li>
+              <li>
+                <strong>Groceries:</strong> Find grocery stores and local food
+                resources.
+              </li>
+              <li>
+                <strong>Healthy Restaurants:</strong> Explore local dining
+                options.
+              </li>
+              <li><strong>Recipes:</strong> Discover meal ideas.</li>
+              <li>
+                <strong>Favorites:</strong> View your saved grocery locations,
+                restaurants, and recipes when signed in.
+              </li>
+              <li>
+                <strong>Resources:</strong> Access nutrition information and
+                support pages.
+              </li>
+              <li>
+                <strong>My Account:</strong> Manage your profile, preferences,
+                and security when signed in.
+              </li>
+            </ul>
+            <figure class="guide-image guide-image-lg">
+              <img
+                src="../images/homepagenav.png"
+                alt="Better Bite Orlando top navigation bar"
+                loading="lazy"
+              />
+              <figcaption>Main Navigation</figcaption>
+            </figure>
+            <p>
+              The <strong>Resource Center</strong> provides access to nutrition
+              education, research articles, healthy eating guidance, and
+              community resources to help you make informed food choices and
+              develop healthier lifestyle habits.
+            </p>
+            <figure class="guide-image guide-image-lg">
+              <img
+                src="../images/resource.png"
+                alt="Better Bite Orlando Resource Center"
+                loading="lazy"
+              />
+              <figcaption>Resource Center</figcaption>
+            </figure>
+          </section>
 
-        <!-- 6. Footer Navigation -->
-        <section class="guide-card" id="footer-nav">
-          <h2>6. Footer Navigation</h2>
-          <p>
-            The footer contains additional links and important website
-            information.
-          </p>
-          <ul>
-            <li>About Us</li>
-            <li>Help</li>
-            <li>Privacy Policy</li>
-            <li>Terms and Conditions</li>
-          </ul>
-          <figure class="guide-image guide-image-lg">
-            <img
-              src="../images/footernav.png"
-              alt="Better Bite Orlando footer navigation links"
-              loading="lazy"
-            />
-            <figcaption>Footer Navigation</figcaption>
-          </figure>
-        </section>
+          <!-- 6. My Account -->
+          <section class="legal-section guide-card" id="account">
+            <h2>6. My Account</h2>
 
-        <!-- 7. Troubleshooting -->
-        <section class="guide-card" id="troubleshooting">
-          <h2>7. Troubleshooting</h2>
-          <div class="guide-table-wrap">
-            <table class="guide-table">
-              <thead>
-                <tr>
-                  <th scope="col">Problem</th>
-                  <th scope="col">Solution</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>Unable to Sign In</td>
-                  <td>Verify the email address and password you entered.</td>
-                </tr>
-                <tr>
-                  <td>Confirmation Email Not Received</td>
-                  <td>Check your Spam or Junk Mail folder.</td>
-                </tr>
-                <tr>
-                  <td>Password Reset Link Expired</td>
-                  <td>Request a new password reset email.</td>
-                </tr>
-                <tr>
-                  <td>Account Access Problems</td>
-                  <td>
-                    Contact support at
-                    <a href="mailto:info@betterbiteorlando.com"
-                      >info@betterbiteorlando.com</a
-                    >.
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
+            <p>
+              The My Account page allows registered users to manage their
+              personal information, food preferences, notification settings, and
+              account security.
+            </p>
 
-        <!-- 8. Frequently Asked Questions -->
-        <section class="guide-card" id="faq">
-          <h2>8. Frequently Asked Questions</h2>
+            <p>
+              Sign in to your account and select
+              <strong>My Account</strong> from the main navigation bar. Use the
+              three navigation cards to access the following sections.
+            </p>
 
-          <p>
-            For answers to common questions about account registration, password
-            recovery, finding food, recipes, and using Better Bite Orlando,
-            visit our
-            <a href="faq.html">Frequently Asked Questions</a> page.
-          </p>
-        </section>
+            <!-- My Profile -->
+            <h3>My Profile</h3>
+
+            <p>
+              Select <strong>Edit Profile</strong> to manage your personal
+              information and dietary preferences.
+            </p>
+
+            <ul>
+              <li>Update your first and last name.</li>
+              <li>View your registered email address.</li>
+              <li>Update your preferred ZIP code.</li>
+              <li>Manage your dietary preferences.</li>
+              <li>Save your changes.</li>
+            </ul>
+
+            <figure class="guide-image guide-image-lg">
+              <img
+                src="../images/my-account.png"
+                alt="My Account screen showing personal information and dietary preferences"
+                loading="lazy"
+              />
+              <figcaption>My Account — My Profile</figcaption>
+            </figure>
+
+            <!-- Preferences -->
+            <h3>Preferences</h3>
+
+            <p>
+              Select <strong>Edit Preferences</strong> to manage your food and
+              notification preferences.
+            </p>
+
+            <ul>
+              <li>Manage email notification preferences.</li>
+              <li>Choose whether to receive recipe recommendations.</li>
+              <li>Choose whether to receive local food event notifications.</li>
+              <li>Choose whether to receive updates about new resources.</li>
+              <li>Save your changes.</li>
+            </ul>
+
+            <figure class="guide-image guide-image-lg">
+              <img
+                src="../images/my-account-preferences.png"
+                alt="My Account screen showing notification preference settings"
+                loading="lazy"
+              />
+              <figcaption>My Account — Preferences</figcaption>
+            </figure>
+
+            <!-- Account Security -->
+            <h3>Account Security</h3>
+
+            <p>
+              Select <strong>Manage Security</strong> to change your password or
+              log out of your account.
+            </p>
+
+            <ol>
+              <li>Enter your current password.</li>
+              <li>
+                Create a new password that meets the displayed requirements.
+              </li>
+              <li>Confirm your new password.</li>
+              <li>
+                Select <strong>Update Password</strong> to save your changes.
+              </li>
+            </ol>
+
+            <p>
+              Use the password visibility icons to show or hide your password
+              while entering it. The password requirements checklist updates
+              automatically as you type.
+            </p>
+
+            <figure class="guide-image guide-image-lg">
+              <img
+                src="../images/my-account-security.png"
+                alt="My Account security screen showing password fields and password requirements"
+                loading="lazy"
+              />
+              <figcaption>My Account — Account Security</figcaption>
+            </figure>
+          </section>
+
+          <!-- 7. My Favorites -->
+          <section class="legal-section guide-card" id="favorites">
+            <h2>7. My Favorites</h2>
+            <p>
+              The My Favorites page helps you keep track of saved recipes,
+              restaurants, and other resources for quick access later.
+            </p>
+            <ol>
+              <li>View saved items in one place.</li>
+              <li>Quickly revisit helpful resources.</li>
+              <li>Remove favorites you no longer want to keep.</li>
+            </ol>
+            <figure class="guide-image guide-image-lg">
+              <img
+                src="../images/my-favorites.png"
+                alt="My Favorites page showing saved items"
+              />
+              <figcaption>My Favorites page</figcaption>
+            </figure>
+          </section>
+
+          <!-- 8. Footer Navigation -->
+          <section class="legal-section guide-card" id="footer-nav">
+            <h2>8. Footer Navigation</h2>
+            <p>
+              The footer contains additional links and important website
+              information.
+            </p>
+            <ul>
+              <li>About Us</li>
+              <li>Help</li>
+              <li>Contact Us</li>
+              <li>Privacy Policy</li>
+              <li>Terms and Conditions</li>
+            </ul>
+            <figure class="guide-image guide-image-lg">
+              <img
+                src="../images/footernav.png"
+                alt="Better Bite Orlando footer navigation links"
+                loading="lazy"
+              />
+              <figcaption>Footer Navigation</figcaption>
+            </figure>
+          </section>
+
+          <!-- 9. Troubleshooting -->
+          <section class="legal-section guide-card" id="troubleshooting">
+            <h2>9. Troubleshooting</h2>
+            <div class="guide-table-wrap">
+              <table class="guide-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Problem</th>
+                    <th scope="col">Solution</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Unable to Sign In</td>
+                    <td>Verify the email address and password you entered.</td>
+                  </tr>
+                  <tr>
+                    <td>Confirmation Email Not Received</td>
+                    <td>Check your Spam or Junk Mail folder.</td>
+                  </tr>
+                  <tr>
+                    <td>Password Reset Link Expired</td>
+                    <td>Request a new password reset email.</td>
+                  </tr>
+                  <tr>
+                    <td>Account Access Problems</td>
+                    <td>
+                      Contact support at
+                      <a href="mailto:info@betterbiteorlando.com"
+                        >info@betterbiteorlando.com</a
+                      >.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- 10. Frequently Asked Questions -->
+          <section class="legal-section guide-card" id="faq">
+            <h2>10. Frequently Asked Questions</h2>
+
+            <p>
+              For answers to common questions about account registration,
+              password recovery, finding food, recipes, and using Better Bite
+              Orlando, visit our
+              <a href="faq.html">Frequently Asked Questions</a> page.
+            </p>
+          </section>
+          <!-- Contact Support -->
+          <section
+            class="support-card"
+            aria-labelledby="guide-support-heading"
+          >
+            <div class="support-card-icon">
+              <i class="bi bi-chat-dots" aria-hidden="true"></i>
+            </div>
+            <div class="support-card-content">
+              <h2 id="guide-support-heading">Still Have Questions?</h2>
+              <p>
+                Can't find the answer you're looking for? Contact the Better
+                Bite Orlando team for additional assistance.
+              </p>
+            </div>
+            <a class="support-card-button" href="contact.html">
+              Contact Us
+              <i class="bi bi-arrow-right" aria-hidden="true"></i>
+            </a>
+          </section>
+
+          <nav class="legal-bottom" aria-label="Page navigation">
+            <a class="legal-back-top" href="resources.html"
+              ><i class="bi bi-arrow-left" aria-hidden="true"></i> Back to
+              Resources</a
+            >
+            <a class="legal-back-top" href="#guide-top"
+              ><i class="bi bi-arrow-up" aria-hidden="true"></i> Back to Top</a
+            >
+          </nav>
+        </article>
       </div>
-      <div><p>&nbsp;</p></div>
     </main>
 
     <!-- Shared footer must be outside main -->

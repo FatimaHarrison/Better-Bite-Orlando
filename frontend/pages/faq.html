@@ -34,6 +34,7 @@
 
     <!-- FAQ CSS -->
     <link rel="stylesheet" href="../css/faq.css" />
+    <link rel="stylesheet" href="../css/support-card.css" />
   </head>
 
   <body>
@@ -58,19 +59,34 @@
 
         <!-- Category Navigation -->
         <nav class="faq-category-nav" aria-label="FAQ categories">
-          <a href="#accounts">
-            <i class="bi bi-person-circle" aria-hidden="true"></i>
-            Accounts &amp; Profile
+          <a class="faq-category-card faq-category-card--accounts" href="#accounts">
+            <span class="faq-category-icon">
+              <i class="bi bi-person-circle" aria-hidden="true"></i>
+            </span>
+            <span class="faq-category-title">Accounts &amp; Profile</span>
+            <span class="faq-category-action" aria-hidden="true">
+              View Questions <i class="bi bi-arrow-down"></i>
+            </span>
           </a>
 
-          <a href="#finding-food">
-            <i class="bi bi-basket" aria-hidden="true"></i>
-            Finding Food &amp; Recipes
+          <a class="faq-category-card faq-category-card--finding-food" href="#finding-food">
+            <span class="faq-category-icon">
+              <i class="bi bi-basket" aria-hidden="true"></i>
+            </span>
+            <span class="faq-category-title">Finding Food &amp; Recipes</span>
+            <span class="faq-category-action" aria-hidden="true">
+              View Questions <i class="bi bi-arrow-down"></i>
+            </span>
           </a>
 
-          <a href="#using-better-bite">
-            <i class="bi bi-info-circle" aria-hidden="true"></i>
-            Using Better Bite Orlando
+          <a class="faq-category-card faq-category-card--using-better-bite" href="#using-better-bite">
+            <span class="faq-category-icon">
+              <i class="bi bi-info-circle" aria-hidden="true"></i>
+            </span>
+            <span class="faq-category-title">Using Better Bite Orlando</span>
+            <span class="faq-category-action" aria-hidden="true">
+              View Questions <i class="bi bi-arrow-down"></i>
+            </span>
           </a>
         </nav>
 
@@ -130,7 +146,7 @@
               <p>
                 Password reset links expire after
                 <strong>15 minutes</strong> for security purposes. If your link
-                expires, submit another password reset request.
+                expires or has already been used, submit another password reset request.
               </p>
 
               <p>
@@ -151,13 +167,13 @@
 
             <div class="faq-answer">
               <p>
-                Registered users can sign in to access their profile and manage
-                available account information.
+                Registered users can update their name and ZIP code, manage
+                dietary and notification preferences, and change their password.
               </p>
 
               <p>
-                Sign in to your account and navigate to your profile to view the
-                available account settings.
+                Sign in and open My Account. Select Edit Profile, Edit
+                Preferences, or Manage Security to access the relevant settings.
               </p>
 
               <a class="faq-link" href="login.html">
@@ -350,19 +366,25 @@
 
             <div class="faq-answer">
               <p>
-                The Favorites feature is intended to help registered users save
-                food locations, restaurants, and recipes for future reference.
+                Yes. Sign in to save grocery locations, restaurants, and
+                recipes to your account.
               </p>
 
               <p>
-                This functionality is currently under development and may not be
-                available for all resource types.
+                Select the heart icon on a result to save it. Select it again
+                to remove it from your favorites. Open Favorites from the main
+                navigation to view your saved items.
               </p>
 
               <p>
                 You can continue to browse and search for food resources without
                 using Favorites.
               </p>
+
+              <a class="faq-link" href="favorites.html">
+                View My Favorites
+                <i class="bi bi-arrow-right" aria-hidden="true"></i>
+              </a>
             </div>
           </details>
         </section>
@@ -477,12 +499,12 @@
         </section>
 
         <!-- Contact Support -->
-        <section class="faq-support" aria-labelledby="support-heading">
-          <div class="faq-support-icon">
+        <section class="support-card" aria-labelledby="support-heading">
+          <div class="support-card-icon">
             <i class="bi bi-chat-dots" aria-hidden="true"></i>
           </div>
 
-          <div class="faq-support-content">
+          <div class="support-card-content">
             <h2 id="support-heading">Still Have Questions?</h2>
 
             <p>
@@ -491,7 +513,7 @@
             </p>
           </div>
 
-          <a class="faq-contact-button" href="contact.html">
+          <a class="support-card-button" href="contact.html">
             Contact Us
             <i class="bi bi-arrow-right" aria-hidden="true"></i>
           </a>

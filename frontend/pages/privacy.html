@@ -34,6 +34,7 @@
 
     <!-- Shared Legal Page CSS -->
     <link rel="stylesheet" href="../css/legal.css" />
+    <link rel="stylesheet" href="../css/support-card.css" />
   </head>
 
   <body>
@@ -48,7 +49,7 @@
 
           <p class="legal-updated">
             Last updated:
-            <time datetime="2026-11-28">November 28, 2026</time>
+            <time datetime="2026-12-04">December 4, 2026</time>
           </p>
 
           <p class="legal-intro">
@@ -392,9 +393,8 @@
               similar technologies according to their own privacy practices.
             </p>
             <p>
-              Our website also uses browser local storage to support certain
-              features, including locally saved recipe favorites and remembering
-              whether you have acknowledged our cookie notification.
+              Our website uses browser local storage to remember whether you
+              have acknowledged our cookie notification.
             </p>
 
             <p>
@@ -689,44 +689,53 @@
               periodically.
             </p>
           </section>
-
-          <!-- 16. Contact Information -->
-          <section class="legal-section" aria-labelledby="contact">
-            <h2 id="contact">16. Contact Us</h2>
-
-            <div class="legal-contact">
-              <h3>Questions About Your Privacy?</h3>
-
-              <p>
-                If you have questions about this Privacy Policy, your personal
-                information, or account deletion, please contact us.
-              </p>
-
-              <p class="legal-contact-detail">
-                <i class="bi bi-envelope" aria-hidden="true"></i>
-
-                <a href="mailto:info@betterbiteorlando.com">
-                  info@betterbiteorlando.com
-                </a>
-              </p>
-
-              <p class="legal-contact-detail">
-                <i class="bi bi-geo-alt" aria-hidden="true"></i>
-
-                Orlando, Florida
-              </p>
-            </div>
-          </section>
-
-          <!-- Back to Top -->
-          <div class="legal-bottom">
-            <a href="#legal-top" class="legal-back-top">
-              <i class="bi bi-arrow-up" aria-hidden="true"></i>
-
-              Back to Top
-            </a>
-          </div>
         </article>
+
+        <!-- Contact Support -->
+        <section
+          class="support-card"
+          id="contact"
+          aria-labelledby="contact-heading"
+        >
+          <div class="support-card-icon">
+            <i class="bi bi-shield-check" aria-hidden="true"></i>
+          </div>
+          <div class="support-card-content">
+            <h2 id="contact-heading">Questions About Your Privacy?</h2>
+            <p>
+              If you have questions about this Privacy Policy, your personal
+              information, or account deletion, please contact us.
+            </p>
+          </div>
+          <a class="support-card-button" href="contact.html">
+            Contact Us <i class="bi bi-arrow-right" aria-hidden="true"></i>
+          </a>
+          <div class="support-card-details">
+            <span>
+              <i class="bi bi-envelope" aria-hidden="true"></i>
+              <a href="mailto:info@betterbiteorlando.com"
+                >info@betterbiteorlando.com</a
+              >
+            </span>
+            <span>
+              <i class="bi bi-geo-alt" aria-hidden="true"></i>
+              Orlando, Florida
+            </span>
+          </div>
+        </section>
+
+        <!-- Back to Top -->
+        <nav class="legal-bottom" aria-label="Page navigation">
+          <a href="resources.html" class="legal-back-top">
+            <i class="bi bi-arrow-left" aria-hidden="true"></i>
+            Back to Resources
+          </a>
+          <a href="#legal-top" class="legal-back-top">
+            <i class="bi bi-arrow-up" aria-hidden="true"></i>
+
+            Back to Top
+          </a>
+        </nav>
       </div>
     </main>
 

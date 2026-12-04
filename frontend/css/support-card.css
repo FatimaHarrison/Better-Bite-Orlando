@@ -1,0 +1,163 @@
+/* Better Bite Orlando | Shared informational page support card */
+.support-card {
+  display: grid;
+  grid-template-columns: 60px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 22px;
+  position: relative;
+  margin: 32px 0 24px;
+  padding: 28px;
+  border: 1px solid #d9e6d3;
+  border-radius: 16px;
+  background: #eef5e8;
+  color: #344334;
+  scroll-margin-top: 120px;
+}
+
+.support-card .support-card-icon {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #fff;
+  color: #3d622c;
+  font-size: 28px;
+}
+
+.support-card .support-card-content {
+  min-width: 0;
+}
+
+.support-card .support-card-content h2 {
+  margin: 0 0 8px;
+  color: #3d622c;
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.support-card .support-card-content p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.support-card .support-card-content p + p {
+  margin-top: 8px;
+}
+
+.support-card .support-card-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 12px 22px;
+  border: 1px solid #3d622c;
+  border-radius: 9px;
+  background: #3d622c;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.5;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s ease;
+}
+
+.support-card .support-card-button:hover {
+  background: #304e23;
+  color: #fff;
+  text-decoration: none;
+}
+
+.support-card a:focus-visible {
+  outline: 3px solid #304e23;
+  outline-offset: 4px;
+}
+
+.support-card .support-card-details {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  padding-top: 18px;
+  border-top: 1px solid #d9e6d3;
+  font-size: 14px;
+}
+
+.support-card .support-card-details span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.support-card .support-card-details i {
+  flex-shrink: 0;
+  color: #cc5500;
+}
+
+.support-card .support-card-details a {
+  color: #3d622c;
+  overflow-wrap: anywhere;
+}
+
+.support-card .support-card-anchor {
+  position: absolute;
+  top: 0;
+  scroll-margin-top: 120px;
+}
+
+@media (max-width: 991px) {
+  .support-card {
+    grid-template-columns: 60px minmax(0, 1fr);
+  }
+
+  .support-card .support-card-button {
+    grid-column: 2;
+    justify-self: start;
+  }
+}
+
+@media (max-width: 767px) {
+  .support-card {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 16px;
+    margin-top: 24px;
+    padding: 24px 18px;
+    text-align: center;
+    scroll-margin-top: 100px;
+  }
+
+  .support-card .support-card-button {
+    grid-column: 1;
+    width: 100%;
+  }
+
+  .support-card .support-card-details {
+    justify-content: center;
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .support-card .support-card-button {
+    transition: none;
+  }
+}
+
+@media print {
+  .support-card {
+    background: #fff;
+    break-inside: avoid;
+  }
+
+  .support-card .support-card-button {
+    display: none;
+  }
+}

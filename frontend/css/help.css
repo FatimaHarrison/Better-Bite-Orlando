@@ -1,0 +1,163 @@
+/* Better Bite Orlando | User Guide */
+.guide-page .guide-eyebrow {
+  color: var(--legal-orange);
+  font-weight: 600;
+  margin: 0 0 10px;
+}
+
+.guide-page .guide-meta {
+  margin: 14px 0 0;
+}
+.guide-page .guide-toc ol {
+  grid-template-rows: repeat(5, auto);
+}
+.guide-page .guide-notice {
+  background: var(--legal-panel);
+  border-left: 4px solid var(--legal-green);
+  border-radius: 8px;
+  padding: 14px 16px;
+}
+@media (max-width: 767px) {
+  .guide-page .guide-toc ol {
+    grid-template-rows: none;
+  }
+  .guide-page .guide-card {
+    scroll-margin-top: 100px;
+  }
+  .guide-page .guide-table th,
+  .guide-page .guide-table td {
+    overflow-wrap: anywhere;
+  }
+}
+
+/* ==========================================
+   USER GUIDE SCREENSHOTS
+========================================== */
+
+.guide-page .guide-image {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 798px;
+  margin: 16px auto;
+  padding: 8px;
+  background-color: var(--bbo-white);
+  border: 1px solid #dce3d9;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.guide-page .guide-image img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 6px;
+}
+
+/* Small screenshots: Login and Password */
+
+.guide-page .guide-image-sm {
+  max-width: 338px;
+}
+
+/* Medium screenshots: Registration */
+
+.guide-page .guide-image-md {
+  max-width: 378px;
+}
+
+/* Large screenshots: Website features */
+
+.guide-page .guide-image-lg {
+  max-width: 798px;
+}
+
+/* Screenshot captions */
+
+.guide-page .guide-image figcaption {
+  margin-top: 8px;
+  font-size: 0.875rem;
+  color: #536052;
+  text-align: center;
+}
+
+/* User Guide section spacing */
+
+.guide-page .guide-card {
+  scroll-margin-top: 120px;
+}
+
+.guide-page .guide-card h3 {
+  margin-top: 24px;
+  margin-bottom: 12px;
+}
+
+/* Mobile adjustments */
+
+@media (max-width: 576px) {
+  .guide-page .guide-image {
+    padding: 8px;
+    margin: 16px auto;
+  }
+}
+
+/* User Guide troubleshooting table */
+
+.guide-page .guide-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 20px 0;
+  border: 1px solid #d9e3d5;
+  border-radius: 8px;
+}
+
+.guide-page .guide-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0;
+}
+
+.guide-page .guide-table th,
+.guide-page .guide-table td {
+  padding: 14px 18px;
+  border: 1px solid #d9e3d5;
+  text-align: left;
+  vertical-align: top;
+}
+
+/* Table header */
+
+.guide-page .guide-table th {
+  background-color: #e5f2df;
+  color: var(--bbo-primary);
+  font-weight: 700;
+}
+
+/* Alternating row colors */
+
+.guide-page .guide-table tbody tr:nth-child(odd) {
+  background-color: #ffffff;
+}
+
+.guide-page .guide-table tbody tr:nth-child(even) {
+  background-color: #f7faf5;
+}
+
+/* Problem column */
+
+.guide-page .guide-table td:first-child {
+  width: 35%;
+  font-weight: 600;
+}
+
+/* Larger detail screenshots, without stretching narrow form screenshots. */
+.guide-page #account .guide-image,
+.guide-page #favorites .guide-image {
+  max-width: 668px;
+}
+
+/* Consistent password recovery screenshot widths */
+.guide-page #forgot .guide-image {
+  max-width: 375px;
+}
