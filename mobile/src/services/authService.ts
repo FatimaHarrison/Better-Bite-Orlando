@@ -178,3 +178,102 @@ export async function changePassword(
     );
 
 }
+
+
+// Account registration
+
+export interface RegistrationData {
+    firstName: string;
+    lastName: string;
+    email: string;
+    zipcode: string;
+    password: string;
+}
+
+
+export async function registerAccount(
+    registration: RegistrationData
+): Promise<User> {
+
+    const result = await apiRequest<LoginResponse>(
+        "/auth/register",
+        {
+            method: "POST",
+            credentials: "omit",
+
+            body: JSON.stringify({
+
+                firstName: registration.firstName.trim(),
+
+                lastName: registration.lastName.trim(),
+
+                email: registration.email
+                    .trim()
+                    .toLowerCase(),
+
+                zipcode: registration.zipcode.trim(),
+
+                password: registration.password,
+
+            }),
+        }
+    );
+
+    return result.data.user;
+
+}
+
+
+
+// ==========================================
+// Password Recovery
+// ==========================================
+
+interface PasswordRecoveryResponse {
+    status: string;
+    message: string;
+}
+
+
+// Request a password reset email
+
+export async function requestPasswordReset(
+    email: string
+): Promise<PasswordRecoveryResponse> {
+
+    return apiRequest<PasswordRecoveryResponse>(
+        "/auth/forgot-password",
+        {
+            method: "POST",
+            credentials: "omit",
+
+            body: JSON.stringify({
+                email: email.trim().toLowerCase(),
+            }),
+        }
+    );
+
+}
+
+
+// Reset password using the emailed token
+
+export async function resetPassword(
+    token: string,
+    password: string
+): Promise<PasswordRecoveryResponse> {
+
+    return apiRequest<PasswordRecoveryResponse>(
+        "/auth/password-reset",
+        {
+            method: "POST",
+            credentials: "omit",
+
+            body: JSON.stringify({
+                token,
+                password,
+            }),
+        }
+    );
+
+}

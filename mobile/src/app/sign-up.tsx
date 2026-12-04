@@ -4,12 +4,15 @@ import {
     TextInput,
     ScrollView,
     Pressable,
-    Alert,
+    ActivityIndicator,
+    Keyboard,
 } from "react-native";
 
-import { Stack, Link } from "expo-router";
+import { Stack, Link, useRouter } from "expo-router";
 import { StatusBar } from "expo-status-bar";
-import { useState } from "react";
+
+import { useState, useRef } from "react";
+import { registerAccount } from "@/services/authService";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import BotanicalBackground from "@/components/BotanicalBackground";
@@ -18,6 +21,14 @@ import AuthHeader from "@/components/AuthHeader";
 import { styles } from "../styles/signUpStyles";
 
 export default function SignUpScreen() {
+
+
+    const router = useRouter();
+
+    const [isRegistering, setIsRegistering] =
+    useState(false);
+
+    const registrationLock = useRef(false);
 
     // Registration form state
     const [firstName, setFirstName] = useState("");
@@ -47,59 +58,179 @@ export default function SignUpScreen() {
         specialCharacter: /[^A-Za-z0-9]/.test(password),
     };
 
-    // registration validation
-    const handleSignUp = () => {
+// Validate and register a new account
+
+const handleSignUp = async () => {
+
+    if (registrationLock.current) return;
+
+    setErrorMessage("");
+
+    // Required fields
 
     if (
         !firstName.trim() ||
         !lastName.trim() ||
         !email.trim() ||
-        !zipCode ||
+        !zipCode.trim() ||
         !password ||
-        !confirmPassword 
-    )   {
-        setErrorMessage("Please complete all fields.");
+        !confirmPassword
+    ) {
+
+        setErrorMessage(
+            "Please complete all fields."
+        );
+
         return;
-    } 
 
-        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-        if (!emailRegex.test(email.trim())) {
-            setErrorMessage("Please enter a valid email address.");
-            return;
-        }
-
-        if (!/^\d{5}$/.test(zipCode)) {
-            setErrorMessage("Please enter a valid 5-digit ZIP code.");
-            return;
-        }
-
-        if (password !== confirmPassword) {
-            setErrorMessage("Password do not match");
-            return;
-        }
+    }
 
 
-if (!Object.values(passwordRequirements).every(Boolean)) {
-    setErrorMessage(
-        "Password must be 12–72 characters, maximum 72 bytes, and include uppercase, lowercase, and a special character."
-    );
-    return;
-}
+    // Validate name and email lengths
 
-        if (!acceptedTerms) {
-            setErrorMessage("Please accept the Terms of Service and Privacy Policy.")
-            return;
-        }
+    if (
+        firstName.trim().length > 50 ||
+        lastName.trim().length > 50 ||
+        email.trim().length > 100
+    ) {
 
-        setErrorMessage("");
+        setErrorMessage(
+            "One or more fields exceed the maximum allowed length."
+        );
 
-        // Backend integration will be implemented next!
-        Alert.alert(
-            "Registration",
-            "Form validation successful! Backend integration is next!"
-        );    
+        return;
+
+    }
+
+
+    // Email validation
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailRegex.test(email.trim())) {
+
+        setErrorMessage(
+            "Please enter a valid email address."
+        );
+
+        return;
+
+    }
+
+
+    // ZIP code validation
+
+    if (!/^\d{5}$/.test(zipCode)) {
+
+        setErrorMessage(
+            "Please enter a valid 5-digit ZIP code."
+        );
+
+        return;
+
+    }
+
+
+    // Password requirements
+
+    if (
+        !Object.values(passwordRequirements)
+            .every(Boolean)
+    ) {
+
+        setErrorMessage(
+            "Please meet all password requirements."
+        );
+
+        return;
+
+    }
+
+
+    // Password confirmation
+
+    if (password !== confirmPassword) {
+
+        setErrorMessage(
+            "Passwords do not match."
+        );
+
+        return;
+
+    }
+
+
+    // Terms and Privacy Policy
+
+    if (!acceptedTerms) {
+
+        setErrorMessage(
+            "Please accept the Terms of Service and Privacy Policy."
+        );
+
+        return;
+
+    }
+
+
+    // Submit registration
+
+    registrationLock.current = true;
+
+    setIsRegistering(true);
+
+    Keyboard.dismiss();
+
+    try {
+
+        await registerAccount({
+
+            firstName,
+
+            lastName,
+
+            email,
+
+            zipcode: zipCode,
+
+            password,
+
+        });
+
+
+        // Clear sensitive form information
+
+        setPassword("");
+
+        setConfirmPassword("");
+
+
+        // Open success screen
+
+        router.replace("/account-created");
+
+    } catch (error) {
+
+        setErrorMessage(
+
+            error instanceof Error
+
+                ? error.message
+
+                : "Unable to create your account. Please try again."
+
+        );
+
+    } finally {
+
+        registrationLock.current = false;
+
+        setIsRegistering(false);
+
+    }
+
 };
+
 
 return (
     <SafeAreaView style={styles.container}>
@@ -162,6 +293,7 @@ return (
                     onChangeText={setFirstName}
                     autoCapitalize="words"
                     autoComplete="given-name"
+                    editable={!isRegistering}
                     />
 
             </View>
@@ -180,6 +312,7 @@ return (
                     onChangeText={setLastName}
                     autoCapitalize="words"
                     autoComplete="family-name"
+                    editable={!isRegistering}
                     />
 
             </View>
@@ -204,6 +337,7 @@ return (
                     autoComplete="email"
                     value={email}
                     onChangeText={setEmail}
+                    editable={!isRegistering}
                     />
 
          </View>
@@ -225,8 +359,10 @@ return (
                     maxLength={5}
                     autoComplete="postal-code"
                     value={zipCode}
+                    editable={!isRegistering}
                     onChangeText={(text) =>
                             setZipCode(text.replace(/\D/g, ""))
+                            
                     }
                 />
 
@@ -253,6 +389,7 @@ return (
                     autoComplete="new-password"
                     value={password}
                     onChangeText={setPassword}
+                    editable={!isRegistering}
                     />
                 
                 <Pressable
@@ -294,6 +431,7 @@ return (
                     autoComplete="new-password"
                     value={confirmPassword}
                     onChangeText={setConfirmPassword}
+                    editable={!isRegistering}
                 />
                 
                 <Pressable
@@ -383,28 +521,70 @@ return (
 
         <View style={styles.termsContainer}>
 
-            <Pressable
-                style={styles.checkbox}
-                onPress={() => setAcceptedTerms(!acceptedTerms)}
-                accessibilityRole="checkbox"
-                accessibilityState={{ checked: acceptedTerms }}
-            >
-                {acceptedTerms && (
-                    <Text style={styles.checkmark}>✓</Text>
-                )}
-            </Pressable>
+<Pressable
+    style={styles.checkbox}
+    onPress={() => setAcceptedTerms(!acceptedTerms)}
+    disabled={isRegistering}
+    accessibilityRole="checkbox"
+    accessibilityState={{
+        checked: acceptedTerms,
+        disabled: isRegistering,
+    }}
+>
+    {acceptedTerms && (
+        <Text style={styles.checkmark}>✓</Text>
+    )}
+</Pressable>
 
-            <Text style={styles.termsText}>
+<Text style={styles.termsText}>
 
-                I agree to the {" "}
-                <Text style={styles.legalLink}>
-                    Terms of Service
-                </Text>
-                {" "}and{" "}
-                <Text style={styles.legalLink}>
-                    Privacy Policy
-                </Text>
-            </Text>
+    I agree to the {" "}
+
+    <Text
+
+        style={styles.legalLink}
+
+        accessibilityRole="link"
+
+        onPress={() =>
+
+            router.push({
+                pathname: "/resource/[page]",
+                params: { page: "terms" },
+            })
+
+        }
+
+    >
+
+        Terms of Service
+
+    </Text>
+
+    {" "}and{" "}
+
+    <Text
+
+        style={styles.legalLink}
+
+        accessibilityRole="link"
+
+        onPress={() =>
+
+            router.push({
+                pathname: "/resource/[page]",
+                params: { page: "privacy" },
+            })
+
+        }
+
+    >
+
+        Privacy Policy
+
+    </Text>
+
+</Text>
 
          </View>
 
@@ -416,19 +596,64 @@ return (
             </Text>
         ) : null}
 
-        {/* Create Account Button */}
+{/* Create Account Button */}
 
-        <Pressable
-            style={({ pressed }) => [
-                styles.createAccountButton,
-                pressed && styles.buttonPressed,
-            ]}
-            onPress={handleSignUp}
-        >
+<Pressable
+
+    style={({ pressed }) => [
+
+        styles.createAccountButton,
+
+        pressed && styles.buttonPressed,
+
+        isRegistering && {
+            opacity: 0.65,
+        },
+
+    ]}
+
+    onPress={handleSignUp}
+
+    disabled={isRegistering}
+
+    accessibilityRole="button"
+
+    accessibilityState={{
+        disabled: isRegistering,
+        busy: isRegistering,
+    }}
+
+>
+
+    {isRegistering ? (
+
+        <View style={{
+            flexDirection: "row",
+            alignItems: "center",
+            gap: 10,
+        }}>
+
+            <ActivityIndicator
+                size="small"
+                color="#FFFFFF"
+            />
+
             <Text style={styles.createAccountButtonText}>
-                Create Account →
+                Creating Account...
             </Text>
-        </Pressable>
+
+        </View>
+
+    ) : (
+
+        <Text style={styles.createAccountButtonText}>
+            Create Account →
+        </Text>
+
+    )}
+
+</Pressable>
+
 
         {/* Sign In Navigation */}
 
@@ -446,22 +671,6 @@ return (
             </Link>
 
          </View>
-
-         {/* Development Preview */}
-
-{__DEV__ && (
-    <Link
-        href="/account-created"
-        style={{
-            textAlign: "center",
-            color: "#E87522",
-            marginTop: 20,
-            fontSize: 14,
-        }}
-    >
-        Preview Account Success Screen
-    </Link>
-)}
 
          </View>
 
