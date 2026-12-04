@@ -37,7 +37,7 @@ The application includes:
 - Node.js
 - Express.js
 - Prisma ORM
-- MariaDB (MySQL-compatible relational database)
+- MySQL
 
 ### External APIs and Services
 

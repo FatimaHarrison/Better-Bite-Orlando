@@ -16,8 +16,8 @@ const app = express();
 // Trust the local Nginx reverse proxy
 app.set("trust proxy", "loopback");
 
-// Frontend development origins
-const allowedOrigins = [
+// Default origins for development and local testing
+const defaultOrigins = [
   "https://dev.betterbiteorlando.com",
   "https://test.betterbiteorlando.com",
   "http://localhost:3000",
@@ -25,6 +25,13 @@ const allowedOrigins = [
   "http://127.0.0.1:5173",
   "http://localhost:8080",
 ];
+
+// Allow environment-specific CORS configuration
+const allowedOrigins = process.env.CORS_ALLOWED_ORIGINS
+  ? process.env.CORS_ALLOWED_ORIGINS.split(",")
+      .map((origin) => origin.trim())
+      .filter(Boolean)
+  : defaultOrigins;
 
 app.use(
   cors({
@@ -42,7 +49,10 @@ app.use((req, res, next) => {
 
   const origin = req.get("Origin");
 
-  if (process.env.COOKIE_SAME_SITE === "none" && !allowedOrigins.includes(origin)) {
+  if (
+    (process.env.NODE_ENV === "production" || process.env.COOKIE_SAME_SITE === "none") &&
+    !allowedOrigins.includes(origin)
+  ) {
     return res.status(403).json({
       status: "error",
       error: "Request origin is not allowed",
