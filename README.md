@@ -53,6 +53,8 @@ The application includes:
 - Let's Encrypt HTTPS certificates
 - systemd for backend services
 - GitHub for version control
+- Independent development, testing, and production environments
+- Environment-specific CORS and secure authentication configuration
 
 ## Repository Structure
 
@@ -69,19 +71,54 @@ Better-Bite-Orlando/
 └── README.md
 ```
 
-## Development Environments
+## Deployment Environments
 
-| Environment | Frontend                           | Backend                                |
-| ----------- | ---------------------------------- | -------------------------------------- |
-| Development | https://dev.betterbiteorlando.com  | https://api-dev.betterbiteorlando.com  |
-| Testing     | https://test.betterbiteorlando.com | https://api-test.betterbiteorlando.com |
-| Production  | https://betterbiteorlando.com      | Production deployment planned          |
+| Environment    | Frontend                           | Backend                                |
+| -------------- | ---------------------------------- | -------------------------------------- |
+| Development    | https://dev.betterbiteorlando.com  | https://api-dev.betterbiteorlando.com  |
+| Testing (Beta) | https://test.betterbiteorlando.com | https://api-test.betterbiteorlando.com |
+| Production     | https://betterbiteorlando.com      | https://api.betterbiteorlando.com      |
+
+Each environment uses an independent MySQL database, backend service, and environment-specific configuration.
+
+The testing environment preserves the submitted beta version for academic evaluation. The production environment contains the final, validated web application.
 
 Environment-specific credentials and API keys are maintained outside Git.
 
 ## Project Status
 
-Better Bite Orlando is a completed capstone web application integrating a responsive frontend, backend API, relational database, and external food and nutrition data sources. The planned web application features and beta revisions are integrated into `main`. Final regression testing and production release validation are underway.
+**Version:** 1.0.0  
+**Status:** Completed and deployed to production  
+**Production Release Date:** December 4, 2026
+
+Better Bite Orlando is a completed capstone web application integrating a responsive frontend, backend API, relational database, and external food and nutrition data sources.
+
+All planned web application features, beta revisions, and final quality improvements have been integrated into `main`. Comprehensive development regression testing and production smoke testing have been completed successfully.
+
+The production application is available at https://betterbiteorlando.com.
+
+## Final Quality Assurance and Release Validation
+
+| Validation                              | Result         |
+| --------------------------------------- | -------------- |
+| Backend unit tests                      | 21/21 passed   |
+| JavaScript syntax checks                | 49/49 passed   |
+| Static asset reference checks           | 351/351 passed |
+| Development HTTP smoke tests            | 7/7 passed     |
+| Development functional regression tests | 53/53 passed   |
+| Development CORS validation             | 4/4 passed     |
+| Production CORS preflight validation    | 5/5 passed     |
+| Production HTTP smoke tests             | 11/11 passed   |
+| Production functional smoke tests       | 28/28 passed   |
+| Prettier formatting compliance          | Passed         |
+
+Final testing covered authentication, account management, password recovery, grocery and restaurant discovery, recipe searches, favorites, transactional emails, responsive layouts, navigation, and production environment isolation.
+
+No outstanding functional defects were identified during final validation.
+
+### Known Limitations
+
+Dependency security auditing identified transitive dependency vulnerabilities. Remediation was deferred due to the limited academic deployment lifespan and the potential regression risks associated with dependency upgrades. These dependencies should be reviewed and remediated before any extended production use.
 
 ## Development Tools and Quality Checks
 
