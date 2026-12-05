@@ -150,5 +150,5 @@ export const NOTIFICATION_OPTIONS: NotificationOption[] = [
 
 ];
 
-// Enable after the updated password API is integrated
-export const PASSWORD_UPDATE_ENABLED = false;
+// Enable authenticated password updates
+export const PASSWORD_UPDATE_ENABLED = true;

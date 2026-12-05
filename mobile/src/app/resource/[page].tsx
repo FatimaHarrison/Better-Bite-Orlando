@@ -10,7 +10,7 @@ import NativeContactForm from "@/components/NativeContactForm";
 import { RESOURCE_PAGES, RESOURCE_IMAGES } from "@/constants/resourceContent";
 import type { ResourceBlock, ResourceRun } from "@/constants/resourceContent";
 import { styles } from "@/styles/nativeResourceStyles";
-import { MOBILE_GUIDE, mobileFaq } from "@/constants/mobileGuideContent";
+import { MOBILE_GUIDE, MOBILE_GUIDE_IMAGES, mobileFaq } from "@/constants/mobileGuideContent";
 
 const PAGE_BY_SOURCE: Record<string, string> = Object.fromEntries(
     Object.entries(RESOURCE_PAGES).map(([key, page]) => [page.source, key])
@@ -59,7 +59,7 @@ function ResourceImage({ block }: { block: ResourceBlock }) {
     const [measuredWidth, setMeasuredWidth] = useState(0);
     const { width: windowWidth } = useWindowDimensions();
     const availableWidth = measuredWidth || Math.max(1, Math.min(windowWidth, 760) - 48);
-    const source = block.asset ? RESOURCE_IMAGES[block.asset] : undefined;
+    const source = block.asset ? (MOBILE_GUIDE_IMAGES[block.asset] ?? RESOURCE_IMAGES[block.asset]) : undefined;
     if (!source) return <Text style={styles.caption}>{block.alt}</Text>;
 
     const dimensions = NativeImage.resolveAssetSource(source);
@@ -75,7 +75,7 @@ function ResourceImage({ block }: { block: ResourceBlock }) {
     if (!imageSource) return <Text style={styles.caption}>{block.alt}</Text>;
     const isDiagram = block.asset === "example-nutrition-label.jpg" ||
         !!block.asset?.match(/^(login|register|password|reset-password|homefeature|homepagenav|resource|footernav)\.png$/i);
-    const maxHeight = isDiagram ? 360 : 260;
+    const maxHeight = block.asset?.startsWith("mobile-guide-") ? 480 : isDiagram ? 360 : 260;
     const imageHeight = Math.min(maxHeight, availableWidth / aspectRatio);
     const imageWidth = Math.min(availableWidth, imageHeight * aspectRatio);
 

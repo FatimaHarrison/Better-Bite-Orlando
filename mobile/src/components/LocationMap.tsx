@@ -94,6 +94,16 @@ export default function LocationMap<T extends MapLocation>({
 
     if (markers.length === 0) return null;
 
+    // Native maps require a configured Google Maps key
+// in standalone Android builds.
+
+if (
+    process.env.EXPO_PUBLIC_ENABLE_NATIVE_MAPS === "false"
+) {
+    return null;
+}
+
+
 
     // Calculate initial map region
 

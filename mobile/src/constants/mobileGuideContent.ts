@@ -4,6 +4,19 @@ const heading = (text: string, level: number, anchor?: string): ResourceBlock =>
 const paragraph = (text: string): ResourceBlock => ({ kind: "paragraph", runs: [{ text }] });
 const bullet = (text: string): ResourceBlock => ({ kind: "bullet", prefix: "•", runs: [{ text }] });
 const link = (text: string, href: string): ResourceBlock => ({ kind: "paragraph", runs: [{ text, href }] });
+
+export const MOBILE_GUIDE_IMAGES: Record<string, number> = {
+    "mobile-guide-home": require("../../assets/resource-pages/mobile-guide/home.jpg"),
+    "mobile-guide-grocery-filters": require("../../assets/resource-pages/mobile-guide/grocery-filters.jpg"),
+    "mobile-guide-grocery-map": require("../../assets/resource-pages/mobile-guide/grocery-map.jpg"),
+    "mobile-guide-restaurant-filters": require("../../assets/resource-pages/mobile-guide/restaurant-filters.jpg"),
+    "mobile-guide-recipe-details": require("../../assets/resource-pages/mobile-guide/recipe-details.jpg"),
+    "mobile-guide-favorites": require("../../assets/resource-pages/mobile-guide/favorites.jpg"),
+    "mobile-guide-profile-preferences": require("../../assets/resource-pages/mobile-guide/profile-preferences.jpg"),
+    "mobile-guide-resources": require("../../assets/resource-pages/mobile-guide/resources.jpg"),
+};
+const image = (name: string, alt: string): ResourceBlock => ({ kind: "image", asset: `mobile-guide-${name}`, alt });
+
 const sections = [
     ["intro", "1. Start exploring"],
     ["login", "2. Sign in or create an account"],
@@ -31,6 +44,7 @@ export const MOBILE_GUIDE: ResourcePage = {
         bullet("Favorites: revisit items saved to your account."),
         bullet("Resources: read nutrition guides, FAQs and policies, or contact us."),
         bullet("Profile: sign in, create an account or manage your preferences."),
+        image("home", "Personalized Home with three food discovery cards and bottom navigation"),
         link("Open Home", "index.html"),
         heading(sections[1][1], 2, sections[1][0]),
         paragraph("Sign in to save favorites and personalize your experience."),
@@ -47,25 +61,32 @@ export const MOBILE_GUIDE: ResourcePage = {
         heading(sections[3][1], 2, sections[3][0]),
         heading("Find Groceries", 3),
         bullet("Enter a five-digit ZIP code, choose a food category and set your search distance."),
-        bullet("Search and review results on the map or in the list. Open details for more information or directions."),
+        bullet("Search and review results in the list or on the map when available. Open details for more information or directions."),
+        image("grocery-filters", "Food categories, ZIP code and search radius"),
+        image("grocery-map", "Grocery search results and interactive map when available"),
         link("Find groceries", "groceries.html"),
         heading("Healthy Restaurants", 3),
         bullet("Choose your ZIP code, distance, cuisine and dietary filters, then search."),
         bullet("Select a result to view details and available directions."),
+        image("restaurant-filters", "Restaurant dietary filters and search radius"),
         link("Explore restaurants", "restaurants.html"),
         heading("Healthy Recipes", 3),
         bullet("Search by keyword, category, cooking time or dietary preferences."),
         bullet("Open a recipe to review ingredients, instructions and nutrition. Adjust the serving count to scale ingredient quantities."),
         paragraph("Always check ingredients and food preparation if you have allergies or dietary restrictions."),
+        image("recipe-details", "Recipe details, servings and ingredient tab"),
         link("Explore recipes", "recipes.html"),
         heading(sections[4][1], 2, sections[4][0]),
         bullet("Tap the heart on a grocery, restaurant or recipe card. Sign in when prompted."),
         bullet("Open the Favorites tab and choose Groceries, Restaurants or Recipes."),
         bullet("Open a saved item for available details. Tap its filled heart to remove it."),
+        image("favorites", "Favorites organized into groceries, restaurants and recipes"),
         link("Open Favorites", "favorites.html"),
         heading(sections[5][1], 2, sections[5][0]),
-        bullet("Open Profile to edit your name, ZIP code, dietary preferences and notification settings, or change your password."),
+        bullet("Open Profile to edit your name, ZIP code, dietary preferences and notification settings. Password changes depend on backend availability."),
         bullet("Open Resources to read nutrition articles, the FAQ, About Us, Privacy Policy and Terms and Conditions."),
+        image("profile-preferences", "Profile ZIP code and dietary preferences"),
+        image("resources", "Resources grouped by topic"),
         link("My Account", "profile.html"), link("Resources", "resources.html"),
         heading(sections[6][1], 2, sections[6][0]),
         bullet("If no locations appear, verify your ZIP code, expand the search distance or try fewer filters."),
@@ -95,7 +116,7 @@ const MOBILE_ANSWERS: Record<string, ResourceBlock[]> = {
         link("View the mobile user guide", "help.html"),
     ],
     "Can I update my profile information?": [
-        paragraph("Yes. Sign in and open the Profile tab. You can manage personal information, your ZIP code, dietary preferences, notification settings and password."),
+        paragraph("Yes. Sign in and open the Profile tab. You can manage personal information, your ZIP code, dietary preferences and notification settings. Password changes depend on backend availability."),
         link("My Account", "profile.html"),
     ],
 };
