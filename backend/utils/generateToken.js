@@ -1,7 +1,11 @@
 import jwt from "jsonwebtoken";
 import { getAuthCookieOptions } from "./authCookieOptions.js";
 
-export const generateToken = (userId, res) => {
+export const generateToken = (
+  userId,
+  res,
+  { setCookie = true } = {}
+) => {
   const secret = process.env.JWT_SECRET;
 
   if (!secret) {
@@ -10,12 +14,19 @@ export const generateToken = (userId, res) => {
 
   const expiresIn = process.env.JWT_EXPIRES_IN || "7d";
 
-  const token = jwt.sign({ id: userId }, secret, { expiresIn });
+  const token = jwt.sign(
+    { id: userId },
+    secret,
+    { expiresIn }
+  );
 
-  res.cookie("bbo_auth", token, {
-    ...getAuthCookieOptions(),
-    maxAge: 7 * 24 * 60 * 60 * 1000,
-  });
+  // Only create an authentication cookie for web clients
+  if (setCookie) {
+    res.cookie("bbo_auth", token, {
+      ...getAuthCookieOptions(),
+      maxAge: 7 * 24 * 60 * 60 * 1000,
+    });
+  }
 
   return token;
 };

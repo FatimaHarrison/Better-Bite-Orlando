@@ -8,6 +8,7 @@ import { passwordResetEmail } from "../templates/email/passwordReset.js";
 import jwt from "jsonwebtoken";
 import { getAuthCookieOptions } from "../utils/authCookieOptions.js";
 import { validatePassword } from "../utils/passwordValidation.js";
+import { getAuthToken } from "../utils/getAuthToken.js";
 
 const registerUser = async (req, res) => {
   try {
@@ -65,8 +66,9 @@ const registerUser = async (req, res) => {
       },
     });
 
-    const token = generateToken(newUser.id, res);
-
+const token = generateToken(newUser.id, res, {
+  setCookie: !req.isNativeClient,
+});
     // DEF-011: No registration verification email received
     try {
       await sendEmail({ to: newUser.email, ...welcomeEmail(newUser) });
@@ -132,8 +134,9 @@ const loginUser = async (req, res) => {
       });
     }
 
-    const token = generateToken(user.id, res);
-
+const token = generateToken(user.id, res, {
+  setCookie: !req.isNativeClient,
+});
     return res.status(200).json({
       status: "success",
       data: {
@@ -284,14 +287,8 @@ const resetPassword = async (req, res) => {
 // Return the currently authenticated user's information
 const getCurrentUser = async (req, res) => {
   try {
-    // Retrieve the JWT from the authentication cookie
-    const authCookie = req.headers.cookie
-      ?.split(";")
-      .map((cookie) => cookie.trim())
-      .find((cookie) => cookie.startsWith("bbo_auth="));
-
-    const token = authCookie?.slice("bbo_auth=".length);
-
+   // Support mobile Bearer tokens and website cookies
+const token = getAuthToken(req);
     if (!token) {
       return res.status(401).json({
         error: "Not authenticated",

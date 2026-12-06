@@ -41,16 +41,67 @@ app.use(
   })
 );
 
-// Protect state-changing requests from unauthorized origins
+
+// Public mobile endpoints that do not require authentication
+const mobilePublicRoutes = new Set([
+  "/auth/login",
+  "/auth/register",
+  "/auth/forgot-password",
+  "/auth/password-reset",
+  "/contact",
+]);
+
+// Protect state-changing requests
 app.use((req, res, next) => {
   if (["GET", "HEAD", "OPTIONS"].includes(req.method)) {
     return next();
   }
 
   const origin = req.get("Origin");
+  const authorization = req.get("Authorization");
 
+  const isMobileRequest =
+    origin === undefined &&
+    req.get("X-BBO-Client") === "mobile";
+
+  if (isMobileRequest) {
+    // Native requests must not depend on browser cookies
+    const hasCookies = Boolean(req.get("Cookie"));
+
+    const isPublicRoute =
+      req.method === "POST" &&
+      mobilePublicRoutes.has(req.path) &&
+      req.is("application/json");
+
+    const isProtectedRoute =
+      (req.method === "PATCH" &&
+        ["/auth/profile", "/auth/password", "/auth/notifications"]
+          .includes(req.path)) ||
+      (req.method === "POST" && req.path === "/favorites") ||
+      (req.method === "DELETE" &&
+        /^\/favorites\/\d+$/.test(req.path));
+
+    const hasBearerToken =
+      /^Bearer\s+\S+$/i.test(authorization || "");
+
+    if (
+      !hasCookies &&
+      (isPublicRoute || (isProtectedRoute && hasBearerToken))
+    ) {
+      req.isNativeClient = true;
+      return next();
+    }
+
+    return res.status(403).json({
+      status: "error",
+      error: "Mobile request is not allowed",
+    });
+  }
+
+  // Preserve existing website origin protection
   if (
-    (process.env.NODE_ENV === "production" || process.env.COOKIE_SAME_SITE === "none") &&
+    (process.env.NODE_ENV === "production" ||
+      process.env.COOKIE_SAME_SITE === "none") &&
     !allowedOrigins.includes(origin)
   ) {
     return res.status(403).json({

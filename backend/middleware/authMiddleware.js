@@ -1,15 +1,11 @@
 import jwt from "jsonwebtoken";
 import prisma from "../lib/prisma.js";
+import { getAuthToken } from "../utils/getAuthToken.js";
+
 
 const requireAuth = async (req, res, next) => {
   try {
-    const authCookie = req.headers.cookie
-      ?.split(";")
-      .map((cookie) => cookie.trim())
-      .find((cookie) => cookie.startsWith("bbo_auth="));
-
-    const token = authCookie?.slice("bbo_auth=".length);
-
+    const token = getAuthToken(req);
     if (!token) {
       return res.status(401).json({
         error: "Not authenticated",
