@@ -11,6 +11,18 @@
         "EXPO_PUBLIC_RECIPES_API_URL": "https://api-dev.betterbiteorlando.com",
         "EXPO_PUBLIC_ENABLE_NATIVE_MAPS": "false"
       }
+    },
+    "preview-online": {
+      "distribution": "internal",
+      "android": {
+        "buildType": "apk"
+      },
+      "env": {
+        "BBO_LOCAL_PREVIEW": "false",
+        "EXPO_PUBLIC_API_URL": "https://api-dev.betterbiteorlando.com",
+        "EXPO_PUBLIC_RECIPES_API_URL": "https://api-dev.betterbiteorlando.com",
+        "EXPO_PUBLIC_ENABLE_NATIVE_MAPS": "false"
+      }
     }
   }
 }
