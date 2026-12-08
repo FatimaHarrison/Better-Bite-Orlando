@@ -34,13 +34,7 @@ export async function getFavorites(
     type?: FavoriteType
 ): Promise<Favorite[]> {
 
-    const token = await getToken();
-
-    if (!token) {
-        throw new Error("Not authenticated");
-    }
-
-    const endpoint = type
+        const endpoint = type
         ? `/favorites?type=${type}`
         : "/favorites";
 
@@ -48,10 +42,8 @@ export async function getFavorites(
         endpoint,
         {
             method: "GET",
-            headers: {
-                Authorization: `Bearer ${token}`,
-            },
-        }
+            credentials: "include",
+            }
     );
 
     return result.data;

@@ -5,8 +5,6 @@ export const API_BASE_URL = (
     "http://127.0.0.1:3001"
 ).replace(/\/+$/, "");
 
-
-
 export class ApiError extends Error {
 
     constructor(
@@ -19,9 +17,6 @@ export class ApiError extends Error {
 
 }
 
-
-
-
 // Centralized HTTP requests
 export async function apiRequest<T>(
     endpoint: string,
@@ -33,22 +28,34 @@ console.log("API Request:", `${API_BASE_URL}${endpoint}`);
     const response = await fetch(
         `${API_BASE_URL}${endpoint}`,
         {
-            ...options,
-            headers: {
-                "Content-Type": "application/json",
-                ...options.headers,
-            },
+    ...options,
+    credentials: "include",
+    headers: {
+        "Content-Type": "application/json",
+        "X-BBO-Client": "mobile",
+        "Origin": "https://dev.betterbiteorlando.com",
+        ...options.headers,
+    },
         }
     );
 
     const result = await response.json();
 
+   console.log(
+    "API Response:",
+    options.method || "GET",
+    endpoint,
+    response.status
+);
+
     if (!response.ok) {
-    throw new ApiError(
-        result.error || "Something went wrong.",
-        response.status
-    );
-}
+        console.log("API Error:", result.error);
+
+        throw new ApiError(
+            result.error || "Something went wrong.",
+            response.status
+        );
+    }
 
     return result as T;
 }
